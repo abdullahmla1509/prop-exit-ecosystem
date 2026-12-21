@@ -1,0 +1,100 @@
+/* PropExit web theme. Import from the Next.js root layout or global stylesheet. */
+:root {
+  /* Primary and secondary colours are sampled from the supplied logo artboard. */
+  --propexit-navy: #0f314a;
+  --propexit-amber: #f7b251;
+  --propexit-teal: #3f6c73;
+
+  --propexit-page: #f5f7f8;
+  --propexit-surface: #ffffff;
+  --propexit-surface-tinted: #eaf1f1;
+  --propexit-text: var(--propexit-navy);
+  --propexit-link: var(--propexit-teal);
+  --propexit-divider: #d7e0e4;
+  --propexit-input-border: #6b808d;
+  --propexit-cta-background: var(--propexit-amber);
+  --propexit-cta-hover: #eba43a;
+  --propexit-cta-text: var(--propexit-navy);
+  --propexit-focus: var(--propexit-navy);
+
+  --propexit-font: "DM Sans", system-ui, sans-serif;
+  --propexit-radius: 0.75rem;
+  --propexit-page-width: 75rem;
+  --propexit-page-gutter: clamp(1rem, 4vw, 3rem);
+  --propexit-section-spacing: clamp(2.5rem, 7vw, 6rem);
+}
+
+body {
+  margin: 0;
+  background-color: var(--propexit-page);
+  color: var(--propexit-text);
+  font-family: var(--propexit-font);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--propexit-link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--propexit-focus);
+  outline-offset: 3px;
+}
+
+.propexit-container {
+  box-sizing: border-box;
+  width: min(100%, var(--propexit-page-width));
+  margin-inline: auto;
+  padding-inline: var(--propexit-page-gutter);
+}
+
+.propexit-card {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--propexit-divider);
+  border-radius: var(--propexit-radius);
+  background-color: var(--propexit-surface);
+}
+
+.propexit-card--tinted {
+  background-color: var(--propexit-surface-tinted);
+}
+
+.propexit-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--propexit-navy);
+  border-radius: var(--propexit-radius);
+  background-color: var(--propexit-surface);
+  color: var(--propexit-navy);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.propexit-button--primary {
+  background-color: var(--propexit-cta-background);
+  color: var(--propexit-cta-text);
+}
+
+.propexit-button--primary:hover:not(:disabled) {
+  background-color: var(--propexit-cta-hover);
+}
+
+.propexit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.propexit-section--dark {
+  --propexit-link: var(--propexit-amber);
+  --propexit-focus: var(--propexit-amber);
+  background-color: var(--propexit-navy);
+  color: var(--propexit-surface);
+}

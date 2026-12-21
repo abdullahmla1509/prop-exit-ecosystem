@@ -1,0 +1,85 @@
+name: propexit
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: propexit
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run node scripts/setup-local.mjs}
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  migrate:
+    image: mariadb:11.4
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_NAME: propexit
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run node scripts/setup-local.mjs}
+      DB_PASSWORD: ${DB_PASSWORD:?Run node scripts/setup-local.mjs}
+    volumes:
+      - ./db/migrations:/migrations:ro
+      - ./db/migrate.sh:/migrate.sh:ro
+    entrypoint: ["sh", "/migrate.sh"]
+
+  api:
+    build:
+      context: .
+      target: api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: propexit
+      DB_USER: propexit
+      DB_PASSWORD: ${DB_PASSWORD:?Run node scripts/setup-local.mjs}
+      STAFF_EMAIL: ${STAFF_EMAIL:?Run node scripts/setup-local.mjs}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:?Run node scripts/setup-local.mjs}
+      STAFF_JWT_SECRET: ${STAFF_JWT_SECRET:?Run node scripts/setup-local.mjs}
+    ports:
+      - "127.0.0.1:3101:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 6s
+      timeout: 4s
+      retries: 15
+
+  web:
+    build:
+      context: .
+      target: web
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      API_INTERNAL_URL: http://api:3000/v1
+      STAFF_COOKIE_SECURE: ${STAFF_COOKIE_SECURE:-false}
+    ports:
+      - "127.0.0.1:3100:3000"
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:8081:80"
+
+volumes:
+  db-data:

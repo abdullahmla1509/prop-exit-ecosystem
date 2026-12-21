@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS consultation_cases (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  reference VARCHAR(23) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  request_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  service ENUM('sale-resale', 'purchase', 'grace-period', 'payment-plan', 'settlement', 'unsure') NOT NULL,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  phone VARCHAR(35),
+  property_context VARCHAR(160),
+  summary VARCHAR(1000),
+  deadline DATE,
+  property_stage ENUM('off-plan', 'completed', 'unsure'),
+  transaction_stage ENUM('exploring', 'reviewing', 'committed', 'other'),
+  payment_status ENUM('upcoming', 'overdue', 'unsure'),
+  instalment_date DATE,
+  notice_received ENUM('yes', 'no', 'unsure'),
+  notice_deadline DATE,
+  status ENUM('received', 'in-review', 'consultation-arranged', 'referred', 'closed') NOT NULL DEFAULT 'received',
+  priority ENUM('routine', 'urgent') NOT NULL DEFAULT 'routine',
+  priority_reason VARCHAR(120),
+  assignee VARCHAR(254),
+  next_action VARCHAR(500) NOT NULL DEFAULT '',
+  privacy_version VARCHAR(32) NOT NULL,
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX queue_status (status, priority, created_at),
+  INDEX queue_service (service, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS case_events (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  case_id BIGINT UNSIGNED NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  actor VARCHAR(254) NOT NULL,
+  details JSON NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX case_event_order (case_id, created_at, id),
+  CONSTRAINT case_event_case_fk FOREIGN KEY (case_id) REFERENCES consultation_cases(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

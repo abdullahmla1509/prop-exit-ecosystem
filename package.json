@@ -1,0 +1,13 @@
+{
+  "name": "propexit",
+  "private": true,
+  "version": "0.1.0",
+  "engines": { "node": ">=24 <25" },
+  "workspaces": ["apps/web", "apps/api", "packages/contracts"],
+  "scripts": {
+    "build:contracts": "npm run build -w @propexit/contracts",
+    "build": "npm run build:contracts && npm run build -w @propexit/api && npm run build -w @propexit/web",
+    "typecheck": "npm run build:contracts && npm run typecheck -w @propexit/api && npm run typecheck -w @propexit/web",
+    "test": "npm run build:contracts && npm run build -w @propexit/api && node --test apps/api/test/*.test.cjs"
+  }
+}

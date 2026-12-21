@@ -1,0 +1,140 @@
+import type { ServiceId } from "@propexit/contracts";
+
+type PublicService = Exclude<ServiceId, "unsure">;
+interface Service {
+  id: PublicService;
+  slug: string;
+  title: string;
+  description: string;
+  category: "Property consultations" | "Developer payment support";
+  details: string[];
+}
+
+export const services: Service[] = [
+  {
+    id: "sale-resale",
+    slug: "sale-resale-consultation",
+    title: "Sale & resale consultations",
+    category: "Property consultations",
+    description: "Understand your ownership position, outstanding commitments and what to confirm before a transfer.",
+    details: [
+      "Review ownership or contract documents and the status of outstanding developer instalments.",
+      "Identify project-specific transfer restrictions, potential costs and milestones to confirm.",
+      "Receive a practical checklist and understand where further professional support may be needed.",
+    ],
+  },
+  {
+    id: "purchase",
+    slug: "purchase-consultation",
+    title: "Purchase consultations",
+    category: "Property consultations",
+    description: "Review proposed terms, upfront costs and future instalments before you commit.",
+    details: [
+      "Review the terms and documents you have, even if you are early in the decision.",
+      "Separate what is payable now from future instalments and milestone-based payments.",
+      "Identify questions about signing, financing, registration or handover to confirm with the appropriate provider.",
+    ],
+  },
+  {
+    id: "grace-period",
+    slug: "developer-grace-period",
+    title: "Developer grace periods",
+    category: "Developer payment support",
+    description: "Prepare a clear request for more time on an upcoming or overdue developer instalment.",
+    details: [
+      "Identify the exact amount, current deadline and date you can realistically propose.",
+      "Prepare questions about partial payments, charges and later commitments.",
+      "Review and retain the developer’s response. Check the original deadline while the request is pending.",
+    ],
+  },
+  {
+    id: "payment-plan",
+    slug: "payment-plan-restructuring",
+    title: "Payment plan restructuring",
+    category: "Developer payment support",
+    description: "Compare your current schedule with a proposal based on what you can realistically maintain.",
+    details: [
+      "Review the latest statement, amounts already paid, arrears and remaining instalments.",
+      "Compare your current schedule and proposed dates, including effects on later milestones and charges.",
+      "Identify the terms that would need written confirmation before a revised schedule takes effect.",
+    ],
+  },
+  {
+    id: "settlement",
+    slug: "settlement-negotiation",
+    title: "Settlement negotiations",
+    category: "Developer payment support",
+    description: "Clarify amounts or terms in dispute and prepare for an authorized developer discussion.",
+    details: [
+      "Organize the timeline, developer balance, notices and issues you want to resolve.",
+      "Review a proposed resolution and specify who may communicate it after you approve.",
+      "Review the developer’s response, conditions and any written outcome. Seek professional review where needed.",
+    ],
+  },
+];
+
+export const steps = [
+  { title: "Tell us what you need", description: "Choose the consultation topic and share the key dates or documents you have." },
+  { title: "Review the position", description: "Discuss the terms, costs and deadlines, then agree which questions to verify first." },
+  { title: "Agree the next step", description: "Receive a practical checklist, prepare a developer proposal or discuss an appropriate referral." },
+];
+
+export const guides = [
+  {
+    slug: "sale-resale-consultation-checklist",
+    category: "Property decisions",
+    title: "What to check before a sale or resale",
+    intro: "Start with your ownership or contract records and identify the amounts or restrictions that may affect a transfer.",
+    points: [
+      "Gather the signed agreement, amendments and evidence of your interest in the property.",
+      "Request up-to-date balances for instalments, financing or charges that may affect the transaction.",
+      "Ask the relevant professional or developer what consents, documents and steps apply to your case.",
+    ],
+  },
+  {
+    slug: "property-purchase-consultation-checklist",
+    category: "Property decisions",
+    title: "What to review before a purchase",
+    intro: "Bring the written terms or reservation document and any payment schedule you have.",
+    points: [
+      "Identify what is due upfront, the next instalment and the reservation or signing deadline.",
+      "Confirm the amounts excluded from any quoted price and what happens if financing or approvals are delayed.",
+      "Ask who is authorized to receive funds and what documents you will receive before committing.",
+    ],
+  },
+  {
+    slug: "request-developer-grace-period",
+    category: "Developer payments",
+    title: "How to request a developer grace period",
+    intro: "Start with the exact payment you are concerned about and a date you can realistically propose.",
+    points: [
+      "Find the current amount, stated due date and latest developer statement or notice.",
+      "Ask whether a partial payment, charge or change to the next scheduled instalment would apply.",
+      "Keep the written response and track the original deadline while the request is pending.",
+    ],
+  },
+  {
+    slug: "revise-developer-payment-plan",
+    category: "Developer payments",
+    title: "What a revised payment proposal should include",
+    intro: "Put the current and proposed schedules side by side using your latest statement.",
+    points: [
+      "Record what has been paid, what is overdue and what would be deferred.",
+      "Compare the effect on later instalments and identify any figures that need confirmation.",
+      "Ask for written terms and clarify any conditions before treating a new schedule as effective.",
+    ],
+  },
+  {
+    slug: "developer-payment-notice-checklist",
+    category: "Developer payments",
+    title: "What to check in a developer payment notice",
+    intro: "Record when the notice arrived and what deadline or action it states.",
+    points: [
+      "Keep the complete notice and any delivery record.",
+      "Compare the amount to the latest statement and note any differences.",
+      "If a formal deadline is close, seek prompt professional advice. A consultation does not change that deadline.",
+    ],
+  },
+];
+
+export const deadlineNote = "A consultation or request to your developer does not pause a payment or notice deadline.";
