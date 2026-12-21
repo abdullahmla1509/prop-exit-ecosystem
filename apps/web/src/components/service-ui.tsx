@@ -58,7 +58,7 @@ export function ConsultationCta() {
     <section className="section cta-section">
       <div className="shell">
         <div className="cta-panel" data-scroll-section>
-          <ScrollOrnament kind="prism" />
+          <ScrollOrnament kind="tower" />
           <div className="cta-content">
             <span className="eyebrow eyebrow--light">Private consultations</span>
             <h2>Talk through your options.</h2>

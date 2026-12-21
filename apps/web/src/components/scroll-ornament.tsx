@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type Ornament = "orbit" | "progress" | "prism";
+type Ornament = "orbit" | "progress" | "tower";
 
 export function ScrollOrnament({ kind }: { kind: Ornament }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -68,7 +68,13 @@ export function ScrollOrnament({ kind }: { kind: Ornament }) {
     <div ref={ref} className={"scroll-ornament scroll-ornament--" + kind} aria-hidden="true">
       {kind === "orbit" && <span className="orbit-disc"><i /><b /><em /></span>}
       {kind === "progress" && <span className="progress-fill" />}
-      {kind === "prism" && <span className="prism-shape"><i /><b /></span>}
+      {kind === "tower" && (
+        <span className="tower-shape">
+          <i /><b /><em />
+          <span className="tower-crown" />
+          <span className="tower-windows" />
+        </span>
+      )}
     </div>
   );
 }

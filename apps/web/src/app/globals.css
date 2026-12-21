@@ -142,12 +142,19 @@ h3 { font-size: 1.26rem; }
 .orbit-disc em { bottom: 12%; right: 18%; width: .24rem; height: .24rem; background: #f8dfac; }
 .scroll-ornament--progress { display: block; height: .28rem; border-radius: 1rem; background: #d0dfdf; overflow: hidden; }
 .progress-fill { display: block; height: 100%; background: linear-gradient(90deg,#244e62,#4b8584 67%,var(--amber)); transform: scaleX(var(--scroll-progress)); transform-origin: left; }
-.scroll-ornament--prism { position: absolute; inset: -7% -5% -10% auto; width: min(53%,30rem); display: grid; place-items: center; opacity: var(--scroll-fade); }
-.prism-shape { position: relative; width: 82%; height: 87%; clip-path: polygon(53% 0, 100% 82%, 72% 100%, 0 82%); background: linear-gradient(160deg,#e4faf329,#85b0a748); transform: rotate(-12deg); }
-.prism-shape::before { content: ""; position: absolute; inset: 0; clip-path: polygon(53% 0,100% 82%,72% 100%,0 82%,53% 0,53% 2%,2% 81%,72% 98%,98% 81%,53% 2%); background: #ddd5b785; }
-.prism-shape i, .prism-shape b { position: absolute; inset: 0; }
-.prism-shape i { clip-path: polygon(53% 0, 72% 100%, 0 82%); background: linear-gradient(155deg,#d1ebec50,#8aad9888); }
-.prism-shape b { background: linear-gradient(150deg,#f8e4be72,#efad4caf); transform: translateY(calc((1 - var(--scroll-progress)) * 100%)); }
+.scroll-ornament--tower { position: absolute; z-index: 0; inset: -18% -3% -16% auto; width: min(48%,27rem); display: grid; place-items: end center; opacity: 1; }
+.tower-shape { position: relative; width: 58%; height: 82%; border: 1px solid #eff9f6c9; border-bottom: 0; clip-path: polygon(18% 100%,18% 42%,29% 42%,29% 24%,42% 24%,42% 8%,58% 8%,58% 24%,71% 24%,71% 42%,82% 42%,82% 100%); background: linear-gradient(110deg,#c8e6dfb8 0 44%,#658e94dc 44% 67%,#f2cd8ca8 67% 100%); transform: translateY(calc((1 - var(--scroll-progress)) * 12%)) scale(calc(.94 + var(--scroll-progress) * .06)); transform-origin: bottom center; filter: drop-shadow(0 1.2rem 1.4rem #09253888); transition: transform .08s linear; animation: tower-float 4.8s ease-in-out infinite; }
+.tower-shape::before { content: ""; position: absolute; left: 48%; bottom: 92%; width: 4%; height: 18%; background: linear-gradient(#f4c978cc,#e9f4ef88); }
+.tower-shape::after { content: ""; position: absolute; inset: 42% 18% 0; border-inline: 1px solid #d7e9e58c; background: repeating-linear-gradient(90deg,transparent 0 10%,#f8dba477 10% 16%,transparent 16% 22%),repeating-linear-gradient(0deg,transparent 0 8%,#dcece783 8% 9%,transparent 9% 14%); transform-origin: bottom; transform: scaleY(var(--scroll-progress)); }
+.tower-crown { position: absolute; z-index: 2; left: 29%; bottom: 76%; width: 42%; height: 24%; border: 1px solid #edf6f170; border-bottom: 0; background: linear-gradient(135deg,#b9d7d466,#efbe7355); clip-path: polygon(18% 100%,18% 42%,38% 42%,38% 0,62% 0,62% 42%,82% 42%,82% 100%); }
+.tower-windows { position: absolute; z-index: 3; inset: 48% 25% 8%; opacity: 1; background: repeating-linear-gradient(90deg,#ffe7aadd 0 5%,transparent 5% 12%),repeating-linear-gradient(0deg,transparent 0 9%,#ffe7aadd 9% 11%,transparent 11% 16%); clip-path: polygon(0 0,100% 0,100% 100%,0 100%); box-shadow: 0 0 1.2rem #f7c86c66; }
+.tower-shape i { position: absolute; z-index: 4; left: 20%; bottom: 0; width: 60%; height: 4%; background: #dce8e48c; }
+.tower-shape b { position: absolute; z-index: 4; left: 7%; bottom: -1%; width: 86%; height: 5%; border: 1px solid #f2dba78c; background: #315d6766; }
+.tower-shape em { position: absolute; z-index: 1; left: -30%; bottom: -7%; width: 160%; height: 8%; border-radius: 50%; background: #061e2f55; filter: blur(.18rem); }
+@keyframes tower-float {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: .55rem; }
+}
 
 .form-section { padding-block: 3.2rem 5rem; }
 .form-card { padding: clamp(1.2rem,4vw,2.1rem); border: 1px solid var(--line); border-radius: .8rem; background: linear-gradient(145deg,#fff,#f7faf8); box-shadow: 0 14px 45px #163b5008; }
@@ -224,7 +231,7 @@ h3 { font-size: 1.26rem; }
   .steps-grid, .feature-grid, .guide-grid, .reading-grid { grid-template-columns: 1fr; }
   .steps-grid { gap: .43rem; }
   .feature-image { min-height: 17rem; }
-  .scroll-ornament--prism { opacity: calc(var(--scroll-fade) * .43); width: 61%; }
+  .scroll-ornament--tower { opacity: .72; width: 61%; }
   .footer-main { align-items: flex-start; flex-direction: column; }
   .queue-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .queue-card { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
