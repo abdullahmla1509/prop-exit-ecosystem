@@ -55,6 +55,7 @@ h3 { font-size: 1.26rem; }
 .hero-image { object-fit: cover; object-position: center 55%; z-index: -2; }
 .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#092638 0%,#0b283be8 25%,#10374b86 53%,#163e5310 100%),linear-gradient(0deg,#062331ba 0%,transparent 46%); }
 .hero-inner { position: relative; display: flex; align-items: center; }
+.hero .scroll-ornament--orbit { z-index: 0; right: -1%; top: 49%; width: clamp(19rem, 34vw, 34rem); opacity: .96; filter: saturate(1.12); }
 .hero-copy { position: relative; z-index: 1; max-width: 56rem; padding-block: 5.5rem 6.5rem; }
 .hero h1 { margin: 1rem 0 1.3rem; text-wrap: balance; font-size: clamp(2.85rem, 5.8vw, 5.5rem); }
 .hero h1 span { color: var(--amber); }
@@ -132,14 +133,20 @@ h3 { font-size: 1.26rem; }
 
 /* Scroll visuals share a measured 0–1 section timeline. */
 .scroll-ornament { --scroll-progress: .48; --scroll-fade: 1; pointer-events: none; }
-.scroll-ornament--orbit { position: absolute; right: 1%; top: 50%; width: clamp(8rem, 23vw, 21rem); aspect-ratio: 1; translate: 0 -50%; }
-.orbit-disc { position: absolute; inset: 0; border: 1px solid #ffda9d75; border-radius: 50%; transform: rotate(calc(var(--scroll-progress) * 1turn)); }
-.orbit-disc::before, .orbit-disc::after { content: ""; position: absolute; inset: 13%; border-radius: 50%; border: 1px solid #f9e4c67e; }
-.orbit-disc::after { inset: 27%; border-style: dashed; opacity: .56; }
+.scroll-ornament--orbit { position: absolute; right: 1%; top: 50%; width: clamp(11rem, 27vw, 24rem); aspect-ratio: 1; translate: 0 -50%; }
+.orbit-disc { position: absolute; inset: 0; border: 2px solid #ffda9dc2; border-radius: 50%; box-shadow: 0 0 1.8rem #f7ca7640, inset 0 0 1.4rem #f7ca7618; transform: rotate(calc(var(--scroll-progress) * 1turn)); }
+.orbit-ring { position: absolute; display: block; border-radius: 50%; }
+.orbit-ring--clockwise { inset: 12%; border: 3px dashed #e8e4c2dc; box-shadow: 0 0 1.1rem #f7da8b38; animation: orbit-clockwise 18s linear infinite; }
+.orbit-ring--counterclockwise { inset: 27%; border: 3px dotted #ffd18fa8; box-shadow: 0 0 .9rem #ffcf8a30; animation: orbit-counterclockwise 13s linear infinite; }
+.orbit-disc::before { content: ""; position: absolute; inset: 41%; border: 2px solid #cfe1ddaa; border-radius: 50%; border-block-style: dashed; animation: orbit-clockwise 8s linear infinite; }
+.orbit-disc::after { content: ""; position: absolute; inset: 4%; border: 1px solid #f3e0b840; border-radius: 50%; border-inline-style: dotted; animation: orbit-counterclockwise 31s linear infinite; }
 .orbit-disc i, .orbit-disc b, .orbit-disc em { display: block; position: absolute; border-radius: 50%; background: #ffca76; }
-.orbit-disc i { top: calc(50% - .23rem); left: -.23rem; width: .46rem; height: .46rem; box-shadow: 0 0 1.35rem #ffe0af; }
-.orbit-disc b { top: 4%; right: 27%; width: .33rem; height: .33rem; }
-.orbit-disc em { bottom: 12%; right: 18%; width: .24rem; height: .24rem; background: #f8dfac; }
+.orbit-disc i { top: calc(50% - .42rem); left: -.42rem; width: .84rem; height: .84rem; box-shadow: 0 0 1.8rem .35rem #ffe0afcc; animation: orbit-node-pulse 2.4s ease-in-out infinite; }
+.orbit-disc b { top: 2%; right: 25%; width: .72rem; height: .72rem; box-shadow: 0 0 1.35rem #ffcf8abf; animation: orbit-node-pulse 3.2s ease-in-out .4s infinite; }
+.orbit-disc em { bottom: 10%; right: 15%; width: .58rem; height: .58rem; background: #f8dfac; box-shadow: 0 0 1.1rem #f8dfaca8; animation: orbit-node-pulse 2.8s ease-in-out .8s infinite; }
+@keyframes orbit-clockwise { to { transform: rotate(1turn); } }
+@keyframes orbit-counterclockwise { to { transform: rotate(-1turn); } }
+@keyframes orbit-node-pulse { 0%,100% { scale: 1; } 50% { scale: 1.24; } }
 .scroll-ornament--progress { display: block; height: .28rem; border-radius: 1rem; background: #d0dfdf; overflow: hidden; }
 .progress-fill { display: block; height: 100%; background: linear-gradient(90deg,#244e62,#4b8584 67%,var(--amber)); transform: scaleX(var(--scroll-progress)); transform-origin: left; }
 .scroll-ornament--tower { position: absolute; z-index: 0; inset: -18% -3% -16% auto; width: min(48%,27rem); display: grid; place-items: end center; opacity: 1; }
@@ -201,7 +208,7 @@ h3 { font-size: 1.26rem; }
 
 @media (max-width: 960px) {
   .hero-shade { background: linear-gradient(90deg,#092638 0%,#0b283be5 35%,#10374b75 69%,#163e5340),linear-gradient(0deg,#062331a8,transparent 45%); }
-  .hero .scroll-ornament--orbit { right: -3%; opacity: .58; }
+  .hero .scroll-ornament--orbit { right: -5%; width: clamp(17rem, 42vw, 24rem); opacity: .72; }
   .desktop-nav { gap: .85rem; }
 }
 @media (max-width: 750px) {
@@ -219,7 +226,7 @@ h3 { font-size: 1.26rem; }
   .hero-image { object-position: 61% center; }
   .hero-copy { padding-block: 4.5rem 5.2rem; }
   .hero-break { display: none; }
-  .hero .scroll-ornament--orbit { top: 36%; right: -4%; opacity: .38; }
+  .hero .scroll-ornament--orbit { top: 31%; right: -12%; width: clamp(13rem, 58vw, 18rem); opacity: .58; }
   .hero-caption { bottom: 1rem; font-size: .65rem; }
   .trust-rail > span { padding: .75rem .18rem; text-align: center; flex-direction: column; gap: .28rem; font-size: .69rem; }
   .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 1.25rem; }

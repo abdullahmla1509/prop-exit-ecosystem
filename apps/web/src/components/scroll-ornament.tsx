@@ -66,7 +66,13 @@ export function ScrollOrnament({ kind }: { kind: Ornament }) {
 
   return (
     <div ref={ref} className={"scroll-ornament scroll-ornament--" + kind} aria-hidden="true">
-      {kind === "orbit" && <span className="orbit-disc"><i /><b /><em /></span>}
+      {kind === "orbit" && (
+        <span className="orbit-disc">
+          <span className="orbit-ring orbit-ring--clockwise" />
+          <span className="orbit-ring orbit-ring--counterclockwise" />
+          <i /><b /><em />
+        </span>
+      )}
       {kind === "progress" && <span className="progress-fill" />}
       {kind === "tower" && (
         <span className="tower-shape">
