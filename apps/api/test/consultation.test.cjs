@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { test, before, after } = require("node:test");
 const { randomUUID } = require("node:crypto");
 const { Test } = require("@nestjs/testing");
+const { UnauthorizedException } = require("@nestjs/common");
 const { consultationSchema } = require("@propexit/contracts");
 const { initialPriority } = require("../dist/triage");
 
@@ -46,6 +47,8 @@ before(async () => {
   const { AppModule } = require("../dist/app");
   const { Cases } = require("../dist/cases");
   const { Database } = require("../dist/database");
+  const { StaffAuth } = require("../dist/staff");
+  const token = "test-session";
   const module = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(Cases)
     .useValue({
@@ -54,6 +57,22 @@ before(async () => {
     })
     .overrideProvider(Database)
     .useValue({ pool: { query() {} } })
+    .overrideProvider(StaffAuth)
+    .useValue({
+      signIn(signInEmail, signInPassword) {
+        if (signInEmail !== email || signInPassword !== password) {
+          throw new UnauthorizedException("The email or password was not recognized.");
+        }
+        return { token, expiresIn: 3600, role: "staff", name: "Test Staff" };
+      },
+      authenticate(value) {
+        if (value !== token) {
+          throw new UnauthorizedException("Sign in to continue.");
+        }
+        return { sub: "1", accountId: 1, role: "staff", name: "Test Staff", email };
+      },
+      listAccounts() { return []; },
+    })
     .compile();
   app = module.createNestApplication({ logger: false });
   app.setGlobalPrefix("v1");

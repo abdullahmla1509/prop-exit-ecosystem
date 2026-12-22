@@ -21,6 +21,7 @@ docker compose up --build -d
 
 - Website and consultation form at http://localhost:3100 and http://localhost:3100/consultation.
 - Staff queue at http://localhost:3100/staff. Sign in with `STAFF_EMAIL` and `STAFF_PASSWORD` from your local `.env`.
+- Admin and staff dashboards use database-backed accounts. The setup helper creates a random first admin through `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`. Sign in at http://localhost:3100/staff/sign-in; admins continue to `/admin` and staff continue to `/staff`.
 - API readiness at http://localhost:3101/v1/health. The expected response is `{"status":"ok"}`.
 - MariaDB is bound to `127.0.0.1:3308`. This matches the configured pilot dialect. The migration service applies versioned SQL once before the API starts.
 - Optional phpMyAdmin. Run `docker compose --profile tools up -d phpmyadmin` and open http://localhost:8081.
@@ -53,3 +54,10 @@ The API stores cases and events transactionally. Requests carry an idempotency k
 This is a local scaffold. The staff account is an environment-configured pilot account. Set up named staff identities and MFA, production secrets, HTTPS with secure cookies, deployment and database backups, and test the live environment before accepting real cases. Approve the provider scope, website copy and policies, and use a named privacy contact and retention policy. The staff portal requires authentication and is excluded from indexing. The public form accepts no uploads.
 
 The navy, amber and slate-teal tokens come from the PropExit theme. The logo mark uses the supplied artboard and both architectural photos are generated illustrative assets. The orbit, progress line and prism respond to section visibility and respect the device’s reduced-motion setting.
+
+Local application URLs
+Website: http://localhost:3100
+Consultation form: http://localhost:3100/consultation
+Staff portal: http://localhost:3100/staff
+API health: http://localhost:3101/v1/health
+phpMyAdmin: http://localhost:8081

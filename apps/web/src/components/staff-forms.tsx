@@ -3,6 +3,7 @@
 import { useActionState, useState, type FormEvent } from "react";
 import { caseStatuses, priorities, type TriageCase } from "@propexit/contracts";
 import { signIn, updateTriage } from "@/app/staff/actions";
+import { assignAndUpdateCase } from "@/app/admin/actions";
 import { statusLabels } from "@/lib/staff-labels";
 
 export function SignInForm() {
@@ -21,9 +22,9 @@ export function SignInForm() {
 
 export function TriageForm({ item }: { item: TriageCase }) {
   const [result, action, pending] = useActionState(updateTriage.bind(null, item.reference), {});
-  const [edits, setEdits] = useState({ version: item.version, status: item.status, priority: item.priority, nextAction: item.nextAction, assignToMe: Boolean(item.assignee) });
+  const [edits, setEdits] = useState({ version: item.version, status: item.status, priority: item.priority, nextAction: item.nextAction });
   const current = edits.version === item.version ? edits : {
-    version: item.version, status: item.status, priority: item.priority, nextAction: item.nextAction, assignToMe: Boolean(item.assignee),
+    version: item.version, status: item.status, priority: item.priority, nextAction: item.nextAction,
   };
   const input = <K extends keyof typeof current>(key: K, value: (typeof current)[K]) => setEdits({ ...current, [key]: value });
 
@@ -48,8 +49,33 @@ export function TriageForm({ item }: { item: TriageCase }) {
         </select></label>
         <label className="field field--wide">Next action<textarea name="nextAction" maxLength={500}
           value={current.nextAction} onChange={event => input("nextAction", event.currentTarget.value)} /></label>
-        <label className="checkbox field--wide"><input type="checkbox" name="assignToMe" checked={current.assignToMe}
-          onChange={event => input("assignToMe", event.currentTarget.checked)} />Assign to me</label>
+      </div>
+      <div className="form-actions"><button className="button button--primary" disabled={pending}>{pending ? "Saving…" : "Save changes"}</button></div>
+    </form>
+  );
+}
+
+export function AdminTriageForm({
+  item, users,
+}: {
+  item: TriageCase;
+  users: Array<{ id: number; fullName: string; role: string; active: boolean }>;
+}) {
+  const [result, action, pending] = useActionState(assignAndUpdateCase.bind(null, item.reference), {});
+  return (
+    <form className="form-card" action={action}>
+      <h2>Assign and triage</h2>
+      {result.error && <p className="form-error" role="alert">{result.error}</p>}
+      {result.message && <p role="status">{result.message}</p>}
+      <input type="hidden" name="version" value={item.version} />
+      <div className="form-grid">
+        <label className="field">Assignee<select name="assigneeAccountId" defaultValue={item.assigneeAccountId ? String(item.assigneeAccountId) : ""}>
+          <option value="">Unassigned</option>
+          {users.filter(user => user.active).map(user => <option key={user.id} value={user.id}>{user.fullName}</option>)}
+        </select></label>
+        <label className="field">Status<select name="status" defaultValue={item.status}>{caseStatuses.map(status => <option value={status} key={status}>{statusLabels[status]}</option>)}</select></label>
+        <label className="field">Priority<select name="priority" defaultValue={item.priority}>{priorities.map(priority => <option value={priority} key={priority}>{priority === "urgent" ? "Urgent" : "Routine"}</option>)}</select></label>
+        <label className="field field--wide">Next action<textarea name="nextAction" maxLength={500} defaultValue={item.nextAction} /></label>
       </div>
       <div className="form-actions"><button className="button button--primary" disabled={pending}>{pending ? "Saving…" : "Save changes"}</button></div>
     </form>

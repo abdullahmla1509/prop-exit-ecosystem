@@ -57,9 +57,26 @@ export const priorities = ["routine", "urgent"] as const;
 export const caseUpdateSchema = z.strictObject({
   status: z.enum(caseStatuses),
   priority: z.enum(priorities),
-  assignToMe: z.boolean(),
   nextAction: field(500),
   version: z.number().int().min(1),
+});
+export const adminCaseUpdateSchema = z.strictObject({
+  status: z.enum(caseStatuses),
+  priority: z.enum(priorities),
+  nextAction: field(500),
+  assigneeAccountId: z.number().int().positive().nullable().optional(),
+  version: z.number().int().min(1),
+});
+export const accountCreateSchema = z.strictObject({
+  email: field(254).pipe(z.email()),
+  fullName: field(120).min(2),
+  password: z.string().min(16).max(72),
+  role: z.enum(["admin", "staff"]),
+});
+export const accountUpdateSchema = z.strictObject({
+  fullName: field(120).min(2).optional(),
+  role: z.enum(["admin", "staff"]).optional(),
+  active: z.boolean().optional(),
 });
 export const staffCredentialsSchema = z.strictObject({
   email: field(254).pipe(z.email()),
@@ -69,10 +86,13 @@ export const queueQuerySchema = z.object({
   service: z.enum(serviceIds).optional(),
   status: z.enum(caseStatuses).optional(),
   priority: z.enum(priorities).optional(),
+  assigneeAccountId: z.coerce.number().int().positive().optional(),
+  unassigned: z.coerce.boolean().optional(),
   page: z.coerce.number().int().min(1).max(10000).default(1),
 });
 export type QueueQuery = z.infer<typeof queueQuerySchema>;
 export type CaseUpdate = z.infer<typeof caseUpdateSchema>;
+export type AdminCaseUpdate = z.infer<typeof adminCaseUpdateSchema>;
 export type CaseStatus = (typeof caseStatuses)[number];
 export type Priority = (typeof priorities)[number];
 
@@ -95,6 +115,8 @@ export interface TriageCase {
   priority: Priority;
   priorityReason: string | null;
   assignee: string | null;
+  assigneeAccountId: number | null;
+  legacyAssignee: string | null;
   nextAction: string;
   createdAt: string;
   version: number;

@@ -23,9 +23,9 @@ export async function signIn(_: ActionState, form: FormData): Promise<ActionStat
   }
   if (response.status === 429) return { error: "Too many sign-in attempts. Wait a minute and try again." };
   if (!response.ok) return { error: "The email or password was not recognized." };
-  const { token, expiresIn } = await response.json() as { token: string; expiresIn: number };
+  const { token, expiresIn, role } = await response.json() as { token: string; expiresIn: number; role: "admin" | "staff" };
   (await cookies()).set(staffCookie, token, { ...staffCookieSettings, maxAge: expiresIn });
-  redirect("/staff");
+  redirect(role === "admin" ? "/admin" : "/staff");
 }
 
 export async function signOut() {
@@ -38,7 +38,7 @@ export async function updateTriage(reference: string, _: ActionState, form: Form
   const token = await getStaffToken();
   if (!token) redirect("/staff/sign-in");
   const result = caseUpdateSchema.safeParse({
-    status: form.get("status"), priority: form.get("priority"), assignToMe: form.get("assignToMe") === "on",
+    status: form.get("status"), priority: form.get("priority"),
     nextAction: form.get("nextAction"), version: Number(form.get("version")),
   });
   if (!result.success) return { error: "Check the triage fields and try again." };

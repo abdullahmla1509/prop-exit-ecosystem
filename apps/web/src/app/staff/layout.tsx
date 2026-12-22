@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Wordmark } from "@/components/brand";
+import { DashboardLayout } from "@/components/dashboard-layout";
+import { getWorkspaceIdentity } from "@/lib/staff-session";
 
 export const metadata: Metadata = { title: "Staff Workspace", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-export default function StaffLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <header className="staff-header"><div className="shell"><Wordmark /><Link href="/staff" className="text-link">Staff workspace</Link></div></header>
-      <main id="main" className="staff-main section"><div className="shell">{children}</div></main>
-    </>
-  );
+export default async function StaffLayout({ children }: { children: React.ReactNode }) {
+  const identity = await getWorkspaceIdentity();
+  if (!identity) return <>{children}</>;
+  return <DashboardLayout identity={identity} role={identity?.role ?? "staff"} title={identity?.role === "admin" ? "Staff Oversight" : "Staff Workspace"}>{children}</DashboardLayout>;
 }

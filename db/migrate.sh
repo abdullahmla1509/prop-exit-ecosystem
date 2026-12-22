@@ -31,5 +31,7 @@ db <<SQL
 CREATE USER IF NOT EXISTS 'propexit'@'%' IDENTIFIED BY '$DB_PASSWORD';
 ALTER USER 'propexit'@'%' IDENTIFIED BY '$DB_PASSWORD';
 GRANT SELECT, INSERT, UPDATE ON propexit.consultation_cases TO 'propexit'@'%';
-GRANT INSERT ON propexit.case_events TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.accounts TO 'propexit'@'%';
+GRANT SELECT, INSERT ON propexit.case_events TO 'propexit'@'%';
+GRANT SELECT, INSERT ON propexit.audit_events TO 'propexit'@'%';
 SQL

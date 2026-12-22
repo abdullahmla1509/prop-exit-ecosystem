@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, LogOut } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { caseStatuses, priorities, queueQuerySchema, serviceIds, serviceLabels, type TriageQueue } from "@propexit/contracts";
 import { staffFetch } from "@/lib/staff-session";
 import { statusLabels } from "@/lib/staff-labels";
-import { signOut } from "./actions";
 
 export default async function Queue({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const input = await searchParams;
@@ -20,16 +19,25 @@ export default async function Queue({ searchParams }: { searchParams: Promise<Re
     if (filter.priority) params.set("priority", filter.priority);
     return params.toString();
   }
-  const response = await staffFetch("/cases?" + query(filter.page));
-  if (!response.ok) throw new Error("The triage queue is temporarily unavailable.");
+  const [response, summaryResponse] = await Promise.all([
+    staffFetch("/cases?" + query(filter.page)),
+    staffFetch("/summary"),
+  ]);
+  if (!response.ok || !summaryResponse.ok) throw new Error("The triage queue is temporarily unavailable.");
   const queue = await response.json() as TriageQueue;
+  const summary = await summaryResponse.json() as { total: number; newCount: number; urgentCount: number; inReviewCount: number };
   const pageCount = Math.max(1, Math.ceil(queue.total / queue.pageSize));
 
   return (
     <>
       <div className="section-heading">
-        <div><span className="eyebrow">Staff workspace</span><h1>Consultation triage</h1><p>Review enquiries, prioritize deadlines and assign the next action.</p></div>
-        <form action={signOut}><button className="button button--nav">Sign out <LogOut size={16} /></button></form>
+        <div><span className="eyebrow">My workspace</span><h1>My consultation dashboard</h1><p>Review assigned enquiries and update the next action.</p></div>
+      </div>
+      <div className="summary-grid">
+        <div className="summary-card"><span>Assigned cases</span><strong>{summary.total}</strong></div>
+        <div className="summary-card"><span>New</span><strong>{summary.newCount}</strong></div>
+        <div className="summary-card summary-card--urgent"><span>Urgent</span><strong>{summary.urgentCount}</strong></div>
+        <div className="summary-card"><span>In review</span><strong>{summary.inReviewCount}</strong></div>
       </div>
       <form action="/staff" className="queue-filters">
         <label className="field">Service<select name="service" defaultValue={filter.service ?? ""}><option value="">All services</option>

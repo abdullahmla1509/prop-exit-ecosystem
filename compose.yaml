@@ -44,8 +44,9 @@ services:
       DB_NAME: propexit
       DB_USER: propexit
       DB_PASSWORD: ${DB_PASSWORD:?Run node scripts/setup-local.mjs}
-      STAFF_EMAIL: ${STAFF_EMAIL:?Run node scripts/setup-local.mjs}
-      STAFF_PASSWORD: ${STAFF_PASSWORD:?Run node scripts/setup-local.mjs}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_FULL_NAME: ${ADMIN_FULL_NAME:-PropExit Administrator}
       STAFF_JWT_SECRET: ${STAFF_JWT_SECRET:?Run node scripts/setup-local.mjs}
     ports:
       - "127.0.0.1:3101:3000"
