@@ -12,6 +12,8 @@ const fields = `reference, service, full_name AS fullName, email, phone,
   notice_received AS noticeReceived, property_stage AS propertyStage,
   transaction_stage AS transactionStage, status, priority, priority_reason AS priorityReason,
   assignee, assignee_account_id AS assigneeAccountId, legacy_assignee AS legacyAssignee,
+  converted_client_id AS convertedClientId, converted_case_id AS convertedCaseId,
+  converted_at AS convertedAt, conversion_status AS conversionStatus,
   next_action AS nextAction, created_at AS createdAt, version`;
 
 @Injectable()
@@ -46,7 +48,7 @@ export class Cases {
     try {
       await tx.beginTransaction();
       const [rows] = await tx.execute<RowDataPacket[]>(
-        "SELECT id, version, status, priority, assignee, assignee_account_id AS assigneeAccountId FROM consultation_cases WHERE reference = ? FOR UPDATE",
+        "SELECT id, version, status, priority, assignee, assignee_account_id AS assigneeAccountId, converted_case_id AS convertedCaseId FROM consultation_cases WHERE reference = ? FOR UPDATE",
         [reference],
       );
       const current = rows[0];
@@ -65,6 +67,13 @@ export class Cases {
          next_action = ?, version = version + 1, updated_at = UTC_TIMESTAMP() WHERE id = ?`,
         [input.status, input.priority, assigneeName, input.assigneeAccountId ?? null, input.nextAction, current.id],
       );
+      if (current.convertedCaseId) {
+        await tx.execute(
+          `UPDATE cases SET assignee_account_id = ?, next_action = ?, priority = ?,
+           version = version + 1, updated_at = UTC_TIMESTAMP() WHERE id = ?`,
+          [input.assigneeAccountId ?? null, input.nextAction, input.priority, current.convertedCaseId],
+        );
+      }
       await tx.execute("INSERT INTO case_events (case_id, action, actor, details) VALUES (?, ?, ?, ?)", [
         current.id, "triage.admin.updated", actor.name,
         JSON.stringify({

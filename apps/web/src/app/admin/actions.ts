@@ -1,6 +1,8 @@
 "use server";
 
 import { accountCreateSchema, accountUpdateSchema, adminCaseUpdateSchema } from "@propexit/contracts";
+import { conversionSchema } from "@propexit/contracts";
+import { caseUpdateDetailsSchema } from "@propexit/contracts";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { api, bearer, jsonHeaders } from "@/lib/api";
@@ -36,6 +38,8 @@ export async function assignAndUpdateCase(reference: string, _: AdminActionState
   revalidatePath("/admin/consultations");
   revalidatePath("/staff");
   revalidatePath("/admin/consultations/" + reference);
+  revalidatePath("/admin/consultations");
+  revalidatePath("/admin/cases");
   return { message: "Case updated." };
 }
 
@@ -73,4 +77,49 @@ export async function updateAccount(id: number, _: AdminActionState, form: FormD
   revalidatePath("/admin/consultations");
   revalidatePath("/staff");
   return { message: "Account access updated." };
+}
+
+export async function convertEnquiry(reference: string, _: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const token = await tokenOrRedirect();
+  const result = conversionSchema.safeParse({
+    version: Number(form.get("version")),
+    clientId: form.get("clientId") ? Number(form.get("clientId")) : null,
+    confirmIdentity: form.get("confirmIdentity") === "on" ? true : undefined,
+    fullName: form.get("fullName") || undefined,
+    email: form.get("email") || undefined,
+    phone: form.get("phone") || undefined,
+    createClient: form.get("createClient") === "on",
+  });
+  if (!result.success) return { error: "Confirm identity and create or link a client before conversion." };
+  const response = await api("/admin/consultations/" + reference + "/convert", {
+    method:"POST",headers:{...jsonHeaders,...bearer(token)},body:JSON.stringify(result.data),
+  });
+  if (!response.ok) {
+    if (response.status === 409) return { error:"The enquiry changed. Reload it before conversion." };
+    return { error:"Unable to convert the enquiry." };
+  }
+  revalidatePath("/admin/consultations");
+  revalidatePath("/admin/cases");
+  const converted = await response.json() as { caseId:number };
+  redirect("/admin/cases/" + converted.caseId);
+}
+
+export async function updateCaseDetails(caseId: number, _: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const token = await tokenOrRedirect();
+  const result = caseUpdateDetailsSchema.safeParse({
+    status: form.get("status"),
+    originalDeadline: form.get("originalDeadline") || null,
+    noticeDeadline: form.get("noticeDeadline") || null,
+    nextAction: form.get("nextAction"),
+    version: Number(form.get("version")),
+  });
+  if (!result.success) return { error:"Check the case status and deadlines." };
+  const response=await api("/cases/"+caseId,{
+    method:"PATCH",headers:{...jsonHeaders,...bearer(token)},body:JSON.stringify(result.data),
+  });
+  if (response.status===409) return { error:"This case changed. Reload it before saving." };
+  if (!response.ok) return { error:"Unable to update the case." };
+  revalidatePath("/admin/cases/"+caseId);
+  revalidatePath("/staff/cases-detail/"+caseId);
+  return { message:"Case details updated." };
 }

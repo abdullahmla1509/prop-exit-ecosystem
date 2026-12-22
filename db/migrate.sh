@@ -34,4 +34,12 @@ GRANT SELECT, INSERT, UPDATE ON propexit.consultation_cases TO 'propexit'@'%';
 GRANT SELECT, INSERT, UPDATE ON propexit.accounts TO 'propexit'@'%';
 GRANT SELECT, INSERT ON propexit.case_events TO 'propexit'@'%';
 GRANT SELECT, INSERT ON propexit.audit_events TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.clients TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.cases TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.case_notes TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.case_documents TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.case_followups TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.case_proposals TO 'propexit'@'%';
+GRANT SELECT, INSERT, UPDATE ON propexit.case_proposal_versions TO 'propexit'@'%';
+GRANT SELECT, INSERT ON propexit.case_proposal_milestones TO 'propexit'@'%';
 SQL

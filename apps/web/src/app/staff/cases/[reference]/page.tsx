@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { serviceLabels, type TriageCase } from "@propexit/contracts";
 import { ArrowLeft } from "lucide-react";
 import { staffFetch } from "@/lib/staff-session";
-import { TriageForm } from "@/components/staff-forms";
+import { ConversionForm, TriageForm } from "@/components/staff-forms";
 import { statusLabels } from "@/lib/staff-labels";
 
 export default async function CasePage({ params }: { params: Promise<{ reference: string }> }) {
@@ -13,6 +13,8 @@ export default async function CasePage({ params }: { params: Promise<{ reference
   if (response.status === 404) notFound();
   if (!response.ok) throw new Error("Unable to load the case.");
   const item = await response.json() as TriageCase;
+  const conversionResponse = await staffFetch("/cases/" + reference + "/conversion");
+  const conversion = conversionResponse.ok ? await conversionResponse.json() : null;
   const details = [
     ["Email", item.email], ["Phone", item.phone], ["Property or area", item.property],
     ["Property stage", item.propertyStage], ["Transaction stage", item.transactionStage],
@@ -37,6 +39,7 @@ export default async function CasePage({ params }: { params: Promise<{ reference
           {item.summary && <><h3>Client summary</h3><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{item.summary}</p></>}
         </section>
         <TriageForm item={item} />
+        {conversion && <ConversionForm item={item} conversion={conversion} role="staff" />}
       </div>
     </>
   );

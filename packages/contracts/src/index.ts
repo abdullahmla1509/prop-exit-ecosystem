@@ -117,6 +117,10 @@ export interface TriageCase {
   assignee: string | null;
   assigneeAccountId: number | null;
   legacyAssignee: string | null;
+  convertedClientId: number | null;
+  convertedCaseId: number | null;
+  convertedAt: string | null;
+  conversionStatus: "open" | "converted";
   nextAction: string;
   createdAt: string;
   version: number;
@@ -128,3 +132,51 @@ export interface TriageQueue {
   page: number;
   pageSize: number;
 }
+
+export const conversionSchema = z.strictObject({
+  version: z.number().int().min(1),
+  clientId: z.number().int().positive().nullable().optional(),
+  confirmIdentity: z.literal(true),
+  fullName: field(120).min(2).optional(),
+  email: field(254).pipe(z.email()).optional(),
+  phone: field(35).optional(),
+  createClient: z.boolean(),
+});
+export type ConversionInput = z.infer<typeof conversionSchema>;
+export const noteSchema = z.strictObject({ body: field(5000).min(1), version: z.number().int().min(1).optional() });
+export const documentSchema = z.strictObject({
+  category: field(60).min(1),
+  filename: field(255).min(1),
+  mimeType: z.enum(["application/pdf", "image/jpeg", "image/png"]),
+  contentBase64: z.string().min(1).max(14000000),
+});
+export const followupSchema = z.strictObject({
+  title: field(180).min(1),
+  dueDate: z.iso.date().optional(),
+  dueAt: z.string().datetime({ offset: true }).optional(),
+  priority: z.enum(["routine", "high", "urgent"]),
+  ownerAccountId: z.number().int().positive(),
+  note: field(1000).optional(),
+});
+export const followupUpdateSchema = z.strictObject({
+  status: z.enum(["open","completed","cancelled","rescheduled"]),
+  dueDate: z.iso.date().optional(),
+  dueAt: z.string().datetime({ offset: true }).optional(),
+  version: z.number().int().min(1),
+});
+export const proposalSchema = z.strictObject({
+  type: z.enum(["grace-period","revised-instalments","settlement"]),
+  title: field(180).min(1),
+  amount: z.number().nonnegative().optional(),
+  proposedDate: z.iso.date().optional(),
+  assumptions: field(5000).optional(),
+  conditions: field(5000).optional(),
+  terms: field(5000).optional(),
+});
+export const caseUpdateDetailsSchema = z.strictObject({
+  status: z.enum(["open","in-progress","awaiting-client","awaiting-third-party","closed"]),
+  originalDeadline: z.iso.date().nullable().optional(),
+  noticeDeadline: z.iso.date().nullable().optional(),
+  nextAction: field(500),
+  version: z.number().int().min(1),
+});

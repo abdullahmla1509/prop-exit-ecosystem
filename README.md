@@ -22,6 +22,7 @@ docker compose up --build -d
 - Website and consultation form at http://localhost:3100 and http://localhost:3100/consultation.
 - Staff queue at http://localhost:3100/staff. Sign in with `STAFF_EMAIL` and `STAFF_PASSWORD` from your local `.env`.
 - Admin and staff dashboards use database-backed accounts. The setup helper creates a random first admin through `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`. Sign in at http://localhost:3100/staff/sign-in; admins continue to `/admin` and staff continue to `/staff`.
+- Migration `003_case_management.sql` adds clients, authoritative cases, notes, documents, follow-ups and proposals. Uploaded files use the private `case-documents` Docker volume mounted only by the API. Add approved virus/malware scanning before production use; the current local phase uses file type, size and content-signature validation.
 - API readiness at http://localhost:3101/v1/health. The expected response is `{"status":"ok"}`.
 - MariaDB is bound to `127.0.0.1:3308`. This matches the configured pilot dialect. The migration service applies versioned SQL once before the API starts.
 - Optional phpMyAdmin. Run `docker compose --profile tools up -d phpmyadmin` and open http://localhost:8081.

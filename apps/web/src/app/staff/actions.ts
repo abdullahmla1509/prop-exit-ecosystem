@@ -1,6 +1,8 @@
 "use server";
 
 import { caseUpdateSchema, staffCredentialsSchema } from "@propexit/contracts";
+import { conversionSchema } from "@propexit/contracts";
+import { caseUpdateDetailsSchema } from "@propexit/contracts";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -59,4 +61,42 @@ export async function updateTriage(reference: string, _: ActionState, form: Form
   revalidatePath("/staff");
   revalidatePath("/staff/cases/" + reference);
   return { message: "Changes saved." };
+}
+
+export async function convertEnquiry(reference: string, _: ActionState, form: FormData): Promise<ActionState> {
+  const token = await getStaffToken();
+  if (!token) redirect("/staff/sign-in");
+  const result = conversionSchema.safeParse({
+    version:Number(form.get("version")),
+    clientId:form.get("clientId") ? Number(form.get("clientId")) : null,
+    confirmIdentity:form.get("confirmIdentity") === "on" ? true : undefined,
+    fullName:form.get("fullName") || undefined,
+    email:form.get("email") || undefined,
+    phone:form.get("phone") || undefined,
+    createClient:form.get("createClient") === "on",
+  });
+  if (!result.success) return { error:"Confirm the identity and create or link a client." };
+  const response=await api("/staff/cases/"+reference+"/convert",{method:"POST",headers:{...jsonHeaders,...bearer(token)},body:JSON.stringify(result.data)});
+  if (response.status===401) redirect("/staff/sign-in");
+  if (!response.ok) return { error:"Unable to convert this enquiry." };
+  revalidatePath("/staff");
+  revalidatePath("/staff/cases-list");
+  const converted=await response.json() as {caseId:number};
+  redirect("/staff/cases-detail/"+converted.caseId);
+}
+
+export async function updateCaseDetails(caseId:number,_:ActionState,form:FormData):Promise<ActionState>{
+  const token=await getStaffToken();
+  if(!token) redirect("/staff/sign-in");
+  const result=caseUpdateDetailsSchema.safeParse({
+    status:form.get("status"),originalDeadline:form.get("originalDeadline")||null,
+    noticeDeadline:form.get("noticeDeadline")||null,nextAction:form.get("nextAction"),version:Number(form.get("version")),
+  });
+  if(!result.success) return {error:"Check the case status and deadlines."};
+  const response=await api("/cases/"+caseId,{method:"PATCH",headers:{...jsonHeaders,...bearer(token)},body:JSON.stringify(result.data)});
+  if(response.status===409) return {error:"This case changed. Reload it before saving."};
+  if(!response.ok) return {error:"Unable to update the case."};
+  revalidatePath("/staff/cases-detail/"+caseId);
+  revalidatePath("/admin/cases/"+caseId);
+  return {message:"Case details updated."};
 }

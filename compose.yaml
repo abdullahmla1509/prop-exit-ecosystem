@@ -29,12 +29,21 @@ services:
       - ./db/migrate.sh:/migrate.sh:ro
     entrypoint: ["sh", "/migrate.sh"]
 
+  case-storage:
+    image: busybox:1.37
+    volumes:
+      - case-documents:/data
+    command: ["sh","-c","mkdir -p /data && chown -R 1000:1000 /data && chmod 700 /data"]
+    restart: "no"
+
   api:
     build:
       context: .
       target: api
     depends_on:
       migrate:
+        condition: service_completed_successfully
+      case-storage:
         condition: service_completed_successfully
     environment:
       NODE_ENV: production
@@ -48,6 +57,9 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       ADMIN_FULL_NAME: ${ADMIN_FULL_NAME:-PropExit Administrator}
       STAFF_JWT_SECRET: ${STAFF_JWT_SECRET:?Run node scripts/setup-local.mjs}
+      CASE_STORAGE_DIR: /var/lib/propexit/uploads
+    volumes:
+      - case-documents:/var/lib/propexit/uploads
     ports:
       - "127.0.0.1:3101:3000"
     healthcheck:
@@ -84,3 +96,4 @@ services:
 
 volumes:
   db-data:
+  case-documents:

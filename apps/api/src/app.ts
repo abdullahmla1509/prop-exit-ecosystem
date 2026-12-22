@@ -3,9 +3,10 @@ import { APP_GUARD } from "@nestjs/core";
 import { JwtModule } from "@nestjs/jwt";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { Cases } from "./cases";
-import { AdminController, ConsultationController, HealthController, StaffController } from "./controllers";
+import { AdminController, CaseController, ConsultationController, HealthController, StaffController } from "./controllers";
 import { Database } from "./database";
 import { StaffAuth, StaffGuard } from "./staff";
+import { Workspace } from "./workspace";
 
 @Module({
   imports: [
@@ -18,7 +19,7 @@ import { StaffAuth, StaffGuard } from "./staff";
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
   ],
-  controllers: [HealthController, ConsultationController, StaffController, AdminController],
-  providers: [Database, Cases, StaffAuth, StaffGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  controllers: [HealthController, ConsultationController, StaffController, AdminController, CaseController],
+  providers: [Database, Cases, Workspace, StaffAuth, StaffGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOut } from "@/app/staff/actions";
 import { ScrollText, LayoutDashboard, LogOut, MessagesSquare, Globe2, Users, BriefcaseBusiness } from "lucide-react";
+import { FolderKanban } from "lucide-react";
 
 type Identity = { name: string; email: string; role: "admin" | "staff" } | null;
 
@@ -11,12 +12,14 @@ export function DashboardLayout({
   const links = admin ? [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admin/consultations", label: "Consultations", icon: MessagesSquare },
+    { href: "/admin/cases", label: "Cases", icon: FolderKanban },
     { href: "/admin/users", label: "Users", icon: Users },
     { href: "/admin/audit", label: "Audit Log", icon: ScrollText },
     { href: "/staff", label: "Staff Workspace", icon: BriefcaseBusiness },
   ] : [
     { href: "/staff", label: "My Dashboard", icon: LayoutDashboard },
     { href: "/staff", label: "My Consultations", icon: MessagesSquare },
+    { href: "/staff/cases-list", label: "Cases", icon: FolderKanban },
   ];
   return (
     <div className="dashboard-shell">
