@@ -9,6 +9,14 @@ import type { ServiceId } from "@propexit/contracts";
 import { services, steps, guides } from "@/lib/content";
 import { ScrollOrnament } from "@/components/scroll-ornament";
 import { IntakeForm } from "@/components/intake-form";
+import { randomUUID } from "node:crypto";
+import { publicMetadata } from "@/lib/public-seo";
+
+export const metadata = publicMetadata({
+  path: "/",
+  title: "Dubai Property Consultations | PropExit",
+  description: "Private sale, resale, purchase and developer payment consultations in Dubai.",
+});
 
 const serviceIcons: Record<ServiceId, LucideIcon> = {
   "sale-resale": Landmark,
@@ -26,7 +34,10 @@ const faqs = [
   ["Can I discuss resale and payment concerns together?", "Yes. Tell us both issues and identify any deadlines so we can discuss the relevant questions and practical next steps."],
 ];
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ reference?: string | string[]; formError?: string | string[] }> }) {
+  const { reference, formError } = await searchParams;
+  const submittedReference = typeof reference === "string" && /^PX-[A-Z0-9]{20}$/.test(reference) ? reference : undefined;
+  const lowScriptError = typeof formError === "string" ? formError : undefined;
   return (
     <>
       <section className="hero" data-scroll-section>
@@ -171,7 +182,12 @@ export default function Home() {
               <ScrollOrnament kind="prism" />
             </div>
             <div className="contact-form">
-              <IntakeForm initialService="unsure" />
+              <IntakeForm
+                initialService="unsure"
+                initialRequestId={randomUUID()}
+                submittedReference={submittedReference}
+                formError={lowScriptError}
+              />
             </div>
           </div>
         </div>

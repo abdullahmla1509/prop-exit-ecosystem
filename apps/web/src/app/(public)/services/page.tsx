@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { ConsultationCta, PageIntro, ServiceGrid } from "@/components/service-ui";
 import { services } from "@/lib/content";
+import { publicMetadata } from "@/lib/public-seo";
 
-export const metadata: Metadata = { title: "Property Consultation & Developer Payment Services" };
+export const metadata: Metadata = publicMetadata({
+  path: "/services",
+  title: "Property & Developer Payment Services",
+  description: "Explore PropExit sale, purchase and developer payment consultation services.",
+});
 
 export default function ServicesPage() {
   return (

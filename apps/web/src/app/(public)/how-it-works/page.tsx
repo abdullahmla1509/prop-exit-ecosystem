@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { ConsultationCta, PageIntro, Steps } from "@/components/service-ui";
+import { publicMetadata } from "@/lib/public-seo";
 
-export const metadata: Metadata = { title: "How It Works" };
+export const metadata: Metadata = publicMetadata({
+  path: "/how-it-works",
+  title: "How PropExit Consultations Work",
+  description: "Learn how PropExit consultations move from your situation to a practical agreed next step.",
+});
 
 export default function Process() {
   return (

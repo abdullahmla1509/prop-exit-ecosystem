@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { ConsultationCta, PageIntro } from "@/components/service-ui";
+import { publicMetadata } from "@/lib/public-seo";
 
-export const metadata: Metadata = { title: "Frequently Asked Questions" };
+export const metadata: Metadata = publicMetadata({
+  path: "/faq",
+  title: "Frequently Asked Questions",
+  description: "Answers about property consultations, developer notices, deadlines and combined concerns.",
+});
 
 const questions = [
   ["Can I ask about both a resale and a developer payment?", "Yes. Tell us about both issues and flag any payment or notice deadline so we can identify which needs attention first."],

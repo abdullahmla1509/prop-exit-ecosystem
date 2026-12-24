@@ -3,6 +3,7 @@ import path from "node:path";
 
 const config: NextConfig = {
   output: "standalone",
+  trailingSlash: false,
   outputFileTracingRoot: path.join(__dirname, "../.."),
   turbopack: { root: path.join(__dirname, "../..") },
   poweredByHeader: false,

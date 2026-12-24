@@ -3,8 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ConsultationCta, PageIntro } from "@/components/service-ui";
 import { guides } from "@/lib/content";
+import { publicMetadata } from "@/lib/public-seo";
 
-export const metadata: Metadata = { title: "Dubai Property & Developer Payment Guides" };
+export const metadata: Metadata = publicMetadata({
+  path: "/guides",
+  title: "Dubai Property & Payment Guides",
+  description: "Practical PropExit checklists for property decisions, developer notices and payment plans.",
+});
 
 export default function Guides() {
   return (

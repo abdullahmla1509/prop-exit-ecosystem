@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-seo";
 import { PageIntro } from "@/components/service-ui";
 
-export const metadata: Metadata = { title: "Pilot Privacy Notice", robots: { index: false } };
+export const metadata: Metadata = publicMetadata({
+  path: "/privacy",
+  title: "Pilot Privacy Notice",
+  description: "Read the PropExit pilot privacy notice for consultation enquiries.",
+  noindex: true,
+});
 
 export default function Privacy() {
   return (

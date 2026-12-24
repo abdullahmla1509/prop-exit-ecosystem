@@ -4,25 +4,44 @@ import { useRef, useState, useTransition, type FormEvent, type ReactNode } from 
 import Link from "next/link";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import { isPaymentSupport, isTransaction, serviceIds, serviceLabels, type ServiceId } from "@propexit/contracts";
-import { submitConsultation, type SubmissionState } from "@/app/consultation-actions";
+import type { SubmissionState } from "@/app/consultation-actions";
 import { deadlineNote } from "@/lib/content";
 
-export function IntakeForm({ initialService }: { initialService: ServiceId }) {
+export function IntakeForm({
+  initialService,
+  initialRequestId,
+  submittedReference,
+  formError,
+}: {
+  initialService: ServiceId;
+  initialRequestId: string;
+  submittedReference?: string;
+  formError?: string;
+}) {
   const [service, setService] = useState(initialService);
   const [notice, setNotice] = useState("");
   const [result, setResult] = useState<SubmissionState>({});
   const [pending, startTransition] = useTransition();
-  const requestId = useRef("");
+  const requestId = useRef(initialRequestId);
   const response = useRef<HTMLDivElement>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    requestId.current ||= crypto.randomUUID();
     data.set("requestId", requestId.current);
     startTransition(async () => {
-      const next = await submitConsultation(data).catch(() => ({ error: "We couldn’t send your request. Please try again." }));
-      setResult(next);
+      try {
+        const response = await fetch("/consultation-submit", {
+          method: "POST",
+          body: data,
+          headers: { accept: "application/json" },
+          cache: "no-store",
+        });
+        const next = await response.json() as SubmissionState;
+        setResult(next);
+      } catch {
+        setResult({ error: "We couldn’t send your request. Please try again." });
+      }
       requestAnimationFrame(() => response.current?.focus());
     });
   }
@@ -42,21 +61,26 @@ export function IntakeForm({ initialService }: { initialService: ServiceId }) {
     {values.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
   </>;
 
-  if (result.reference) return (
+  const confirmedReference = result.reference || submittedReference;
+  if (confirmedReference) return (
     <div className="form-card success-card" ref={response} tabIndex={-1} role="status">
       <CircleCheck size={38} strokeWidth={1.55} />
       <h2>Request received.</h2>
-      <p>Your reference is <span className="ref">{result.reference}</span>. Keep it for follow-up.</p>
+      <p>Your reference is <span className="ref">{confirmedReference}</span>. Keep it for follow-up.</p>
       {isPaymentSupport(service) && <p className="notice">{deadlineNote}</p>}
       <Link className="button button--nav" href="/services">Explore services <ArrowRight size={17} /></Link>
     </div>
   );
 
   return (
-    <form className="form-card" id="request" onSubmit={submit} aria-busy={pending}>
+    <form className="form-card" id="request" method="post" action="/consultation-submit" onSubmit={submit} aria-busy={pending}>
+      <input type="hidden" name="requestId" value={requestId.current} />
       <h2>Your consultation request</h2>
       <p>During local and staging testing, use sample details.</p>
       {result.error && <div ref={response} tabIndex={-1} role="alert" className="form-error">{result.error}</div>}
+      {formError && !result.error && <div ref={response} tabIndex={-1} role="alert" className="form-error">
+        {formError === "check-fields" ? "Check the highlighted fields and try again." : "We couldn’t send your request. Please try again shortly."}
+      </div>}
       <div className="form-grid">
         {field("service", "What would you like help with?", <select {...attributes("service")} value={service}
           onChange={event => { setService(event.currentTarget.value as ServiceId); setNotice(""); setResult({}); }}>
