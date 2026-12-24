@@ -183,13 +183,9 @@ export class EditorialController {
     }
   }
   private async authorize(req: StaffRequest) {
-    const actor = req.staff.accountId;
-    const [rows] = await this.db.pool.execute<RowDataPacket[]>(
-      "SELECT account_id FROM editorial_editors WHERE account_id=?",
-      [actor],
-    );
-    if (!rows.length) throw new ForbiddenException();
-    return actor;
+    // StaffGuard reloads the active account for every protected request.
+    if (req.staff.role !== "admin") throw new ForbiddenException();
+    return req.staff.accountId;
   }
 
   @Post("images/upload")

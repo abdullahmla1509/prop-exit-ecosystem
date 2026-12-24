@@ -83,6 +83,7 @@ export const staffCredentialsSchema = z.strictObject({
   password: z.string().min(1).max(200),
 });
 export const queueQuerySchema = z.object({
+  q: field(100).optional(),
   service: z.enum(serviceIds).optional(),
   status: z.enum(caseStatuses).optional(),
   priority: z.enum(priorities).optional(),

@@ -20,9 +20,9 @@ const fields = `reference, service, full_name AS fullName, email, phone,
 export class Cases {
   constructor(private readonly db: Database) {}
 
-  async summary(scope?: { role: "admin" | "staff"; accountId: number }) {
-    const scopeSql = scope?.role === "staff" ? " WHERE assignee_account_id = ?" : "";
-    const values = scope?.role === "staff" ? [scope.accountId] : [];
+  async summary(scope: { role: "admin" | "staff"; accountId: number }) {
+    const scopeSql = scope.role === "staff" ? " WHERE assignee_account_id = ?" : "";
+    const values = scope.role === "staff" ? [scope.accountId] : [];
     const [rows] = await this.db.pool.execute<RowDataPacket[]>(`
       SELECT
         COUNT(*) AS total,
@@ -153,7 +153,7 @@ export class Cases {
     }
   }
 
-  async list(query: QueueQuery, scope?: { role: "admin" | "staff"; accountId: number }): Promise<TriageQueue> {
+  async list(query: QueueQuery, scope: { role: "admin" | "staff"; accountId: number }): Promise<TriageQueue> {
     const filters: string[] = [];
     const values: string[] = [];
     for (const key of ["service", "status", "priority"] as const) {
@@ -163,10 +163,14 @@ export class Cases {
         values.push(value);
       }
     }
-    if (scope?.role === "staff") filters.push("assignee_account_id = ?");
+    if (query.q) {
+      filters.push("(LOCATE(?, full_name) OR LOCATE(?, reference) OR LOCATE(?, email))")
+      values.push(query.q,query.q,query.q)
+    }
+    if (scope.role === "staff") filters.push("assignee_account_id = ?");
     if (query.unassigned) filters.push("assignee_account_id IS NULL");
     if (query.assigneeAccountId) filters.push("assignee_account_id = ?");
-    if (scope?.role === "staff") values.push(String(scope.accountId));
+    if (scope.role === "staff") values.push(String(scope.accountId));
     if (query.assigneeAccountId) values.push(String(query.assigneeAccountId));
     const where = filters.length ? "WHERE " + filters.join(" AND ") : "";
     const [count] = await this.db.pool.execute<RowDataPacket[]>(
@@ -180,9 +184,9 @@ export class Cases {
     return { cases: rows, total: Number(count[0].total), page: query.page, pageSize };
   }
 
-  async get(reference: string, scope?: { role: "admin" | "staff"; accountId: number }): Promise<TriageCase> {
-    const scopeFilter = scope?.role === "staff" ? " AND assignee_account_id = ?" : "";
-    const scopeValues = scope?.role === "staff" ? [scope.accountId] : [];
+  async get(reference: string, scope: { role: "admin" | "staff"; accountId: number }): Promise<TriageCase> {
+    const scopeFilter = scope.role === "staff" ? " AND assignee_account_id = ?" : "";
+    const scopeValues = scope.role === "staff" ? [scope.accountId] : [];
     const [rows] = await this.db.pool.execute<(TriageCase & RowDataPacket)[]>(
       `SELECT ${fields} FROM consultation_cases WHERE reference = ?${scopeFilter}`, [reference, ...scopeValues],
     );

@@ -25,7 +25,7 @@ export default async function CasePage({ params }: { params: Promise<{ reference
 
   return (
     <>
-      <Link className="text-link" href="/staff"><ArrowLeft size={16} /> Back to triage</Link>
+      <Link className="text-link" href="/staff/consultations"><ArrowLeft size={16} /> Back to triage</Link>
       <div className="section-heading">
         <div><span className="eyebrow">{item.reference}</span><h1>{item.fullName}</h1><p>{serviceLabels[item.service]} · {statusLabels[item.status]}</p></div>
         <span className={"badge" + (item.priority === "urgent" ? " badge--urgent" : "")}>{item.priority === "urgent" ? "Urgent" : "Routine"}</span>

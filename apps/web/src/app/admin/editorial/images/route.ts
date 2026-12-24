@@ -1,10 +1,12 @@
 import { socialImageLimit } from "@propexit/contracts";
 import { api, bearer } from "@/lib/api";
-import { getStaffToken } from "@/lib/staff-session";
+import { getStaffToken, getWorkspaceIdentity } from "@/lib/staff-session";
 
 export async function POST(request: Request) {
   const token = await getStaffToken();
   if (!token) return new Response(null, { status: 401 });
+  if ((await getWorkspaceIdentity())?.role !== "admin")
+    return new Response(null, { status: 403 });
   if (
     request.headers.get("content-type") !== "application/octet-stream" ||
     request.headers.get("x-editorial-upload") !== "image"

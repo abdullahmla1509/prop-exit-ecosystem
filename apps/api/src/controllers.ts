@@ -47,6 +47,15 @@ export class ConsultationController {
 export class StaffController {
   constructor(private readonly auth: StaffAuth, private readonly cases: Cases, private readonly workspace: Workspace) {}
 
+  @Get("me")
+  @Header("Cache-Control","private, no-store")
+  @UseGuards(StaffGuard)
+  @Throttle({ default: { limit: 900, ttl: 60000 } })
+  me(@Req() request:StaffRequest) {
+    const {sub,role,name,email}=request.staff;
+    return {sub,role,name,email};
+  }
+
   @Post("session")
   @HttpCode(200)
   @Header("Cache-Control", "no-store")
@@ -231,6 +240,14 @@ export class CaseController {
     if (!/^\d+$/.test(id)) throw new NotFoundException("Case not found.");
     const input=validate(noteSchema,body);
     return this.workspace.addNote(Number(id),input.body,this.scope(request));
+  }
+
+  @Get(":id/activity")
+  @Header("Cache-Control","no-store")
+  @UseGuards(StaffGuard)
+  activity(@Param("id") id:string,@Req() request:StaffRequest){
+    if(!/^\d+$/.test(id))throw new NotFoundException();
+    return this.workspace.activity(Number(id),this.scope(request))
   }
 
   @Get(":id/notes")

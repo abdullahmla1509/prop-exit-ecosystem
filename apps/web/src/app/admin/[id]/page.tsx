@@ -1,6 +1,6 @@
 import { section, editorialId, kindOf } from "@propexit/contracts";
 import { redirect, notFound } from "next/navigation";
-import { authenticatedFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 export default async function Directory({
   params,
   searchParams,
@@ -9,12 +9,11 @@ export default async function Directory({
   searchParams: Promise<{ page?: string; q?: string }>;
 }) {
   const { id } = await params;
-  if (editorialId.safeParse(id).success)
-    redirect("/staff/editorial/" + kindOf(id) + "/" + id);
+
   if (!section.safeParse(id).success) notFound();
   const { page = "1", q = "" } = await searchParams;
   const query = new URLSearchParams({ page, q });
-  const res = await authenticatedFetch(
+  const res = await adminFetch(
     "/editorial/section/" + id + "?" + query,
   );
   if ([400, 403, 404].includes(res.status)) notFound();
@@ -34,7 +33,7 @@ export default async function Directory({
     }[];
     more: boolean;
   } = await res.json();
-  const root = "/staff/editorial/" + id;
+  const root = "/admin/" + id;
   const noun = id === "guides" ? "Guide" : "Article";
   return (
     <section className="studio">

@@ -36,6 +36,7 @@ async function run() {
   const port = Number(process.env.PILOT_TEST_PORT);
   assert(port > 0 && port !== 3308);
   const schema = "fixture_" + randomUUID().replaceAll("-", "");
+  const storage=fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'pe-case-'))
   const db = await mysql.createConnection({
     host,
     port,
@@ -60,13 +61,15 @@ async function run() {
     for (const file of migrations.slice(0, 4)) await migrate(file);
     const password = randomUUID();
     await db.execute(
-      "INSERT INTO accounts(email,full_name,password_hash,role) VALUES('fixture@example.com','Fixture',?,'staff')",
+      "INSERT INTO accounts(email,full_name,password_hash,role) VALUES('fixture@example.com','Fixture',?,'admin')",
       [require("bcryptjs").hashSync(password, 4)],
     );
+    for(const i of [2,3])await db.execute("INSERT INTO accounts(email,full_name,password_hash,role) VALUES(?,?,?,'staff')",["staff"+i+"@example.com","Staff "+i,require("bcryptjs").hashSync(password,4)])
     await migrate(migrations[4]);
     await migrate(migrations[5]);
     await migrate(migrations[5]);
     await migrate(migrations[4]);
+    await db.query("INSERT INTO editorial_editors VALUES(2)")
     await migrate(migrations[6]);
     await db.query("CREATE USER " + principal + " IDENTIFIED BY ?", [
       dbPassword,
@@ -89,6 +92,7 @@ async function run() {
         API_BIND_HOST: host,
         DB_HOST: host,
         DB_PORT: String(port),
+        CASE_STORAGE_DIR:storage,
         DB_NAME: schema,
         DB_USER: account,
         DB_PASSWORD: dbPassword,
@@ -104,7 +108,7 @@ async function run() {
     await start(
       dir + "server.js",
       [],
-      { HOSTNAME: host, PORT: "39100", API_INTERNAL_URL: api },
+      { STAFF_COOKIE_SECURE:"false",HOSTNAME: host, PORT: "39100", API_INTERNAL_URL: api },
       base + "/about",
     );
     const login = await fetch(api + "/staff/session", {
@@ -124,16 +128,7 @@ async function run() {
         body: JSON.stringify(data),
       });
     assert.equal((await fetch(api + "/editorial/notice")).status, 401);
-    assert.equal((await edit("notice")).status, 403);
-    assert.equal((await edit("section/guides", {})).status, 403);
-    assert.equal((await edit("section/articles")).status, 403);
-    assert.equal(
-      (await fetch(api + "/editorial/section/articles", { method: "POST" }))
-        .status,
-      401,
-    );
-    assert.equal((await edit("images/upload",{})).status,403)
-    await db.query("INSERT INTO editorial_editors VALUES(1)");
+    assert.equal((await edit("notice")).status,200)
     const preview = async (id = "notice") => (await edit(id)).json();
     const check = async (path, status = 200, method = "GET") => {
       const tick = performance.now();
@@ -345,7 +340,7 @@ async function run() {
       const data = new URLSearchParams({
         requestId: randomUUID(),
         fullName: "Fixture",
-        email: "fixture@example.com",
+        email: p==="/"?"home@example.com":"consult@example.com",
         service: "grace-period",
         paymentStatus: "upcoming",
         noticeReceived: "no",
@@ -366,22 +361,7 @@ async function run() {
       (await db.query("SELECT COUNT(*) n FROM consultation_cases"))[0][0].n,
       2,
     );
-    const [[fixture]] = await db.query(
-      "SELECT reference FROM consultation_cases LIMIT 1",
-    );
-    const consultation = () =>
-      fetch(api + "/staff/cases/" + fixture.reference, {
-        headers: { authorization: "Bearer " + token },
-      });
-    assert.ok([403, 404].includes((await consultation()).status));
-    await db.execute(
-      "UPDATE consultation_cases SET assignee_account_id=1 WHERE reference=?",
-      [fixture.reference],
-    );
-    assert.equal((await consultation()).status, 200);
-    await db.query("DELETE FROM editorial_editors WHERE account_id=1");
-    assert.equal((await edit("notice")).status, 403);
-    await db.query("INSERT INTO editorial_editors VALUES(1)");
+    await require("./verify-roles.cjs")({db,token,password,api,base,browser})
     for (let i = 1; i <= 25; i++) {
       const id = "article-" + i;
       const entry = {
@@ -429,6 +409,11 @@ async function run() {
     if (created) await db.query("DROP USER " + principal);
     await db.query("DROP DATABASE " + schema);
     await db.end();
+    for(const key of fs.readdirSync(storage)){
+      assert.match(key,/^[a-f0-9-]{36}$/)
+      fs.unlinkSync(require('node:path').join(storage,key))
+    }
+    fs.rmdirSync(storage)
     await closing;
   }
 }

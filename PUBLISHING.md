@@ -1,6 +1,36 @@
 # Publishing tracker
 
-See Milestone 3 below for current routes, limits and deployment.
+## Current access policy and menu map
+
+All active admins may operate all modules. Publishing is admin-only. Legacy editorial_editors rows are retained as history and confer no privileges. Do not grant legacy access or promote a staff account solely to publish unless full administration rights are intended. Authentication uses /staff/sign-in with role-specific landing pages. Sign out clears the shared session cookie.
+
+| Module | Admin | Staff |
+| --- | --- | --- |
+| Dashboard | /admin | /staff |
+| Consultations | /admin/consultations | /staff/consultations |
+| Consultation detail | /admin/consultations/{reference} | /staff/cases/{reference} |
+| Workspace | /admin/cases | /staff/cases-list |
+| Workspace detail | /admin/cases/{id} | /staff/cases-detail/{id} |
+| Guides | /admin/guides | Denied |
+| Articles | /admin/articles | Denied |
+| Users | /admin/users | Denied |
+| Audit | /admin/audit | Denied |
+
+- Staff menus contain Consultations, Workspace and Dashboard in that order. Counts, queue filters, search, conversion matches and workspace records use server-derived scope. Case reads hold the assignment lock across dependent queries including documents. Changes become effective on subsequent requests, including old links and still-valid session tokens. Downloaded files and information already displayed cannot be recalled.
+- /staff/editorial/{guides,articles} and their /create and /{record} pages redirect authenticated admins to their /admin equivalents. Pilot aliases /staff/editorial/grace and /staff/editorial/notice resolve to /admin/guides/grace and /admin/articles/notice. Admin visits to the old staff queue, consultation and workspace routes return to matching admin pages. Safe pagination, search and filter parameters are retained. Staff are sent to /staff for admin-only pages. Anonymous page requests go to sign-in. Legacy writes are denied. The old upload endpoint has been retired.
+- New uploads use /admin/editorial/images. Private previews use /admin/editorial-images/{name}. Legacy ?preview=1 requests also require a current admin. Published /editorial-images/{name}, /guides, /articles, public details and sitemap retain their original visibility rules and URLs.
+- No new migration. Use the existing migrations through 007_editorial_images.sql and the current table grants. Back up the database and private storage. Verify schema_migrations, editorial_images, existing staff assignments and the notice article state before rollout. Build matching API and web images. Deploy the API first to close legacy staff access, then switch the web image. Never reset volumes. Revert only to a compatible admin-only pair or restrict editorial traffic during recovery. A pre-change API would restore legacy grant access.
+
+## Admin migration verification, 2026-12-24
+
+Baseline 04141b9. Windows, isolated MariaDB 11.4.5 with migrations 001 through 007, Nest, standalone Next production build and Edge via Playwright. npm test (14 tests), npm run typecheck, npm run build and node scripts/verify-editorial.cjs passed. The fixture runner used PILOT_TEST_PORT=33941 and PILOT_PLAYWRIGHT pointing to the temporary Playwright installation.
+
+- Desktop and mobile sign-in and navigation covered an admin without a grant and two staff accounts, one with a legacy grant. Direct requests covered protected pages, redirects, private cache headers, writes, previews, scoped search and counts, child records, role changes, disabled accounts and document access after reassignment in open sessions.
+- Both editors passed create, edit, Markdown, image selection, alt text, replacement, private removal and publishing checks. Public image visibility, withdrawal, scheduled release, metadata, sitemap, no-script navigation, both intake surfaces and outage handling passed. Local article response headers took 20–74 ms with 25,291–25,772 decoded bytes. These are fixture observations only.
+- Changed API files under apps/api/src include controllers.ts, main.ts, editorial.ts, cases.ts and workspace.ts, plus packages/contracts/src/index.ts. Web changes cover next.config.ts, proxy.ts, lib/staff-session.ts, lib/protected-request.ts, components/dashboard-layout.tsx, globals.css, admin and staff route trees, image handlers and the document handler. Verification lives in scripts/verify-roles.cjs, scripts/verify-editorial.cjs and scripts/editorial-forms.cjs. See EDITORIAL_HANDOFF.md for editor guidance.
+- Temporary schema and users removed. Docker was unavailable. Existing deployment data, proxy behavior, live notice and image state, and external checks remain unverified.
+
+Earlier milestone results below describe the original verification environments.
 
 ## Milestone 2 pilot
 Baseline c9cb638, clean Windows checkout. Root instructions and foundation tests available. External audit, handoff, brief and plan absent from checkout. Next 16.5.3 App Router, Nest 11.2.14, mysql2 UTC strings, Compose MariaDB 11.4, numbered SQL via db/migrate.sh. No existing CMS, analytics tag or separate CDN config found.
@@ -10,7 +40,7 @@ Pilot transfers only /guides/request-developer-grace-period to editors. Incoming
 
 1. Back up the existing database and retain the previous images. Check the canonical origin and proxy in the intended environment. Keep HTML, API, errors, redirects and sitemap out of shared caches. The internal API must be trusted and private. Keep UTC clocks synchronized.
 2. Build matching images with `docker compose build api web`. Start db, run `docker compose run --rm migrate`, then start the API. Check migration 005 in schema_migrations. Query `/v1/editorial/public?path=/guides/request-developer-grace-period` on the internal API. Compare the title, intro and three points against c9cb638. Confirm the notice draft is absent and the Dubai Land Department link is in project-status. Switch web traffic only after this check. Check the four static guides, both intake forms, sitemap and access controls again. No volume resets.
-3. A database administrator can grant a verified active account editorial access with a parameterized `INSERT INTO editorial_editors(account_id) SELECT id FROM accounts WHERE id=? AND active=1`. Revoke with `DELETE FROM editorial_editors WHERE account_id=?`. No grants by default. Sign in normally and visit `/staff/editorial/grace` or `/staff/editorial/notice`. These pages preview saved drafts. PropExit is the sole organizational byline. Verify copy, social media rights, labels, HTTPS destinations and placement before confirming. The new article text is a proposal awaiting approval.
+3. Sign in as an active administrator and visit `/admin/guides/grace` or `/admin/articles/notice`. PropExit is the sole organizational byline. Verify copy, social media rights, labels, HTTPS destinations and placement before confirming. The new article text is a proposal awaiting approval.
 4. Save privately or publish the form directly. Dubai wall time uses UTC+04. Start is inclusive and end exclusive. Blank expiry clears expiry on the new release. Only one pending release is retained. A replacement cancels pending releases. Saving a draft leaves any schedule intact. Unpublish ends visibility and cancels pending releases. First release is the earliest effective noncancelled revision start, independent of displayed date. For the migrated guide this measures editorial cutover only. Source order is array order. Cross-links work in both directions while either endpoint requests them. To remove a link clear it at its originating record. Version conflicts return 409. Reload before retrying.
 5. Roll back to a compatible editorial-aware build with the same schema. Before the first editorial change the old web image is safe only if its static guide matches the approved live version and path. After any withdrawal or rename keep editorial routing in place or serve maintenance responses until fixed. Never restore withdrawn copy via a static fallback. Preserve migrations and path history.
 
@@ -21,7 +51,7 @@ Windows, Node 24.21, isolated MariaDB 11.4.5 and production Next standalone on l
 After build use `node scripts/verify-editorial.cjs` with PILOT_TEST_PORT set to a disposable loopback MariaDB port (tested 33941), PILOT_TEST_PASSWORD if needed, and PILOT_PLAYWRIGHT pointing to an installed Playwright package for Edge. Requires schema and user creation privileges and free ports 39100/39101. Creates random fixtures. Tested migrations 001-004 with account data then 005, grants from migrate.sh, repeat application and withdrawal replay. Anonymous and ungranted previews refused. Tested separate assignment and editorial checks, duplicate release race, backdated leap day, byline, JSON-LD, history, scheduled visibility and expiry, private edit, relationship removal, source edits, alias with attribution, withdrawal, 11-article pagination, sitemap, GET/HEAD and API shutdown. Tested native submission validation, retry and duplicate reference on the shared handler. Mobile Edge 390px without scripts followed guide to article, reload, back, service and consultation. Authenticated Edge saved a private headline. First article response headers in 31 ms and 25,754 decoded bytes. Subsequent samples 26-153 ms on localhost. These are lab observations only.
 
 - Database and API changes in db/migrations/005_editorial.sql, db/migrate.sh, packages/contracts/src/{editorial,index}.ts and apps/api/src/{editorial,app,main}.ts.
-- Web changes under apps/web in next.config.ts, src/proxy.ts, src/lib/{editorial,public-seo,content,api,staff-session}.ts, src/components/{editorial,static-guide}.tsx, src/app/sitemap.ts, public home, guides, services, articles and staff/editorial/[id] pages, editor and action.
+- Web changes under apps/web in next.config.ts, src/proxy.ts, src/lib/{editorial,public-seo,content,api,staff-session}.ts, src/components/{editorial,static-guide}.tsx, src/app/sitemap.ts, public home, guides, services, articles and admin/[id] pages, editor and action.
 - Checks in scripts/verify-editorial.cjs, apps/api/test/editorial.test.cjs and apps/web/test/public-foundation.test.cjs.
 
 ## Milestone 2 open gates
@@ -34,7 +64,7 @@ Working tree based on bdf6b54. Next 16 App Router and standalone Node, Nest 11, 
 
 ### Editing and incoming links
 
-- Sign in through /staff/sign-in. A signed-in account with an explicit editorial_editors row sees Guides and Articles in the dashboard. Lists are /staff/editorial/guides and /staff/editorial/articles. Creation routes append /create. Saved editors append the immutable record ID. /staff/editorial/grace and /staff/editorial/notice redirect to the corresponding guide and article editors. All staff pages and editorial API reads are private and uncached. Authorization is checked again for each operation.
+- Sign in through /staff/sign-in with an active admin account. Lists are /admin/guides and /admin/articles. Creation routes append /create. Saved editors append the immutable record ID. Preview and editing share an authenticated, uncached page.
 - Read [the AI writing handoff](./EDITORIAL_HANDOFF.md). The external assistant and original MGA workflow were unavailable in this checkout. The documented interface is a human-reviewed Markdown paste. No other brand, credentials, scripts or automatic publishing are imported.
 - Creation is an atomic draft, path reservation and audit insert. Retrying the same creation key and content returns the same ID. Another request with a reserved slug fails. The ID namespace fixes the type. Draft slugs also reserve their path. Published aliases redirect directly to the live revision only. Review prior reservations before attempting to reuse a discarded slug.
 - The private preview shows the last saved body. Saving a pilot edit converts the structured sections to Markdown, preserving legacy heading IDs and reference placement. Existing released revisions stay untouched. Unpublished edits and scheduled releases remain separate. The article date is independent of visibility and defaults to the Dubai release day. Optional editorial notes and keyword planning stay out of the CMS.
@@ -51,7 +81,7 @@ If rollback is needed, leave the additive columns and indexes in place. Before a
 ### File map
 
 - db/migrations/006_editorial_sections.sql adds derived kind, creation key and indexes. apps/api/src/editorial.ts and main.ts implement the API and scoped parser. packages/contracts/src/editorial.ts and markdown.ts, the contracts manifest and package-lock.json define validation, Markdown and dependencies.
-- apps/web/src/app/staff/editorial/[id] contains the lists, typed editor, form and actions. components/dashboard-layout.tsx, components/editorial.tsx and app/globals.css cover navigation, body and table rendering. lib/public-request.ts, lib/editorial.ts, proxy.ts and app/sitemap.ts handle request data and discovery. Public home, guide and article directories and service details consume these projections.
+- apps/web/src/app/admin/[id] contains the lists, typed editor, form and actions. components/dashboard-layout.tsx, components/editorial.tsx and app/globals.css cover navigation, body and table rendering. lib/public-request.ts, lib/editorial.ts, proxy.ts and app/sitemap.ts handle request data and discovery. Public home, guide and article directories and service details consume these projections.
 - apps/api/test/editorial.test.cjs, scripts/verify-editorial.cjs and scripts/editorial-forms.cjs cover validation and the fixture lifecycle. The previous local verification command still applies. Set PILOT_PLAYWRIGHT to exercise the browser portion. Use an isolated MariaDB server only.
 
 Broader expansion of the existing public pages remains the next implementation batch.
@@ -64,11 +94,11 @@ Docker was unavailable. Still open are Compose and the shell migration runner, p
 
 ### Sidebar and social image uploads · 24 December 2026
 
-The shared dashboard now appends Guides and Articles to the sidebar and mobile menu when the Nest editorial access check succeeds. These links lead to /staff/editorial/guides and /staff/editorial/articles. An admin or staff account still needs an explicit editorial grant.
+The shared dashboard exposes Guides and Articles only to active admins, in both menus.
 
 Apply 007_editorial_images.sql after 006 through db/migrate.sh and deploy matching API and web builds with the updated lockfile. The app needs SELECT and INSERT on editorial_images. Back up that table with the editorial revisions. Do not roll back to a version that only understands HTTPS image fields after attaching managed images.
 
-Choose a file from the Social image control, review the preview, add descriptive alternative text and save. Selection uploads immediately through /api/editorial/images. The API validates decoded JPEG, PNG or WebP up to 5 MiB and 25 megapixels, strips metadata and fits the image into a 1200 × 630 JPEG. Existing external HTTPS images remain supported. Remove detaches the image on save. Private replacements do not affect the current public revision. Unattached images and earlier versions remain in the database for now. Monitor storage and review unreferenced assets before any cleanup.
+Choose a file from the Social image control, review the preview, add descriptive alternative text and save. Selection uploads immediately through /admin/editorial/images. The API validates decoded JPEG, PNG or WebP up to 5 MiB and 25 megapixels, strips metadata and fits the image into a 1200 × 630 JPEG. Existing external HTTPS images remain supported. Remove detaches the image on save. Private replacements do not affect the current public revision. Unattached images and earlier versions remain in the database for now. Monitor storage and review unreferenced assets before any cleanup.
 
 Only effective public revisions make /editorial-images/{name} available. The public guide and article metadata, X cards and JSON-LD reference the absolute image URL. Preview requires editorial access. Image responses are uncached and images are excluded from the page sitemap. External social networks can retain their own copies. Confirm production upload size limits and crawler access before deployment.
 

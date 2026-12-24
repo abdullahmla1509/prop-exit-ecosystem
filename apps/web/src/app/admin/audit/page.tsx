@@ -1,9 +1,9 @@
-import { workspaceFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 
 export default async function AdminAudit({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const input = await searchParams;
   const page = /^\d+$/.test(String(input.page)) ? Math.max(1, Number(input.page)) : 1;
-  const response = await workspaceFetch("/admin/audit?page=" + page);
+  const response = await adminFetch("/admin/audit?page=" + page);
   if (!response.ok) throw new Error("The audit log is unavailable.");
   const audit = await response.json() as {
     events: Array<{ id: number; actorEmail: string | null; action: string; targetType: string; targetId: string; createdAt: string }>;

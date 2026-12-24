@@ -1,3 +1,4 @@
+import {protectedRequest} from "@/lib/protected-request"
 import { NextRequest, NextResponse } from "next/server";
 import { guides, services } from "@/lib/content";
 import { handoff, readPublic } from "@/lib/public-request";
@@ -22,6 +23,7 @@ function error(request: NextRequest, status: 404 | 503) {
 }
 export async function proxy(request: NextRequest) {
   const { pathname: path, searchParams: q } = request.nextUrl;
+  if(/^\/(staff|admin)(\/|$)/.test(path))return protectedRequest(request)
   const slug = path.split("/")[2];
   if (path === "/services") return NextResponse.next();
   if (path.startsWith("/services/"))
@@ -71,7 +73,7 @@ export async function proxy(request: NextRequest) {
   }
 }
 export const config = {
-  matcher: [
+  matcher: ["/admin/:path*","/staff/:path*",
     "/services/:path*",
     "/guides/:path*",
     "/articles/:path*",

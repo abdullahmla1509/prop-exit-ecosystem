@@ -81,10 +81,10 @@ module.exports = async function verifyForms({
     const title = guide
       ? "Prepare correspondence for a Dubai project"
       : "When should I record developer correspondence?";
-    const root = base + "/staff/editorial/" + kind;
+    const root = base + "/admin/" + kind;
     await editor.goto(root);
     for(const section of ['guides','articles']){
-      const target='a[href="/staff/editorial/'+section+'"]'
+      const target='a[href="/admin/'+section+'"]'
       assert.equal(await editor.locator('.dashboard-sidebar '+target).count(),1)
       assert.equal(await editor.locator('.dashboard-mobile-menu '+target).count(),1)
     }
@@ -199,7 +199,26 @@ module.exports = async function verifyForms({
       assert.ok(!live.firstRelease.startsWith("2019"));
     }
     await editor.waitForLoadState("networkidle");
+    await picker.setInputFiles("apps/web/public/dubai-skyline.webp")
+    await editor.waitForFunction(previous=>{const img=document.querySelector('.social-preview');return img&&img.naturalWidth===1200&&!img.src.endsWith(previous)},image)
+    await field("Image alternative").fill("Replacement image")
+    await submit("Save and preview")
+    const replacement=(await preview(id)).copy.image.url
+    assert.notEqual(replacement,image)
+    assert.equal((await fetch(base+image)).status,200)
+    assert.equal((await fetch(base+replacement)).status,404)
+    await editor.waitForLoadState("networkidle")
+    await submit("Publish now")
+    assert.equal((await fetch(base+image)).status,404)
+    assert.equal((await fetch(base+replacement)).status,200)
+    await editor.waitForLoadState("networkidle")
+    await button("Remove image").click()
+    await submit("Save and preview")
+    assert.equal((await preview(id)).copy.image,undefined)
+    assert.equal((await fetch(base+replacement)).status,200)
+    await editor.waitForLoadState("networkidle")
     await submit("Unpublish");
+    assert.equal((await fetch(base+replacement)).status,404)
     assert.equal((await fetch(base+image)).status,404)
     console.log(noun,'sidebar, picker, private preview and social image release passed')
     await check(path, 404);

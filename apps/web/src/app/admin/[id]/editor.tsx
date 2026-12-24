@@ -32,7 +32,7 @@ export function Editor({
     try {
       if (!file.size || file.size > socialImageLimit)
         throw Error("Choose an image up to 5 MB.");
-      const res = await fetch("/api/editorial/images", {
+      const res = await fetch("/admin/editorial/images", {
         method: "POST",
         headers: {
           "Content-Type": "application/octet-stream",
@@ -129,7 +129,7 @@ export function Editor({
             show({ [key]: result.error });
           } else {
             window.location.assign(
-              "/staff/editorial/" + kind + "/" + result.id,
+              "/admin/" + kind + "/" + result.id,
             );
             return;
           }
@@ -244,7 +244,7 @@ export function Editor({
             {socialImagePath.test(c.image.url) ? (
               <img
                 className="social-preview"
-                src={c.image.url + "?preview=1"}
+                src={"/admin"+c.image.url}
                 width="1200"
                 height="630"
                 alt={c.image.alt || "Social image preview"}
@@ -324,7 +324,7 @@ export function Editor({
             <a
               target="_blank"
               rel="noopener"
-              href={"/staff/editorial/" + kindOf(key) + "/" + key}
+              href={"/admin/" + kindOf(key) + "/" + key}
             >
               {options.find((o) => o.id === key)?.title || key}
             </a>{" "}

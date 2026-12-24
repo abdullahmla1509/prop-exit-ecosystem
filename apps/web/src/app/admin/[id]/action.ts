@@ -1,5 +1,5 @@
 "use server";
-import { authenticatedFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 import {
   section,
   editorialId,
@@ -15,7 +15,7 @@ export async function submit(
   const root = "/editorial/section/" + section.parse(kind);
   if (id && kindOf(editorialId.parse(id)) !== kind)
     return { error: "Incorrect section" };
-  const res = await authenticatedFetch(root + (id ? "/" + id : ""), {
+  const res = await adminFetch(root + (id ? "/" + id : ""), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -26,7 +26,7 @@ export async function submit(
   return { id: String(id || data.id) };
 }
 export async function choices(kind: Section, query: string) {
-  const res = await authenticatedFetch(
+  const res = await adminFetch(
     "/editorial/section/" +
       section.parse(kind) +
       "?q=" +

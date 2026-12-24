@@ -27,10 +27,29 @@ export class Workspace {
     return rows[0];
   }
 
+  // Hold the assignment lock until the child read (including file retrieval) finishes.
+  private async readCase<T>(caseId:number,scope:Scope,read:(tx:PoolConnection)=>Promise<T>) {
+    const tx=await this.db.pool.getConnection()
+    try {
+      await tx.beginTransaction()
+      await this.authorizedCase(tx,caseId,scope)
+      const result=await read(tx)
+      await tx.commit()
+      return result
+    } catch(e) { await tx.rollback();throw e } finally {tx.release()}
+  }
+
+  async activity(caseId:number,scope:Scope){
+    return this.readCase(caseId,scope,async tx=>{
+      const [rows]=await tx.execute<RowDataPacket[]>("SELECT e.action,e.actor,e.created_at AS createdAt FROM case_events e JOIN cases c ON c.consultation_id=e.case_id WHERE c.id=? ORDER BY e.id DESC LIMIT 100",[caseId])
+      return rows
+    })
+  }
+
   async suggestions(reference: string, scope: Scope) {
     const [source] = await this.db.pool.execute<RowDataPacket[]>(
-      "SELECT id, full_name AS fullName, email, phone, assignee_account_id AS assigneeAccountId, converted_case_id AS convertedCaseId, conversion_status AS conversionStatus, version FROM consultation_cases WHERE reference = ?",
-      [reference],
+      "SELECT id, full_name AS fullName, email, phone, assignee_account_id AS assigneeAccountId, converted_case_id AS convertedCaseId, conversion_status AS conversionStatus, version FROM consultation_cases WHERE reference = ?" + (scope.role==="staff"?" AND assignee_account_id=?":""),
+      scope.role==="staff"?[reference,scope.accountId]:[reference],
     );
     if (!source[0]) throw new NotFoundException("Enquiry not found.");
     if (scope.role === "staff" && Number(source[0].assigneeAccountId) !== scope.accountId) {
@@ -45,8 +64,8 @@ export class Workspace {
       if (normalizedEmail) { clauses.push("normalized_email = ?"); values.push(normalizedEmail); }
       if (normalizedPhone) { clauses.push("normalized_phone = ?"); values.push(normalizedPhone); }
       const [rows] = await this.db.pool.execute<RowDataPacket[]>(
-        `SELECT id, full_name AS fullName, email, phone FROM clients WHERE ${clauses.join(" OR ")} LIMIT 10`,
-        values,
+        `SELECT id, full_name AS fullName, email, phone FROM clients WHERE (${clauses.join(" OR ")}) ${scope.role==="staff"?"AND EXISTS (SELECT 1 FROM cases c WHERE c.client_id=clients.id AND c.assignee_account_id=?)":""} LIMIT 10`,
+        scope.role==="staff"?[...values,scope.accountId]:values,
       );
       matches = rows;
     }
@@ -74,8 +93,8 @@ export class Workspace {
          full_name AS fullName, email, phone, assignee_account_id AS assigneeAccountId,
          converted_case_id AS convertedCaseId, converted_client_id AS convertedClientId,
          conversion_status AS conversionStatus, version, request_id AS requestId
-         FROM consultation_cases WHERE reference = ? FOR UPDATE`,
-        [reference],
+         FROM consultation_cases WHERE reference = ? ${scope.role==="staff"?"AND assignee_account_id=?":""} FOR UPDATE`,
+        scope.role==="staff"?[reference,scope.accountId]:[reference],
       );
       const source = sourceRows[0];
       if (!source) throw new NotFoundException("Enquiry not found.");
@@ -89,7 +108,7 @@ export class Workspace {
       if (source.version !== input.version) throw new ConflictException("This enquiry changed. Reload it before conversion.");
       let clientId = input.clientId ?? null;
       if (clientId) {
-        const [clients] = await tx.execute<RowDataPacket[]>("SELECT id FROM clients WHERE id = ? FOR SHARE", [clientId]);
+        const [clients] = await tx.execute<RowDataPacket[]>("SELECT id FROM clients WHERE id = ?"+(scope.role==="staff"?" AND EXISTS (SELECT 1 FROM cases c WHERE c.client_id=clients.id AND c.assignee_account_id=?)":"")+" LOCK IN SHARE MODE", scope.role==="staff"?[clientId,scope.accountId]:[clientId]);
         if (!clients[0]) throw new BadRequestException("The selected client does not exist.");
       } else if (input.createClient) {
         const fullName = input.fullName?.trim() || source.fullName;
@@ -132,6 +151,7 @@ export class Workspace {
       return { caseId: insertCase.insertId, reference: caseReference, converted: true, retried: false };
     } catch (error) {
       await tx.rollback();
+      if((error as {code?:string}).code==="ER_DUP_ENTRY")throw new ConflictException("This record needs an administrator to confirm the client match.")
       throw error;
     } finally {
       tx.release();
@@ -145,12 +165,11 @@ export class Workspace {
       `SELECT c.id,c.reference,cl.full_name AS clientName,c.service,c.status,c.priority,
               c.original_deadline AS originalDeadline,c.notice_deadline AS noticeDeadline,
               c.next_action AS nextAction,c.updated_at AS updatedAt,c.version,
-              COALESCE(a.full_name,ca.full_name) AS assignee,
-              COALESCE(c.assignee_account_id,cc.assignee_account_id) AS assigneeAccountId
+              a.full_name AS assignee,
+              c.assignee_account_id AS assigneeAccountId
        FROM cases c JOIN clients cl ON cl.id=c.client_id
        LEFT JOIN accounts a ON a.id=c.assignee_account_id
        LEFT JOIN consultation_cases cc ON cc.id=c.consultation_id
-       LEFT JOIN accounts ca ON ca.id=cc.assignee_account_id
        ${staffFilter} ORDER BY c.updated_at DESC`,
       values,
     );
@@ -158,30 +177,21 @@ export class Workspace {
   }
 
   async getCase(caseId: number, scope: Scope) {
-    const tx = await this.db.pool.getConnection();
-    try {
-      const caseRow = await this.authorizedCase(tx, caseId, scope);
+    return this.readCase(caseId,scope,async tx=>{
       const [rows] = await tx.execute<RowDataPacket[]>(
         `SELECT c.*,cl.full_name AS clientName,cl.email AS clientEmail,cl.phone AS clientPhone,
                 cc.service AS service,
                 cc.reference AS consultationReference,
-                COALESCE(a.full_name,ca.full_name) AS assignee,
-                COALESCE(c.assignee_account_id,cc.assignee_account_id) AS assigneeAccountId
+                a.full_name AS assignee,
+                c.assignee_account_id AS assigneeAccountId
          FROM cases c JOIN clients cl ON cl.id=c.client_id
          JOIN consultation_cases cc ON cc.id=c.consultation_id
          LEFT JOIN accounts a ON a.id=c.assignee_account_id
-         LEFT JOIN accounts ca ON ca.id=cc.assignee_account_id
          WHERE c.id=?`,
         [caseId],
       );
-      if (rows[0] && !rows[0].assignee_account_id && rows[0].assigneeAccountId) {
-        await tx.execute(
-          "UPDATE cases SET assignee_account_id=? WHERE id=?",
-          [rows[0].assigneeAccountId,caseId],
-        );
-      }
       return rows[0];
-    } finally { tx.release(); }
+    });
   }
 
   async updateCase(caseId: number, input: {
@@ -226,9 +236,7 @@ export class Workspace {
   }
 
   async notes(caseId: number, scope: Scope) {
-    const tx = await this.db.pool.getConnection();
-    try {
-      await this.authorizedCase(tx, caseId, scope);
+    return this.readCase(caseId,scope,async tx=>{
       const [rows] = await tx.execute<RowDataPacket[]>(
         `SELECT n.id,n.body,n.status,n.created_at AS createdAt,n.updated_at AS updatedAt,a.full_name AS author
          FROM case_notes n JOIN accounts a ON a.id=n.author_account_id
@@ -236,7 +244,7 @@ export class Workspace {
         [caseId],
       );
       return rows;
-    } finally { tx.release(); }
+    });
   }
 
   async addDocument(caseId: number, input: {
@@ -278,9 +286,7 @@ export class Workspace {
   }
 
   async documents(caseId: number, scope: Scope) {
-    const tx = await this.db.pool.getConnection();
-    try {
-      await this.authorizedCase(tx, caseId, scope);
+    return this.readCase(caseId,scope,async tx=>{
       const [rows] = await tx.execute<RowDataPacket[]>(
         `SELECT d.id,d.category,d.original_filename AS filename,d.mime_type AS mimeType,d.size_bytes AS sizeBytes,
          d.status,d.uploaded_at AS uploadedAt,a.full_name AS uploader
@@ -289,13 +295,11 @@ export class Workspace {
         [caseId],
       );
       return rows;
-    } finally { tx.release(); }
+    });
   }
 
   async downloadDocument(caseId: number, documentId: number, scope: Scope) {
-    const tx = await this.db.pool.getConnection();
-    try {
-      await this.authorizedCase(tx, caseId, scope);
+    return this.readCase(caseId,scope,async tx=>{
       const [rows] = await tx.execute<RowDataPacket[]>(
         "SELECT storage_key AS storageKey,mime_type AS mimeType,original_filename AS filename FROM case_documents WHERE id=? AND case_id=? AND status='active'",
         [documentId, caseId],
@@ -307,7 +311,7 @@ export class Workspace {
         [scope.accountId, String(documentId), JSON.stringify({ caseId })],
       );
       return { buffer, mimeType: rows[0].mimeType, filename: rows[0].filename };
-    } finally { tx.release(); }
+    });
   }
 
   async addFollowup(caseId: number, input: any, scope: Scope) {
@@ -315,6 +319,7 @@ export class Workspace {
     try {
       await tx.beginTransaction();
       await this.authorizedCase(tx, caseId, scope);
+      if(scope.role==="staff" && input.ownerAccountId!==scope.accountId)throw new ForbiddenException();
       const [owner] = await tx.execute<RowDataPacket[]>(
         "SELECT id FROM accounts WHERE id=? AND active=TRUE",
         [input.ownerAccountId],
@@ -332,16 +337,14 @@ export class Workspace {
   }
 
   async followups(caseId: number, scope: Scope) {
-    const tx = await this.db.pool.getConnection();
-    try {
-      await this.authorizedCase(tx, caseId, scope);
+    return this.readCase(caseId,scope,async tx=>{
       const [rows] = await tx.execute<RowDataPacket[]>(
         `SELECT f.*,a.full_name AS owner FROM case_followups f JOIN accounts a ON a.id=f.owner_account_id
          WHERE f.case_id=? ORDER BY COALESCE(f.due_at,f.due_date) ASC`,
         [caseId],
       );
       return rows;
-    } finally { tx.release(); }
+    });
   }
 
   async updateFollowup(caseId: number, followupId: number, input: {
@@ -404,9 +407,7 @@ export class Workspace {
   }
 
   async proposals(caseId: number, scope: Scope) {
-    const tx = await this.db.pool.getConnection();
-    try {
-      await this.authorizedCase(tx, caseId, scope);
+    return this.readCase(caseId,scope,async tx=>{
       const [rows] = await tx.execute<RowDataPacket[]>(
         `SELECT p.*,v.id AS latestVersionId,v.version AS latestVersion,v.amount,v.proposed_date AS proposedDate,
                 v.confirmed_date AS confirmedDate,v.assumptions,v.conditions,v.terms,v.client_approved_at AS clientApprovedAt
@@ -416,7 +417,7 @@ export class Workspace {
         [caseId],
       );
       return rows;
-    } finally { tx.release(); }
+    });
   }
 
   async proposalMilestone(caseId: number, proposalId: number, input: {

@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { TriageCase } from "@propexit/contracts";
-import { workspaceFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 import { AdminTriageForm, ConversionForm } from "@/components/staff-forms";
 import { statusLabels } from "@/lib/staff-labels";
 
 export default async function AdminCaseDetail({ params }: { params: Promise<{ reference: string }> }) {
   const { reference } = await params;
   const [caseResponse, usersResponse, conversionResponse] = await Promise.all([
-    workspaceFetch("/admin/cases/" + reference),
-    workspaceFetch("/admin/users"),
-    workspaceFetch("/admin/consultations/" + reference + "/conversion"),
+    adminFetch("/admin/cases/" + reference),
+    adminFetch("/admin/users"),
+    adminFetch("/admin/consultations/" + reference + "/conversion"),
   ]);
   if (caseResponse.status === 404) return <div className="form-card"><h1>Case not found</h1><Link className="text-link" href="/admin/consultations">Back to queue</Link></div>;
   if (!caseResponse.ok || !usersResponse.ok) throw new Error("The case is unavailable.");

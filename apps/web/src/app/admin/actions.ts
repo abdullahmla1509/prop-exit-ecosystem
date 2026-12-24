@@ -6,11 +6,12 @@ import { caseUpdateDetailsSchema } from "@propexit/contracts";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { api, bearer, jsonHeaders } from "@/lib/api";
-import { getStaffToken } from "@/lib/staff-session";
+import { requireRole,getStaffToken } from "@/lib/staff-session";
 
 export interface AdminActionState { message?: string; error?: string }
 
 async function tokenOrRedirect() {
+  await requireRole("admin")
   const token = await getStaffToken();
   if (!token) redirect("/staff/sign-in");
   return token;
@@ -36,6 +37,7 @@ export async function assignAndUpdateCase(reference: string, _: AdminActionState
   if (!response.ok) return { error: "Unable to save the case." };
   revalidatePath("/admin");
   revalidatePath("/admin/consultations");
+  revalidatePath("/staff/consultations");
   revalidatePath("/staff");
   revalidatePath("/admin/consultations/" + reference);
   revalidatePath("/admin/consultations");
@@ -75,6 +77,7 @@ export async function updateAccount(id: number, _: AdminActionState, form: FormD
   }
   revalidatePath("/admin/users");
   revalidatePath("/admin/consultations");
+  revalidatePath("/staff/consultations");
   revalidatePath("/staff");
   return { message: "Account access updated." };
 }

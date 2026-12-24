@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { editorialId, section, kindOf, type Copy } from "@propexit/contracts";
 import { asMarkdown } from "@propexit/contracts/dist/markdown";
 import { notFound } from "next/navigation";
-import { authenticatedFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 import { Body } from "@/components/editorial";
 import { Editor } from "../editor";
 export default async function Studio({
@@ -20,7 +20,7 @@ export default async function Studio({
     (!editorialId.safeParse(record).success || kindOf(record) !== kind)
   )
     notFound();
-  const response = await authenticatedFetch(
+  const response = await adminFetch(
     create
       ? "/editorial/access/check"
       : "/editorial/section/" + kind + "/" + record,
@@ -61,7 +61,7 @@ export default async function Studio({
       };
   return (
     <section className="studio">
-      <a href={"/staff/editorial/" + kind}>All {kind}</a>
+      <a href={"/admin/" + kind}>All {kind}</a>
       <h1>
         {create ? "Create" : "Edit"} {noun}
       </h1>

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { workspaceFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 
 export default async function AdminOverview() {
-  const response = await workspaceFetch("/admin/summary");
+  const response = await adminFetch("/admin/summary");
   if (!response.ok) throw new Error("The admin overview is unavailable.");
   const summary = await response.json() as {
     total: number; newCount: number; urgentCount: number; unassignedCount: number; inReviewCount: number;

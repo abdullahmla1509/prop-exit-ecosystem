@@ -1,10 +1,10 @@
-import { workspaceFetch } from "@/lib/staff-session";
+import { adminFetch } from "@/lib/staff-session";
 import { AccountAccessForm, CreateAccountForm } from "@/components/account-forms";
 
 type Account = { id: number; fullName: string; email: string; role: "admin" | "staff"; active: boolean; createdAt: string };
 
 export default async function AdminUsers() {
-  const response = await workspaceFetch("/admin/users");
+  const response = await adminFetch("/admin/users");
   if (!response.ok) throw new Error("The account directory is unavailable.");
   const accounts = await response.json() as Account[];
   return (

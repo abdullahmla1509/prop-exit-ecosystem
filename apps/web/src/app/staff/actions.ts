@@ -7,7 +7,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { api, jsonHeaders, bearer } from "@/lib/api";
-import { getStaffToken, staffCookie, staffCookieSettings } from "@/lib/staff-session";
+import { requireRole,getStaffToken, staffCookie, staffCookieSettings } from "@/lib/staff-session";
 
 export interface ActionState { message?: string; error?: string }
 
@@ -37,6 +37,7 @@ export async function signOut() {
 
 export async function updateTriage(reference: string, _: ActionState, form: FormData): Promise<ActionState> {
   if (!/^PX-[A-F0-9]{20}$/.test(reference)) return { error: "This case reference is invalid." };
+  await requireRole("staff")
   const token = await getStaffToken();
   if (!token) redirect("/staff/sign-in");
   const result = caseUpdateSchema.safeParse({
@@ -58,12 +59,14 @@ export async function updateTriage(reference: string, _: ActionState, form: Form
     return { error: "Another update changed this case. Review the latest details before saving." };
   }
   if (!response.ok) return { error: "Unable to save changes. Please try again." };
+  revalidatePath("/staff/consultations");
   revalidatePath("/staff");
   revalidatePath("/staff/cases/" + reference);
   return { message: "Changes saved." };
 }
 
 export async function convertEnquiry(reference: string, _: ActionState, form: FormData): Promise<ActionState> {
+  await requireRole("staff")
   const token = await getStaffToken();
   if (!token) redirect("/staff/sign-in");
   const result = conversionSchema.safeParse({
@@ -79,6 +82,7 @@ export async function convertEnquiry(reference: string, _: ActionState, form: Fo
   const response=await api("/staff/cases/"+reference+"/convert",{method:"POST",headers:{...jsonHeaders,...bearer(token)},body:JSON.stringify(result.data)});
   if (response.status===401) redirect("/staff/sign-in");
   if (!response.ok) return { error:"Unable to convert this enquiry." };
+  revalidatePath("/staff/consultations");
   revalidatePath("/staff");
   revalidatePath("/staff/cases-list");
   const converted=await response.json() as {caseId:number};
@@ -86,7 +90,8 @@ export async function convertEnquiry(reference: string, _: ActionState, form: Fo
 }
 
 export async function updateCaseDetails(caseId:number,_:ActionState,form:FormData):Promise<ActionState>{
-  const token=await getStaffToken();
+  await requireRole("staff")
+  const token = await getStaffToken();
   if(!token) redirect("/staff/sign-in");
   const result=caseUpdateDetailsSchema.safeParse({
     status:form.get("status"),originalDeadline:form.get("originalDeadline")||null,

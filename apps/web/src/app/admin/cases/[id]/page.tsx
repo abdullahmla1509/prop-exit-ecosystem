@@ -1,4 +1,5 @@
-import { workspaceFetch } from "@/lib/staff-session";
+import {notFound} from "next/navigation"
+import { adminFetch } from "@/lib/staff-session";
 import Link from "next/link";
 import { CaseDetailsForm } from "@/components/staff-forms";
 import { DocumentModal } from "@/components/document-modal";
@@ -6,9 +7,10 @@ import { serviceLabels, type ServiceId } from "@propexit/contracts";
 
 export default async function AdminCaseDetail({ params }: { params: Promise<{id:string}> }) {
   const { id } = await params;
-  const [caseResponse, notesResponse, docsResponse, followupsResponse, proposalsResponse] = await Promise.all([
-    workspaceFetch("/cases/"+id), workspaceFetch("/cases/"+id+"/notes"), workspaceFetch("/cases/"+id+"/documents"),
-    workspaceFetch("/cases/"+id+"/follow-ups"), workspaceFetch("/cases/"+id+"/proposals"),
+ if(!/^\d+$/.test(id))notFound();
+  const [caseResponse, notesResponse, docsResponse, followupsResponse, proposalsResponse,activityResponse] = await Promise.all([
+    adminFetch("/cases/"+id), adminFetch("/cases/"+id+"/notes"), adminFetch("/cases/"+id+"/documents"),
+    adminFetch("/cases/"+id+"/follow-ups"), adminFetch("/cases/"+id+"/proposals"),adminFetch("/cases/"+id+"/activity"),
   ]);
   if (!caseResponse.ok) return <div className="form-card"><h1>Case not found</h1><Link href="/admin/cases">Back to cases</Link></div>;
   const item = await caseResponse.json();
@@ -16,6 +18,7 @@ export default async function AdminCaseDetail({ params }: { params: Promise<{id:
   const docs = docsResponse.ok ? await docsResponse.json() : [];
   const followups = followupsResponse.ok ? await followupsResponse.json() : [];
   const proposals = proposalsResponse.ok ? await proposalsResponse.json() : [];
+  const activity:{action:string,actor:string,createdAt:string}[]=activityResponse.ok?await activityResponse.json():[]
   return <>
     <div className="section-heading"><div><span className="eyebrow">Case {item.reference}</span><h1>{item.clientName}</h1></div></div>
     <div className="dashboard-actions"><Link className="button button--nav" href={"/admin/consultations/"+item.consultationReference}>Open original enquiry</Link></div>
@@ -29,5 +32,6 @@ export default async function AdminCaseDetail({ params }: { params: Promise<{id:
       <div className="form-card"><h2>Follow-ups</h2>{followups.map((task:any)=><p key={task.id}><strong>{task.title}</strong> — {task.status}</p>)}{!followups.length&&<p>No follow-ups.</p>}</div>
     </div>
     <div className="form-card" style={{marginTop:"1rem"}}><h2>Proposals</h2>{proposals.map((proposal:any)=><p key={proposal.id}><strong>{proposal.title}</strong> — {proposal.status}</p>)}{!proposals.length&&<p>No proposals.</p>}</div>
+  <section className="form-card"><h2>Activity</h2>{activity.map((entry,i)=><p key={i}>{entry.createdAt} - {entry.action} - {entry.actor}</p>)}</section>
   </>;
 }

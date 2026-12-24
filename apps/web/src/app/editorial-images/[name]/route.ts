@@ -1,6 +1,6 @@
 import { socialImagePath } from "@propexit/contracts";
 import { api, bearer } from "@/lib/api";
-import { getStaffToken } from "@/lib/staff-session";
+import { getStaffToken,getWorkspaceIdentity } from "@/lib/staff-session";
 
 export const dynamic = "force-dynamic";
 export async function GET(
@@ -18,7 +18,7 @@ export async function GET(
   const token = preview ? await getStaffToken() : undefined;
   if (preview) {
     headers.set("X-Robots-Tag", "noindex");
-    if (!token) return missing();
+    if (!token||(await getWorkspaceIdentity())?.role!=="admin") return missing();
   }
   try {
     const response = await api(
