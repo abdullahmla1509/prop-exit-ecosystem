@@ -1,29 +1,27 @@
 import "server-only";
 import { headers } from "next/headers";
 import { cache } from "react";
-import { gunzipSync } from "node:zlib";
-import { publication, type Summary } from "@propexit/contracts";
-import { api } from "./api";
+import { take, readPublic } from "./public-request";
+import type { Summary } from "@propexit/contracts";
 export const snapshot = cache(async () => {
-  const data = (await headers()).get("x-pe-public");
-  if (!data) throw Error("Missing editorial response");
-  return publication.parse(
-    JSON.parse(
-      gunzipSync(Buffer.from(data, "base64"), {
-        maxOutputLength: 40000,
-      }).toString(),
-    ),
-  );
+  const h = await headers();
+  const key = h.get("x-pe-public");
+  const query = h.get("x-pe-query");
+  if (!key || !query) throw Error("Missing editorial request");
+  const data = take(key) ?? (await readPublic(query));
+  if (!data || data.redirect)
+    throw Error("Editorial response changed during rendering");
+  return data;
 });
 export async function records() {
   return (await snapshot()).items;
 }
-export async function optionalRecords(): Promise<Summary[]> {
+export async function optionalRecords(view = "featured"): Promise<Summary[]> {
   try {
-    const response = await api("/editorial/public", {
-      signal: AbortSignal.timeout(1200),
-    });
-    if (response.ok) return publication.parse(await response.json()).items;
-  } catch {}
-  return [];
+    return (
+      (await readPublic("view=" + encodeURIComponent(view), 1200))?.items || []
+    );
+  } catch {
+    return [];
+  }
 }

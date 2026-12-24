@@ -1,13 +1,17 @@
+import {getStaffToken} from "@/lib/staff-session";
+import {api,bearer} from "@/lib/api";
 import Link from "next/link";
 import { signOut } from "@/app/staff/actions";
-import { ScrollText, LayoutDashboard, LogOut, MessagesSquare, Globe2, Users, BriefcaseBusiness } from "lucide-react";
+import { BookOpen, Newspaper, ScrollText, LayoutDashboard, LogOut, MessagesSquare, Globe2, Users, BriefcaseBusiness } from "lucide-react";
 import { FolderKanban } from "lucide-react";
 
 type Identity = { name: string; email: string; role: "admin" | "staff" } | null;
 
-export function DashboardLayout({
+export async function DashboardLayout({
   identity, role, title, children,
 }: { identity: Identity; role: "admin" | "staff"; title: string; children: React.ReactNode }) {
+  const token=await getStaffToken()
+ const canEdit=token && await api('/editorial/access/check',{headers:bearer(token),signal:AbortSignal.timeout(1500)}).then(r=>r.ok,()=>false)
   const admin = role === "admin";
   const links = admin ? [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -21,6 +25,10 @@ export function DashboardLayout({
     { href: "/staff", label: "My Consultations", icon: MessagesSquare },
     { href: "/staff/cases-list", label: "Cases", icon: FolderKanban },
   ];
+  if (canEdit) links.push(
+    { href: "/staff/editorial/guides", label: "Guides", icon: BookOpen },
+    { href: "/staff/editorial/articles", label: "Articles", icon: Newspaper },
+  );
   return (
     <div className="dashboard-shell">
       <aside className="dashboard-sidebar">

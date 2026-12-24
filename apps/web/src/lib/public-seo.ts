@@ -1,3 +1,4 @@
+import {socialImagePath} from "@propexit/contracts";
 import type { Metadata } from "next";
 
 export const productionOrigin = "https://propexit.ae";
@@ -41,7 +42,7 @@ export function publicMetadata({
       title,
       description,
       url,
-      images: [{ url: imageUrl, ...(image===openGraphImage?{width:1200,height:630}:{}), alt: imageAlt }],
+      images: [{ url: imageUrl, ...(image===openGraphImage||socialImagePath.test(image)?{width:1200,height:630}:{}), alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",

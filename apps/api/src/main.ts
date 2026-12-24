@@ -4,11 +4,12 @@ import { AppModule } from "./app";
 
 async function main() {
   const app = await NestFactory.create(AppModule);
+  const parseEditorial = require("express").json({ limit: "512kb" });
   app.use(
     "/v1/editorial",
-    (_req: unknown, res: import("express").Response, next: () => void) => {
+    (req: unknown, res: import("express").Response, next: () => void) => {
       res.setHeader("Cache-Control", "private, no-store");
-      next();
+      parseEditorial(req, res, next);
     },
   );
   app.setGlobalPrefix("v1");

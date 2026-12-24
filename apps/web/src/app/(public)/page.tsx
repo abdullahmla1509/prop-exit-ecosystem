@@ -156,7 +156,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             <Link className="text-link" href="/guides">View all guides <ArrowUpRight size={17} /></Link>
           </div>
           <div className="guide-grid">
-            {featured.map(({path,copy,id})=><a className="guide-card" href={path} key={id}><span>{id==="grace"?"Developer payments":"Article"}</span><h3>{copy.title}</h3><p>{copy.excerpt}</p><ArrowRight size={19}/></a>)}
+            {featured.map(({path,copy,id})=><a className="guide-card" href={path} key={id}><span>{path.startsWith("/guides/")?"Guide":"Article"}</span><h3>{copy.title}</h3><p>{copy.excerpt}</p><ArrowRight size={19}/></a>)}
             {guides.slice(0, featured.length ? 2 : 3).map(guide => (
               <Link className="guide-card" href={"/guides/" + guide.slug} key={guide.slug}>
                 <span>{guide.category}</span><h3>{guide.title}</h3><p>{guide.intro}</p><ArrowRight size={19} />

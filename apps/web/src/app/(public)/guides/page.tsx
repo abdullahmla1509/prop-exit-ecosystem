@@ -1,4 +1,5 @@
-import { records } from "@/lib/editorial";
+import { pageSize } from "@propexit/contracts";
+import { snapshot } from "@/lib/editorial";
 import type { Metadata } from "next";
 
 import { ArrowUpRight } from "lucide-react";
@@ -6,23 +7,31 @@ import { ConsultationCta, PageIntro } from "@/components/service-ui";
 import { guides } from "@/lib/content";
 import { publicMetadata } from "@/lib/public-seo";
 
-export const metadata: Metadata = publicMetadata({
-  path: "/guides",
-  title: "Dubai Property & Payment Guides",
-  description:
-    "Practical PropExit checklists for property decisions, developer notices and payment plans.",
-});
+type Props = { searchParams: Promise<{ page?: string }> };
+const url = (p: number) => (p === 1 ? "/guides" : "/guides?page=" + p);
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const page = Number((await searchParams).page || 1);
+  return publicMetadata({
+    path: url(page),
+    title:
+      "Dubai Property & Payment Guides" + (page > 1 ? " - Page " + page : ""),
+    description:
+      "Practical PropExit checklists for property decisions, developer notices and payment plans.",
+  });
+}
 
-export default async function Guides() {
+export default async function Guides({ searchParams }: Props) {
+  const page = Number((await searchParams).page || 1);
+  const { items, total } = await snapshot();
   const current = [
-    ...guides,
-    ...(await records())
-      .filter((r) => r.id === "grace")
-      .map(({ copy }) => ({
-        ...copy,
-        category: "Developer payments",
-        intro: copy.excerpt,
-      })),
+    ...(page === 1 ? guides : []),
+    ...items.map(({ copy }) => ({
+      ...copy,
+      category: "Guide",
+      intro: copy.excerpt,
+    })),
   ];
   return (
     <>
@@ -45,6 +54,8 @@ export default async function Guides() {
               <ArrowUpRight size={19} />
             </a>
           ))}
+          {page > 1 && <a href={url(page - 1)}>Previous guides</a>}
+          {total > page * pageSize && <a href={url(page + 1)}>Next guides</a>}
         </div>
       </section>
       <ConsultationCta />

@@ -1,61 +1,101 @@
-import { editorialId, type Copy } from "@propexit/contracts";
-import { notFound } from "next/navigation";
+import { section, editorialId, kindOf } from "@propexit/contracts";
+import { redirect, notFound } from "next/navigation";
 import { authenticatedFetch } from "@/lib/staff-session";
-import { Body } from "@/components/editorial";
-import { Editor } from "./editor";
-export default async function Studio({
+export default async function Directory({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ page?: string; q?: string }>;
 }) {
-  const key = editorialId.safeParse((await params).id);
-  if (!key.success) notFound();
-  const res = await authenticatedFetch("/editorial/" + key.data);
-  if (res.status === 403) notFound();
-  if (!res.ok) throw Error("Unable to load preview");
-  const data: {
-    copy: Copy;
-    version: number;
-    firstRelease: string | null;
-    history: {
-      actor: number;
-      operation: string;
-      recorded: string;
-      version: number;
+  const { id } = await params;
+  if (editorialId.safeParse(id).success)
+    redirect("/staff/editorial/" + kindOf(id) + "/" + id);
+  if (!section.safeParse(id).success) notFound();
+  const { page = "1", q = "" } = await searchParams;
+  const query = new URLSearchParams({ page, q });
+  const res = await authenticatedFetch(
+    "/editorial/section/" + id + "?" + query,
+  );
+  if ([400, 403, 404].includes(res.status)) notFound();
+  if (!res.ok) throw Error("Editorial directory unavailable");
+  const {
+    items,
+    more,
+  }: {
+    items: {
+      id: string;
+      title: string;
+      slug: string;
+      currentPath: string | null;
+      status: string;
+      scheduled: number;
+      lastAction: string;
     }[];
-    releases: { path: string; starts: string; ends: string | null }[];
+    more: boolean;
   } = await res.json();
+  const root = "/staff/editorial/" + id;
+  const noun = id === "guides" ? "Guide" : "Article";
   return (
-    <main className="prose">
-      <nav>
-        <a href="/staff/editorial/grace">Grace period guide</a> ·{" "}
-        <a href="/staff/editorial/notice">Notice article</a>
-      </nav>
-      <h1>Private preview · {data.copy.title}</h1>
-      <p>{data.copy.excerpt}</p>
-      <Body copy={data.copy} />
-      <p>First release (UTC) {data.firstRelease || "—"}</p>
-      {data.releases.map((r, i) => (
-        <p key={i}>
-          {r.path} · {r.starts} to {r.ends || "open"} UTC (latest effective
-          version wins)
-        </p>
+    <section className="studio">
+      <header>
+        <h1>{noun}s</h1>
+        <a className="button button--primary" href={root + "/create"}>
+          Create {noun}
+        </a>
+      </header>
+      <form role="search">
+        <label>
+          Find by headline
+          <input name="q" defaultValue={q} maxLength={110} />
+        </label>
+        <button className="button button--primary">Search</button>
+      </form>
+      {!items.length && <p>No {id} found.</p>}
+      {items.map((r) => (
+        <article key={r.id}>
+          <div>
+            <small>
+              {r.scheduled ? "Scheduled · " : ""}
+              {r.status}
+              {r.lastAction === "save" && r.status === "Published"
+                ? " · Private edits"
+                : ""}
+            </small>
+            <h2>{r.title}</h2>
+            <code>
+              /{id}/{r.slug}
+            </code>
+            {r.status === "Published" && r.currentPath && (
+              <p>
+                <a href={r.currentPath}>View published page</a>
+              </p>
+            )}
+          </div>
+          <a
+            aria-label={"Preview and edit " + r.title}
+            href={root + "/" + r.id}
+          >
+            Preview and edit<span> {noun.toLowerCase()}</span>
+          </a>
+        </article>
       ))}
-      <Editor
-        key={data.version}
-        id={key.data}
-        version={data.version}
-        draft={data.copy}
-      />
-      <h2>Recent changes (UTC)</h2>
-      <ol>
-        {data.history.map((h) => (
-          <li key={h.version}>
-            {h.recorded} · {h.operation} ·{" "}
-            {h.actor ? "Account " + h.actor : "Migration"}
-          </li>
-        ))}
-      </ol>
-    </main>
+      <nav>
+        {Number(page) > 1 && (
+          <a
+            href={"?q=" + encodeURIComponent(q) + "&page=" + (Number(page) - 1)}
+          >
+            Previous
+          </a>
+        )}{" "}
+        {more && (
+          <a
+            href={"?q=" + encodeURIComponent(q) + "&page=" + (Number(page) + 1)}
+          >
+            Next
+          </a>
+        )}
+      </nav>
+    </section>
   );
 }

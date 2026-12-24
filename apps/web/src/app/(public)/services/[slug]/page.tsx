@@ -7,9 +7,7 @@ import { PageIntro } from "@/components/service-ui";
 import { deadlineNote, services } from "@/lib/content";
 import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
 
-export function generateStaticParams() {
-  return services.filter(s=>s.id!=="grace-period").map(service => ({ slug: service.slug }));
-}
+export const dynamic="force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -38,7 +36,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     description: service.description,
     provider: { "@id": "https://propexit.ae/#organization" },
   };
-  const resources = service.id==="grace-period" ? (await optionalRecords()).filter(r=>r.copy.service) : [];
+  const resources = await optionalRecords(service.id);
   const matchingGuide = service.id === "sale-resale" ? "sale-resale-consultation-checklist"
     : service.id === "purchase" ? "property-purchase-consultation-checklist"
     : service.id === "payment-plan" ? "revise-developer-payment-plan"

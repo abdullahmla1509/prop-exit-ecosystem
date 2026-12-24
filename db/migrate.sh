@@ -29,6 +29,7 @@ done
 
 db <<SQL
 CREATE USER IF NOT EXISTS 'propexit'@'%' IDENTIFIED BY '$DB_PASSWORD';
+GRANT SELECT, INSERT ON propexit.editorial_images TO 'propexit'@'%';
 GRANT SELECT ON propexit.editorial_editors TO 'propexit'@'%';
 GRANT SELECT, INSERT, UPDATE ON propexit.editorial_items TO 'propexit'@'%';
 GRANT SELECT, INSERT, UPDATE ON propexit.editorial_paths TO 'propexit'@'%';

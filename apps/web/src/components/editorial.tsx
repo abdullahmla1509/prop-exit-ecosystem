@@ -1,3 +1,6 @@
+import { cache } from "react";
+import { renderBody } from "@propexit/contracts/dist/markdown";
+import { services } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { records, snapshot } from "@/lib/editorial";
 import {
@@ -9,6 +12,7 @@ import {
 import type { Copy } from "@propexit/contracts";
 import { PageIntro, ConsultationCta } from "./service-ui";
 
+const rendered = cache(renderBody);
 async function detail(path: string) {
   const { detail } = await snapshot();
   return detail?.path === path ? detail : notFound();
@@ -21,7 +25,7 @@ export async function editorialMetadata(path: string) {
     description: c.description || c.excerpt,
     image: c.image?.url,
     imageAlt: c.image?.alt,
-    article: id !== "grace",
+    article: path.startsWith("/articles/"),
   });
 }
 export function Body({ copy: c }: { copy: Copy }) {
@@ -51,6 +55,12 @@ export function Body({ copy: c }: { copy: Copy }) {
           </>
         )}
       </p>
+      {c.markdown && (
+        <div
+          className="markdown"
+          dangerouslySetInnerHTML={{ __html: rendered(c.markdown).html }}
+        />
+      )}
       {c.sections.map((s) => (
         <section key={s.anchor}>
           <h2 id={s.anchor}>{s.heading}</h2>
@@ -72,13 +82,16 @@ export function Body({ copy: c }: { copy: Copy }) {
 }
 export async function EditorialDetail({ path }: { path: string }) {
   const { copy: c, id, modified } = await detail(path);
-  const article = id !== "grace";
+  const article = path.startsWith("/articles/");
   const directory = article ? "Articles" : "Guides";
   const parent = article ? "/articles" : "/guides";
-  const links = (await records()).filter(
-    (r) =>
-      r.id !== id && (c.related.includes(r.id) || r.copy.related.includes(id)),
-  );
+  const inline = c.markdown
+    ? rendered(c.markdown).links.map((h) => {
+        const u = new URL(h, "https://propexit.ae");
+        return u.origin === "https://propexit.ae" ? u.pathname : h;
+      })
+    : [];
+  const links = (await records()).filter((r) => !inline.includes(r.path));
   const schema = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -110,7 +123,9 @@ export async function EditorialDetail({ path }: { path: string }) {
         }}
       />
       <PageIntro
-        eyebrow={article ? "Article" : "Developer payments"}
+        eyebrow={
+          article ? "Article" : id === "grace" ? "Developer payments" : "Guide"
+        }
         title={c.title}
         body={c.excerpt}
       />
@@ -131,13 +146,25 @@ export async function EditorialDetail({ path }: { path: string }) {
               </time>
             </p>
           )}
-          {c.service && (
-            <p>
-              <a href="/services/developer-grace-period">
-                Discuss a developer grace period
-              </a>
-            </p>
-          )}
+          {services
+            .filter(
+              (s) =>
+                c.services?.some((id) => id === s.id) &&
+                !inline.includes("/services/" + s.slug),
+            )
+            .map((s) => (
+              <p key={s.id}>
+                <a href={"/services/" + s.slug}>{s.title}</a>
+              </p>
+            ))}
+          {c.service &&
+            !inline.includes("/services/developer-grace-period") && (
+              <p>
+                <a href="/services/developer-grace-period">
+                  Discuss a developer grace period
+                </a>
+              </p>
+            )}
           {links.map((r) => (
             <p key={r.id}>
               <a href={r.path}>{r.copy.title}</a>

@@ -64,7 +64,10 @@ async function run() {
       [require("bcryptjs").hashSync(password, 4)],
     );
     await migrate(migrations[4]);
+    await migrate(migrations[5]);
+    await migrate(migrations[5]);
     await migrate(migrations[4]);
+    await migrate(migrations[6]);
     await db.query("CREATE USER " + principal + " IDENTIFIED BY ?", [
       dbPassword,
     ]);
@@ -109,6 +112,7 @@ async function run() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ email: "fixture@example.com", password }),
     });
+    assert.equal(login.status, 200);
     const { token } = await login.json();
     const edit = (id, data) =>
       fetch(api + "/editorial/" + id, {
@@ -121,6 +125,14 @@ async function run() {
       });
     assert.equal((await fetch(api + "/editorial/notice")).status, 401);
     assert.equal((await edit("notice")).status, 403);
+    assert.equal((await edit("section/guides", {})).status, 403);
+    assert.equal((await edit("section/articles")).status, 403);
+    assert.equal(
+      (await fetch(api + "/editorial/section/articles", { method: "POST" }))
+        .status,
+      401,
+    );
+    assert.equal((await edit("images/upload",{})).status,403)
     await db.query("INSERT INTO editorial_editors VALUES(1)");
     const preview = async (id = "notice") => (await edit(id)).json();
     const check = async (path, status = 200, method = "GET") => {
@@ -242,8 +254,12 @@ async function run() {
         .context()
         .addCookies([{ name: "propexit_staff", value: token, url: base }]);
       await editor.goto(base + "/staff/editorial/notice");
-      await editor.getByLabel("Headline").waitFor({ timeout: 5000 });
-      await editor.getByLabel("Headline").fill("Private browser preview");
+      await editor
+        .getByLabel("Headline", { exact: true })
+        .waitFor({ timeout: 5000 });
+      await editor
+        .getByLabel("Headline", { exact: true })
+        .fill("Private browser preview");
       await editor.getByRole("button", { name: "Save and preview" }).click();
       await editor
         .getByRole("heading", {
@@ -278,6 +294,17 @@ async function run() {
       ).href,
       base + moved + "?utm_source=test",
     );
+    const historical = await edit("section/articles", {
+      key: randomUUID(),
+      copy: {
+        ...copy,
+        slug: "record-developer-payment-notice",
+        markdown: "Test alias",
+        sections: [],
+        sources: [],
+      },
+    });
+    assert.equal(historical.status, 409);
     await write("withdraw");
     await check(article, 404);
     await check(moved, 404);
@@ -295,6 +322,15 @@ async function run() {
     await wait(4300);
     await check(moved, 404);
     await surfaces(moved, false);
+    if (browser)
+      await require("./editorial-forms.cjs")({
+        browser,
+        token,
+        base,
+        check,
+        preview,
+        edit,
+      });
     const g = (await preview("grace")).copy;
     g.sources[0].label = "Check the Dubai project record";
     await write("publish", { copy: g }, "grace");
@@ -346,10 +382,13 @@ async function run() {
     await db.query("DELETE FROM editorial_editors WHERE account_id=1");
     assert.equal((await edit("notice")).status, 403);
     await db.query("INSERT INTO editorial_editors VALUES(1)");
-    for (let i = 1; i <= 11; i++) {
+    for (let i = 1; i <= 25; i++) {
       const id = "article-" + i;
       const entry = {
         ...copy,
+        markdown: "An additional fixture.",
+        sections: [],
+        sources: [],
         slug: id,
         title: "Fixture " + i,
         featured: false,
@@ -364,18 +403,28 @@ async function run() {
     }
     assert.match(await check("/articles"), /href="\/articles\?page=2"/);
     assert.match(await check("/articles?page=2"), /Previous articles/);
-    await check("/articles?page=3", 404);
+    await check("/articles?page=3");
+    await check("/articles?page=4", 404);
     assert.match(await check("/sitemap.xml"), /articles\?page=2/);
     server.kill();
     await wait(500);
     for (const p of [guide, moved, "/articles", "/sitemap.xml"])
       for (const m of ["HEAD", "GET"]) await check(p, 503, m);
-    await check("/guides/developer-payment-notice-checklist");
+    for (const slug of [
+      "sale-resale-consultation-checklist",
+      "property-purchase-consultation-checklist",
+      "revise-developer-payment-plan",
+      "developer-payment-notice-checklist",
+    ])
+      await check("/guides/" + slug);
     await check(service);
     await check("/");
     console.log("Lifecycle, withdrawal, intake and outage checks passed");
+  } catch (err) {
+    console.error(err);
+    throw err;
   } finally {
-    const closing=browser?.close();
+    const closing = browser?.close();
     for (const child of children) if (child.exitCode === null) child.kill();
     if (created) await db.query("DROP USER " + principal);
     await db.query("DROP DATABASE " + schema);

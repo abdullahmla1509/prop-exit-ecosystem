@@ -395,3 +395,35 @@ h3 { font-size: 1.26rem; }
 .document-dialog-body { height: calc(100% - 3.35rem); display: grid; place-items: center; background: #eef3f2; }
 .document-dialog-body iframe { width: 100%; height: 100%; border: 0; }
 .document-dialog-body img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Shared reading tables and editorial workspace */
+.reading-table { overflow-x:auto; margin:1.5rem 0; }
+.reading-table table { width:100%; border-collapse:collapse; text-align:left }
+.reading-table :is(th,td) { padding:.8rem; border:1px solid #bac8c7 }
+.reading-table th { background:#edf6f3; color:#133c38 }
+.markdown { overflow-wrap:anywhere }
+.markdown pre { overflow:auto }
+.markdown :is(h2,h3) { scroll-margin-top:7rem }
+.studio { max-width:56rem; margin:1rem auto; background:white; color:#163334; border:1px solid #d3dfdd; border-radius:18px; padding:clamp(1rem,4vw,2.6rem); overflow-wrap:anywhere }
+.studio :is(header,article,footer,nav) { display:flex; align-items:center; justify-content:space-between; gap:.85rem; flex-wrap:wrap; padding:1.25rem 0; background:white; color:inherit }
+.studio article { border-top:1px solid #dce6e5 }
+.studio h1 { font-size:2rem; margin:1rem 0; letter-spacing:-.03em }
+.studio h2 { font-size:1.2rem; margin:.5rem 0 }
+.studio :is(details,fieldset) { border:1px solid #cddcda; margin:1.5rem 0; padding:1rem; border-radius:12px; min-width:0 }
+.studio :is(legend,summary,label) { font-weight:700 }
+.studio label { display:block; margin-top:1rem }
+.studio :is(input:not([type=checkbox]),textarea,select) { display:block; width:100%; background:#fbfdfc; border:1px solid #9bb0ad; color:#163334; border-radius:8px; padding:.8rem; margin:.4rem 0; font:inherit;font-weight:400 }
+.studio textarea.paste { font: .95rem/1.6 Consolas,monospace; resize:vertical }
+.studio :is(button:not(.button),a:not(.button)) { text-decoration:underline; text-underline-offset:3px; color:#165f58; padding-block:.4rem }
+.studio :is(button,summary) { cursor:pointer }
+.studio [role=alert] { color:#9b3020; display:block }
+.studio :focus-visible { outline:3px solid #276c79; outline-offset:3px }
+.studio small { color:#466260; font-weight:500 }
+
+.dashboard-sidebar { overflow-y:auto }
+.markdown :is(ul,ol) { padding-inline-start:1.4rem; margin-block:1rem }
+.markdown h3 { margin-block:1.25rem .75rem }
+.markdown a { text-decoration:underline; text-underline-offset:3px }
+
+.studio .social-preview {display:block;width:min(100%, 28rem);height:auto;margin:1rem 0;border-radius:10px}
+.studio input::file-selector-button {cursor:pointer;background:#163334;color:white;border:0;border-radius:.5rem;padding:.7rem 1rem;margin-right:.8rem}

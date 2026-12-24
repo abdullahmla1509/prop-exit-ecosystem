@@ -1,4 +1,6 @@
 import { z } from "zod";
+export const socialImageLimit = 5 * 1024 * 1024;
+export const socialImagePath = /^\/editorial-images\/[a-f0-9]{32}\.jpg$/;
 const plain = (n: number) =>
   z
     .string()
@@ -22,17 +24,27 @@ const https = z
   }, "Use an absolute HTTPS address without credentials");
 export const editorialId = z
   .string()
-  .regex(/^(grace|notice|article-[a-z0-9]{1,16})$/);
+  .regex(/^(grace|notice|(?:article|guide)-[a-z0-9]{1,16})$/);
 export const editorialCopy = z
   .strictObject({
     slug,
     title: plain(110),
-    excerpt: plain(300),
+    excerpt: plain(800),
+    markdown: z
+      .string()
+      .max(60000)
+      .refine((value) => !!value.trim(), "Paste a Markdown body")
+      .optional(),
     seoTitle: plain(90).optional(),
     description: plain(200).optional(),
     author: z.literal("PropExit"),
     displayDate: z.iso.date().optional(),
-    image: z.strictObject({ url: https, alt: plain(120) }).optional(),
+    image: z
+      .strictObject({
+        url: z.union([https, z.string().regex(socialImagePath)]),
+        alt: plain(120),
+      })
+      .optional(),
     sections: z
       .array(
         z.strictObject({
@@ -42,7 +54,6 @@ export const editorialCopy = z
           list: z.boolean(),
         }),
       )
-      .min(1)
       .max(6),
     sources: z
       .array(
@@ -57,7 +68,11 @@ export const editorialCopy = z
       .max(8),
     featured: z.boolean(),
     service: z.boolean(),
-    related: z.array(editorialId).max(1),
+    related: z.array(editorialId).max(12),
+    services: z
+      .array(z.enum(["sale-resale", "purchase", "payment-plan", "settlement"]))
+      .max(4)
+      .optional(),
   })
   .superRefine((v, ctx) => {
     const ids = new Set(v.sections.map((s) => s.anchor));
@@ -71,10 +86,11 @@ export const editorialCopy = z
         message:
           "Use unique section IDs and attach each reference to an existing section",
       });
-    if (new TextEncoder().encode(JSON.stringify(v)).length > 4200)
+    if (v.markdown ? v.sections.length || v.sources.length : !v.sections.length)
       ctx.addIssue({
         code: "custom",
-        message: "Pilot copy exceeds 4200 bytes including fields",
+        path: ["markdown"],
+        message: "Use one Markdown body with inline links or legacy sections.",
       });
   });
 export type Copy = z.infer<typeof editorialCopy>;
@@ -103,18 +119,43 @@ const summary = publicRecord.extend({
     displayDate: fields.displayDate,
     featured: fields.featured,
     service: fields.service,
+    services: fields.services,
     related: fields.related,
   }),
 });
 export type Summary = z.infer<typeof summary>;
 export const publication = z.strictObject({
   detail: publicRecord.optional(),
-  items: z.array(summary).max(21),
+  items: z.array(summary).max(40),
+  total: z.number().int().nonnegative(),
+  registry: z
+    .array(publicRecord.pick({ path: true, modified: true }))
+    .max(44000)
+    .optional(),
   redirect: z
     .string()
     .regex(/^\/(guides|articles)\/[a-z0-9-]+$/)
     .optional(),
 });
 export const publicPath = (id: string, name: string) =>
-  (id === "grace" ? "/guides/" : "/articles/") + name;
+  (kindOf(id) === "guides" ? "/guides/" : "/articles/") + name;
 export const pageSize = 10;
+
+export const kindOf = (id: string) =>
+  id === "grace" || id.startsWith("guide-") ? "guides" : "articles";
+export const section = z.enum(["guides", "articles"]);
+export type Section = z.infer<typeof section>;
+export const createSchema = z.strictObject({
+  key: z.uuid(),
+  copy: editorialCopy,
+});
+export const reservedPath = (path: string) =>
+  /^\/(articles|guides)\/(create|new|edit|preview|page|feed|admin|api|search)$/.test(
+    path,
+  ) ||
+  [
+    "/guides/sale-resale-consultation-checklist",
+    "/guides/property-purchase-consultation-checklist",
+    "/guides/revise-developer-payment-plan",
+    "/guides/developer-payment-notice-checklist",
+  ].includes(path);

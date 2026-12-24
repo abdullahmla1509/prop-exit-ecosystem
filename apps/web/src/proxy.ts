@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guides, services } from "@/lib/content";
-import { publication, pageSize } from "@propexit/contracts";
-import { gzipSync } from "node:zlib";
+import { handoff, readPublic } from "@/lib/public-request";
 
 function error(request: NextRequest, status: 404 | 503) {
   const missing = status === 404;
@@ -42,48 +41,28 @@ export async function proxy(request: NextRequest) {
     res.headers.set("Cache-Control", "private, no-store");
     return res;
   };
-  if (
-    q.has("page") &&
-    (path === "/guides" || (path === "/articles" && q.get("page") === "1"))
-  )
-    return redirect(path, true);
+
   const page = q.get("page") ?? "1";
-  if (
-    path === "/articles" &&
-    (!/^[1-9]\d*$/.test(page) || q.getAll("page").length > 1)
-  )
-    return error(request, 404);
-  if (slug && !/^\/(articles|guides)\/[a-z0-9-]+$/.test(path))
+  if (!slug && path !== "/sitemap.xml") {
+    if (!/^[1-9]\d{0,5}$/.test(page) || q.getAll("page").length > 1)
+      return error(request, 404);
+    if (q.has("page") && page === "1") return redirect(path, true);
+  }
+  if (slug && !/^\/(articles|guides)\/[a-z0-9-]{1,80}$/.test(path))
     return error(request, 404);
   try {
-    const base = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3101/v1";
-    const response = await fetch(
-      base +
-        "/editorial/public" +
-        (slug ? "?path=" + encodeURIComponent(path) : ""),
-      { cache: "no-store", signal: AbortSignal.timeout(3500) },
-    );
-    if (response.status === 404 && slug) return error(request, 404);
-    if (!response.ok) return error(request, 503);
-    const data = publication.parse(await response.json());
+    const query = slug
+      ? "path=" + encodeURIComponent(path)
+      : path === "/sitemap.xml"
+        ? "view=sitemap"
+        : "view=" + path.slice(1) + "&page=" + page;
+    const data = await readPublic(query);
+    if (!data) return error(request, slug || Number(page) > 1 ? 404 : 503);
     if (data.redirect) return redirect(data.redirect);
     if (slug && data.detail?.path !== path) return error(request, 503);
-    if (
-      path === "/articles" &&
-      Number(page) >
-        Math.max(
-          1,
-          Math.ceil(
-            data.items.filter((i) => i.id !== "grace").length / pageSize,
-          ),
-        )
-    )
-      return error(request, 404);
-    // Bound the request-only handoff and replace any client-supplied value.
     const headers = new Headers(request.headers);
-    const payload = gzipSync(JSON.stringify(data)).toString("base64");
-    if (payload.length > 10000) return error(request, 503);
-    headers.set("x-pe-public", payload);
+    headers.set("x-pe-public", handoff(data));
+    headers.set("x-pe-query", query);
     const res = NextResponse.next({ request: { headers } });
     res.headers.set("Cache-Control", "private, no-store");
     return res;
