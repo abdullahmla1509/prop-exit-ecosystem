@@ -1,3 +1,4 @@
+import {optionalRecords} from "@/lib/editorial";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -35,6 +36,7 @@ const faqs = [
 ];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ reference?: string | string[]; formError?: string | string[] }> }) {
+  const featured=(await optionalRecords()).filter(r=>r.copy.featured);
   const { reference, formError } = await searchParams;
   const submittedReference = typeof reference === "string" && /^PX-[A-Z0-9]{20}$/.test(reference) ? reference : undefined;
   const lowScriptError = typeof formError === "string" ? formError : undefined;
@@ -150,10 +152,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         <div className="shell">
           <div className="section-heading">
             <div><span className="eyebrow">Practical guides</span><h2>Prepare for your next conversation.</h2></div>
+            <a className="text-link" href="/articles">View articles</a>
             <Link className="text-link" href="/guides">View all guides <ArrowUpRight size={17} /></Link>
           </div>
           <div className="guide-grid">
-            {guides.slice(0, 3).map(guide => (
+            {featured.map(({path,copy,id})=><a className="guide-card" href={path} key={id}><span>{id==="grace"?"Developer payments":"Article"}</span><h3>{copy.title}</h3><p>{copy.excerpt}</p><ArrowRight size={19}/></a>)}
+            {guides.slice(0, featured.length ? 2 : 3).map(guide => (
               <Link className="guide-card" href={"/guides/" + guide.slug} key={guide.slug}>
                 <span>{guide.category}</span><h3>{guide.title}</h3><p>{guide.intro}</p><ArrowRight size={19} />
               </Link>

@@ -6,6 +6,7 @@ const config: NextConfig = {
   trailingSlash: false,
   outputFileTracingRoot: path.join(__dirname, "../.."),
   turbopack: { root: path.join(__dirname, "../..") },
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   async headers() {
     return [

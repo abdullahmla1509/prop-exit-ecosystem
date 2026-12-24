@@ -1,3 +1,4 @@
+import { EditorialController } from "./editorial";
 import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { JwtModule } from "@nestjs/jwt";
@@ -19,7 +20,7 @@ import { Workspace } from "./workspace";
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
   ],
-  controllers: [HealthController, ConsultationController, StaffController, AdminController, CaseController],
+  controllers: [EditorialController, HealthController, ConsultationController, StaffController, AdminController, CaseController],
   providers: [Database, Cases, Workspace, StaffAuth, StaffGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

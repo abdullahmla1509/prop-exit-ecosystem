@@ -5,7 +5,7 @@ export function api(path: string, options: RequestInit = {}) {
   return fetch(base + path, {
     ...options,
     cache: "no-store",
-    signal: AbortSignal.timeout(8_000),
+    signal: options.signal ?? AbortSignal.timeout(8_000),
   });
 }
 

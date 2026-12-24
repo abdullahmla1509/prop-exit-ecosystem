@@ -1,3 +1,4 @@
+import {optionalRecords} from "@/lib/editorial";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import { deadlineNote, services } from "@/lib/content";
 import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
 
 export function generateStaticParams() {
-  return services.map(service => ({ slug: service.slug }));
+  return services.filter(s=>s.id!=="grace-period").map(service => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -37,9 +38,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     description: service.description,
     provider: { "@id": "https://propexit.ae/#organization" },
   };
+  const resources = service.id==="grace-period" ? (await optionalRecords()).filter(r=>r.copy.service) : [];
   const matchingGuide = service.id === "sale-resale" ? "sale-resale-consultation-checklist"
     : service.id === "purchase" ? "property-purchase-consultation-checklist"
-    : service.id === "grace-period" ? "request-developer-grace-period"
     : service.id === "payment-plan" ? "revise-developer-payment-plan"
     : null;
   return (
@@ -52,6 +53,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2>What we can review together</h2>
             <ul>{service.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
             {service.category === "Developer payment support" && <p className="notice">{deadlineNote}</p>}
+            {resources.map(r=><p key={r.id}><a href={r.path}>{r.copy.title}</a></p>)}
             {matchingGuide && <p><Link href={"/guides/" + matchingGuide}>Read the matching preparation guide</Link>.</p>}
           </article>
           <aside className="side-panel"><h2>Start with a consultation</h2>

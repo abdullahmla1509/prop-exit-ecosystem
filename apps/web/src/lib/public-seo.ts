@@ -15,12 +15,14 @@ export function publicMetadata({
   title,
   description,
   image = openGraphImage,
+  imageAlt = "PropExit property consultation", article = false,
   noindex = false,
 }: {
   path: string;
   title: string;
   description: string;
   image?: string;
+  imageAlt?:string; article?:boolean;
   noindex?: boolean;
 }): Metadata {
   const url = absoluteUrl(path);
@@ -33,19 +35,19 @@ export function publicMetadata({
       ? { index: false, follow: false, nocache: true }
       : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
-      type: "website",
+      type: article ? "article" : "website",
       locale: "en_AE",
       siteName: "PropExit",
       title,
       description,
       url,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: "PropExit property consultation" }],
+      images: [{ url: imageUrl, ...(image===openGraphImage?{width:1200,height:630}:{}), alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: imageUrl, alt: "PropExit property consultation" }],
+      images: [{ url: imageUrl, alt: imageAlt }],
     },
   };
 }

@@ -103,17 +103,6 @@ export const guides = [
     ],
   },
   {
-    slug: "request-developer-grace-period",
-    category: "Developer payments",
-    title: "How to request a developer grace period",
-    intro: "Start with the exact payment you are concerned about and a date you can realistically propose.",
-    points: [
-      "Find the current amount, stated due date and latest developer statement or notice.",
-      "Ask whether a partial payment, charge or change to the next scheduled instalment would apply.",
-      "Keep the written response and track the original deadline while the request is pending.",
-    ],
-  },
-  {
     slug: "revise-developer-payment-plan",
     category: "Developer payments",
     title: "What a revised payment proposal should include",

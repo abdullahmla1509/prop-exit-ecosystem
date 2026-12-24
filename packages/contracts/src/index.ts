@@ -180,3 +180,5 @@ export const caseUpdateDetailsSchema = z.strictObject({
   nextAction: field(500),
   version: z.number().int().min(1),
 });
+
+export * from "./editorial";
