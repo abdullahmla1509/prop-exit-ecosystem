@@ -1,0 +1,80 @@
+﻿.hub section[id] {
+  scroll-margin-top: 5rem;
+}
+.hub section[id="developer-payments"] {
+  padding-top: 0;
+}
+.lead {
+  max-width: 46rem;
+  margin: 0.9rem 0 1.65rem;
+  color: var(--muted);
+}
+.hub ol {
+  padding: 0;
+  list-style: none;
+}
+.hub li a,
+.scroll a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.hub li a:hover,
+.scroll a:hover {
+  text-decoration-thickness: 2px;
+}
+.scroll {
+  overflow-x: auto;
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+}
+.scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.5;
+}
+.scroll th,
+.scroll td {
+  padding: 1rem clamp(0.65rem, 2vw, 1.6rem);
+  vertical-align: top;
+}
+.scroll thead {
+  background: var(--navy);
+  color: white;
+}
+.scroll tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+.scroll tbody tr:nth-child(even) {
+  background: #f4f8f7;
+}
+.scroll td:last-child {
+  width: 40%;
+  color: var(--muted);
+}
+.hub :global(.button-row) {
+  margin-top: 1.6rem;
+}
+.hint { display: none; }
+@media (max-width: 560px) {
+  .hint { display: block; color: var(--muted); margin-top: .7rem; }
+}
+@media (max-width: 640px) {
+  .hub :global(.service-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scroll table {
+    font-size: 0.9rem;
+    min-width: 31rem;
+  }
+  .scroll th:first-child {
+    width: 32%;
+  }
+  .hub :global(.page-intro) h1 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+}
