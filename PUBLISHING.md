@@ -10,7 +10,8 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [x] /services/developer-grace-period — prepare and track a request for one delayed instalment. Incoming links include /, /services and /services/sale-resale-consultation.
 - [x] /services/payment-plan-restructuring — compare revised instalments and prepare a developer proposal. Incoming links include /, /services and /services/developer-grace-period.
 - [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all five service details are complete.
-- [ ] Next /about, then /how-it-works and /faq
+- [x] /about — PropExit purpose, audiences and consultation approach. Incoming links from public navigation and footer.
+- [ ] Next /how-it-works, then /faq
 - [ ] /consultation and /#contact
 - [ ] /guides, /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan, /guides/developer-payment-notice-checklist and /guides/request-developer-grace-period
 - [ ] /articles (no published detail in the local sitemap)
@@ -18,6 +19,12 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [ ] / final review
 
 Local verification on the rebuilt Docker web service at 127.0.0.1:3100 passed. GET and HEAD 200, prerendered HTML with one H1, index/follow, canonical and sitemap https://propexit.ae/services, OG, X card and Organization JSON-LD. Edge at 1440px and script-free 390px and 320px showed no page overflow. Checked keyboard disclosures, scrollable table with row and column headers, main links, all five service topic selections and both DLD destinations. Decoded HTML grew from 39,286 to 64,882 bytes. Desktop decoded external JS remained 485,350 bytes. Root npm test (14), typecheck and build passed. Production, field metrics and external crawling remain unverified.
+
+## About verification · 2026-12-25
+
+Baseline 69aec06. PropExit-owned static content in apps/web/src/app/(public)/about/page.tsx and about.module.css. Rebuild web for changes. Existing Dubai interior asset, organization identity and consultation route retained. Checked DLD Project Status Enquiry and initial sale registration. No unverified history, licensing or partnership claims. The final privacy notice and support contact still need approval before live intake.
+
+Local Compose GET and HEAD 200, canonical https://propexit.ae/about, index/follow and sitemap confirmed. Prerendered HTML contained one H1, three ordered steps, source links, social metadata and AboutPage linked to Organization. Decoded HTML 20,691 to 42,165 bytes. Desktop decoded external JS 485,213 bytes. Edge at 1440, 768, 390 and 320px with reduced motion, mobile scripts disabled. Checked responsive image, keyboard focus, both consultation links through intake and back, and all internal main links. Hub and five detail main HTML comparisons matched. Homepage matched after normalising the generated intake request ID. Root tests (14), typecheck, build and Docker web rebuild passed. No enquiry submitted. Production, crawling and field metrics unverified.
 
 ## Settlement verification · 2026-12-25
 

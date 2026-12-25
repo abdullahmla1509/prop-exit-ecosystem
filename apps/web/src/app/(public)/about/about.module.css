@@ -1,0 +1,32 @@
+﻿.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
+}
+section.people {
+  padding-top: 0;
+}
+.expectations p + p {
+  margin-top: 0.85rem;
+}
+.people a,
+.example a {
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+.steps {
+  padding: 0;
+  list-style: none;
+}
+.example {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-left: 3px solid var(--amber);
+  padding-left: clamp(1rem, 3vw, 2rem);
+  max-width: 52rem;
+}
+.example p {
+  margin-top: 0.75rem;
+}
