@@ -10,6 +10,7 @@ import { ResalePage, resaleSeo } from "../resale";
 import { PurchasePage, purchaseSeo } from "../purchase";
 import { GracePage, graceSeo } from "../grace";
 import { PaymentPlanPage, paymentPlanSeo } from "../payment-plan";
+import { SettlementPage, settlementSeo } from "../settlement";
 
 export const dynamic="force-dynamic";
 
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : service.id === "purchase" ? purchaseSeo
       : service.id === "grace-period" ? graceSeo
       : service.id === "payment-plan" ? paymentPlanSeo
+      : service.id === "settlement" ? settlementSeo
       : { title: service.title, description: service.description }),
   }) : {};
 }
@@ -56,6 +58,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   }
   if (service.id === "payment-plan") {
     return <>{schema}<PaymentPlanPage service={service} resources={resources} /></>;
+  }
+  if (service.id === "settlement") {
+    return <>{schema}<SettlementPage service={service} resources={resources} /></>;
   }
   return (
     <>
