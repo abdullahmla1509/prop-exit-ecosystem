@@ -13,13 +13,21 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [x] /about — PropExit purpose, audiences and consultation approach. Incoming links from public navigation and footer.
 - [x] /how-it-works — consultation process, preparation and proposal approval. Incoming links from shared navigation, home, About and Services.
 - [x] /faq — consultation, property, developer payments, approval and privacy questions with official checks. Incoming links from the homepage, footer, Services hub and How It Works.
-- [ ] Next /consultation and /#contact
-- [ ] /guides, /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan, /guides/developer-payment-notice-checklist and /guides/request-developer-grace-period
+- [x] /consultation and /#contact — local standalone verification. Docker refresh and MariaDB integration check pending.
+- [ ] Next /guides, then /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan, /guides/developer-payment-notice-checklist and /guides/request-developer-grace-period
 - [ ] /articles (no published detail in the local sitemap)
 - [ ] /privacy (outside sitemap), utility review of /robots.txt, /sitemap.xml and missing-page behavior
 - [ ] / final review
 
 Local verification on the rebuilt Docker web service at 127.0.0.1:3100 passed. GET and HEAD 200, prerendered HTML with one H1, index/follow, canonical and sitemap https://propexit.ae/services, OG, X card and Organization JSON-LD. Edge at 1440px and script-free 390px and 320px showed no page overflow. Checked keyboard disclosures, scrollable table with row and column headers, main links, all five service topic selections and both DLD destinations. Decoded HTML grew from 39,286 to 64,882 bytes. Desktop decoded external JS remained 485,350 bytes. Root npm test (14), typecheck and build passed. Production, field metrics and external crawling remain unverified.
+
+## Consultation verification · 2026-12-25
+
+Baseline ca7f95a. PropExit-owned apps/web/src/app/(public)/consultation/page.tsx and consultation.module.css. Dynamic server rendering, existing shared form, POST handler and assignment logic unchanged. Incoming links from public navigation, all five services, About, FAQ and How It Works. Verified DLD project status, title deed validity and application status. No fixed fees or response times assumed.
+
+Standalone Next production build, GET and HEAD 200, canonical https://propexit.ae/consultation, index/follow, sitemap and social metadata checked. One H1, form and guidance in initial HTML. Decoded HTML 21,427 to 32,486 bytes. Edge at 1440, 768, 390 and 320px with reduced motion and mobile scripts disabled. Checked focus, preparation anchor, table navigation, links and five topic selections. Homepage main HTML matched after normalising request IDs. Root tests (14), typecheck and build passed.
+
+Isolated browser fixtures used the real Next handler and Cases.create via a test HTTP adapter with in-memory SQLite. Five submissions across both surfaces produced five cases and events after duplicate replays. Checked privacy acknowledgement, validation recovery, network retry, receipt, payment warning, no-script 303 and redirect privacy. Automatic review blocked disposable Docker testing due to workspace credits. Verify MariaDB and assignment integration and rebuild web when available. Separate preview at 127.0.0.1:39100 uses the local API. Production and field checks open.
 
 ## FAQ verification · 2026-12-25
 
