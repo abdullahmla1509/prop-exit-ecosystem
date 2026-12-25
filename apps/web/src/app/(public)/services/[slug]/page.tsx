@@ -6,6 +6,8 @@ import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/service-ui";
 import { deadlineNote, services } from "@/lib/content";
 import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
+import { ResalePage, resaleSeo } from "../resale";
+import { PurchasePage, purchaseSeo } from "../purchase";
 
 export const dynamic="force-dynamic";
 
@@ -14,8 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = services.find(item => item.slug === slug);
   return service ? publicMetadata({
     path: "/services/" + service.slug,
-    title: service.title,
-    description: service.description,
+    ...(service.id === "sale-resale" ? resaleSeo
+      : service.id === "purchase" ? purchaseSeo
+      : { title: service.title, description: service.description }),
   }) : {};
 }
 
@@ -37,13 +40,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     provider: { "@id": "https://propexit.ae/#organization" },
   };
   const resources = await optionalRecords(service.id);
-  const matchingGuide = service.id === "sale-resale" ? "sale-resale-consultation-checklist"
-    : service.id === "purchase" ? "property-purchase-consultation-checklist"
-    : service.id === "payment-plan" ? "revise-developer-payment-plan"
+  const schema = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, serviceSchema]) }} />;
+  if (service.id === "sale-resale") {
+    return <>{schema}<ResalePage service={service} resources={resources} /></>;
+  }
+  if (service.id === "purchase") {
+    return <>{schema}<PurchasePage service={service} resources={resources} /></>;
+  }
+  const matchingGuide = service.id === "payment-plan" ? "revise-developer-payment-plan"
     : null;
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, serviceSchema]) }} />
+      {schema}
       <PageIntro eyebrow={service.category} title={service.title} body={service.description} />
       <section className="section">
         <div className="shell reading-grid">
