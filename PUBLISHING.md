@@ -11,14 +11,29 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [x] /services/payment-plan-restructuring — compare revised instalments and prepare a developer proposal. Incoming links include /, /services and /services/developer-grace-period.
 - [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all five service details are complete.
 - [x] /about — PropExit purpose, audiences and consultation approach. Incoming links from public navigation and footer.
-- [ ] Next /how-it-works, then /faq
-- [ ] /consultation and /#contact
+- [x] /how-it-works — consultation process, preparation and proposal approval. Incoming links from shared navigation, home, About and Services.
+- [x] /faq — consultation, property, developer payments, approval and privacy questions with official checks. Incoming links from the homepage, footer, Services hub and How It Works.
+- [ ] Next /consultation and /#contact
 - [ ] /guides, /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan, /guides/developer-payment-notice-checklist and /guides/request-developer-grace-period
 - [ ] /articles (no published detail in the local sitemap)
 - [ ] /privacy (outside sitemap), utility review of /robots.txt, /sitemap.xml and missing-page behavior
 - [ ] / final review
 
 Local verification on the rebuilt Docker web service at 127.0.0.1:3100 passed. GET and HEAD 200, prerendered HTML with one H1, index/follow, canonical and sitemap https://propexit.ae/services, OG, X card and Organization JSON-LD. Edge at 1440px and script-free 390px and 320px showed no page overflow. Checked keyboard disclosures, scrollable table with row and column headers, main links, all five service topic selections and both DLD destinations. Decoded HTML grew from 39,286 to 64,882 bytes. Desktop decoded external JS remained 485,350 bytes. Root npm test (14), typecheck and build passed. Production, field metrics and external crawling remain unverified.
+
+## FAQ verification · 2026-12-25
+
+Baseline 2994213 with local How It Works changes. Static PropExit copy in apps/web/src/app/(public)/faq/page.tsx and faq.module.css. Rebuild web for changes. Verified DLD project status, title deed validity, application status and Dubai Law 19 of 2020 amending Article 11. No specific pricing, response time or notice period assumed.
+
+Local Docker GET and HEAD 200, canonical https://propexit.ae/faq, index/follow, sitemap, social metadata, Organization and FAQPage verified. All 18 schema question and answer pairs matched native disclosures. One H1. Decoded HTML 22,846 to 77,175 bytes. Desktop decoded external JS 485,213 bytes. Edge at 1440, 768, 390 and 320px with reduced motion and mobile scripts disabled. Tested five topic jumps, keyboard disclosures, table headers and scrolling, internal links and fragments, both consultation links and back navigation. Homepage, About, How It Works and Services main HTML matched after normalising generated request IDs. Root tests (14), typecheck, production and Docker builds passed. No submissions. Production, field performance and crawling unverified.
+
+## How It Works verification · 2026-12-25
+
+Restored the existing decorative scroll progress bar between the process heading and four cards at /how-it-works#process. Incoming links unchanged. Root tests, typecheck, production and Docker builds passed. Verified scroll response, static reduced-motion state and spacing in Edge at 1440, 390 and 320px.
+
+Baseline 2994213. PropExit owns the static page in apps/web/src/app/(public)/how-it-works/page.tsx and process.module.css. Uses existing hub styles. Rebuild web for copy changes. Checked DLD Project Status Enquiry and Application Status Enquiry. No fixed fee, response time or follow-up channel assumed.
+
+Local Docker GET and HEAD 200, canonical https://propexit.ae/how-it-works, index/follow, sitemap, social metadata and Organization verified. Prerendered HTML with one H1, four ordered steps and official links. Decoded HTML 24,469 to 44,942 bytes. Desktop decoded external JS 485,213 bytes. Edge widths 1440, 768, 390 and 320px with reduced motion, mobile scripts disabled. Verified keyboard focus, table headers and scrolling, preparation anchor, disclosures, main links, both CTAs and back navigation. Home, About and Services main HTML matched after normalising the generated request ID. Disposable MariaDB, Nest and Next fixtures confirmed receipt with and without JS, payment warning and stable reference on repeat submission. Temporary container stopped. Root tests (14), typecheck, build and Docker web rebuild passed. Production, field performance and crawling unverified.
 
 ## About verification · 2026-12-25
 

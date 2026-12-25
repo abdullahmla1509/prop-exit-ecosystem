@@ -1,0 +1,65 @@
+﻿.topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+.topics a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 4.6rem;
+  padding: 1rem;
+  color: var(--navy);
+  font-weight: 750;
+  text-decoration: none;
+}
+.topics svg {
+  flex: none;
+}
+.topics svg:last-child {
+  margin-left: auto;
+}
+.topics a:hover,
+.group summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+section.group {
+  padding-block: clamp(2.75rem, 5vw, 5rem);
+}
+.group summary {
+  line-height: 1.55;
+}
+.group p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2rem;
+  margin-top: 0.5rem;
+}
+.links a {
+  padding: 0.45rem 0;
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 1100px) {
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .topics {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .topics a {
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+  }
+}

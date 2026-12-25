@@ -1,0 +1,10 @@
+﻿.step span {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.steps {
+  margin-top: 1.4rem;
+}
+.reminder {
+  margin-top: 1.5rem;
+}
