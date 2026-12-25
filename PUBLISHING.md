@@ -5,7 +5,9 @@
 Local Compose inventory at ce96502 plus this batch. Refresh the published sitemap before each CMS batch.
 
 - [x] /services — choose between five consultations and prepare. PropExit owns the static Next page in apps/web/src/app/(public)/services/page.tsx and hub.module.css. Service names, descriptions and process come from lib/content.ts. Incoming links include shared navigation and footer, consultation and service details. Rebuild web for changes. No CMS or database changes.
-- [ ] Next /services/sale-resale-consultation, then /services/purchase-consultation, /services/developer-grace-period, /services/payment-plan-restructuring and /services/settlement-negotiation
+- [x] /services/sale-resale-consultation — private resale preparation, including completed-property consultation only. Incoming links from / and /services.
+- [x] /services/purchase-consultation — buyer preparation before reservation or signing. Incoming links from / and /services.
+- [ ] Next /services/developer-grace-period, then /services/payment-plan-restructuring and /services/settlement-negotiation
 - [ ] /about, /how-it-works, /faq
 - [ ] /consultation and /#contact
 - [ ] /guides, /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan, /guides/developer-payment-notice-checklist and /guides/request-developer-grace-period
@@ -14,6 +16,18 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [ ] / final review
 
 Local verification on the rebuilt Docker web service at 127.0.0.1:3100 passed. GET and HEAD 200, prerendered HTML with one H1, index/follow, canonical and sitemap https://propexit.ae/services, OG, X card and Organization JSON-LD. Edge at 1440px and script-free 390px and 320px showed no page overflow. Checked keyboard disclosures, scrollable table with row and column headers, main links, all five service topic selections and both DLD destinations. Decoded HTML grew from 39,286 to 64,882 bytes. Desktop decoded external JS remained 485,350 bytes. Root npm test (14), typecheck and build passed. Production, field metrics and external crawling remain unverified.
+
+## Purchase consultation verification · 2026-12-25
+
+Baseline 53ff82c plus local resale changes. PropExit service record in lib/content.ts. The purchase branch in apps/web/src/app/(public)/services/[slug]/page.tsx renders purchase.tsx with existing public CMS relationships, hub styles and shared schema. Rebuild web for copy changes. No migration. Checked DLD Project Status Enquiry, initial sale registration and Verify Title Deed. Buyers should confirm refund, booking and milestone terms in writing for their offer.
+
+Local Docker web rebuild passed. GET and HEAD 200, canonical https://propexit.ae/services/purchase-consultation, index/follow, sitemap, social tags, Organization, BreadcrumbList and Service verified. Initial HTML contained one H1, guidance and source links. Decoded HTML grew from 23,077 to 53,611 bytes. Desktop decoded external JS measured 485,350 bytes. Edge at 1440, 768, 390 and 320px with reduced motion, mobile without scripts. Verified checklist anchor, table headers and keyboard scrolling, four disclosures, published purchase guide, both purchase CTAs through selected topic and stage fields, and back navigation. Hub and all four sibling main HTML comparisons matched. Root npm test (14), typecheck and build passed. No enquiry submitted. Production, field metrics and external crawling remain unverified.
+
+## Sale and resale verification · 2026-12-25
+
+Baseline 53ff82c, local Compose web rebuild. PropExit owns the service record in lib/content.ts. apps/web/src/app/(public)/services/[slug]/page.tsx selects resale.tsx for this service only. Server-rendered with existing optional published relationships and shared hub styles. Rebuild web for copy changes. No migration or publication changes. Confirm specific developer approvals, fees and payment conditions in writing for each unit. Reviewed Dubai Law 13 of 2008 Article 3, amendments 9 of 2009, 19 of 2017 and 19 of 2020, DLD Project Status Enquiry and Property Sale Registration.
+
+GET and HEAD 200, canonical https://propexit.ae/services/sale-resale-consultation, index/follow and sitemap present. One H1, social tags, Organization, BreadcrumbList and Service schema verified. HTML 23,087 to 53,141 decoded bytes. Edge desktop decoded external JS 485,350 bytes. At 1440, 768, 390 and 320px checked layout, checklist anchor, table headers, keyboard focus, disclosures, both CTAs through topic and stage fields and back navigation. Mobile ran without scripts. All internal body destinations returned 200. Hub and four sibling main HTML comparisons matched. npm test (14), npm run typecheck and npm run build passed. No enquiry submitted. Production, field performance and crawling remain unverified.
 
 ## Current access policy and menu map
 
