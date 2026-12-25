@@ -8,6 +8,7 @@ import { deadlineNote, services } from "@/lib/content";
 import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
 import { ResalePage, resaleSeo } from "../resale";
 import { PurchasePage, purchaseSeo } from "../purchase";
+import { GracePage, graceSeo } from "../grace";
 
 export const dynamic="force-dynamic";
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: "/services/" + service.slug,
     ...(service.id === "sale-resale" ? resaleSeo
       : service.id === "purchase" ? purchaseSeo
+      : service.id === "grace-period" ? graceSeo
       : { title: service.title, description: service.description }),
   }) : {};
 }
@@ -46,6 +48,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   }
   if (service.id === "purchase") {
     return <>{schema}<PurchasePage service={service} resources={resources} /></>;
+  }
+  if (service.id === "grace-period") {
+    return <>{schema}<GracePage service={service} resources={resources} /></>;
   }
   const matchingGuide = service.id === "payment-plan" ? "revise-developer-payment-plan"
     : null;
