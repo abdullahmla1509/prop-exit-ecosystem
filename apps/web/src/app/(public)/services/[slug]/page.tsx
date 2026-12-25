@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
 import { ResalePage, resaleSeo } from "../resale";
 import { PurchasePage, purchaseSeo } from "../purchase";
 import { GracePage, graceSeo } from "../grace";
+import { PaymentPlanPage, paymentPlanSeo } from "../payment-plan";
 
 export const dynamic="force-dynamic";
 
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...(service.id === "sale-resale" ? resaleSeo
       : service.id === "purchase" ? purchaseSeo
       : service.id === "grace-period" ? graceSeo
+      : service.id === "payment-plan" ? paymentPlanSeo
       : { title: service.title, description: service.description }),
   }) : {};
 }
@@ -52,8 +54,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (service.id === "grace-period") {
     return <>{schema}<GracePage service={service} resources={resources} /></>;
   }
-  const matchingGuide = service.id === "payment-plan" ? "revise-developer-payment-plan"
-    : null;
+  if (service.id === "payment-plan") {
+    return <>{schema}<PaymentPlanPage service={service} resources={resources} /></>;
+  }
   return (
     <>
       {schema}
@@ -65,7 +68,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <ul>{service.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
             {service.category === "Developer payment support" && <p className="notice">{deadlineNote}</p>}
             {resources.map(r=><p key={r.id}><a href={r.path}>{r.copy.title}</a></p>)}
-            {matchingGuide && <p><Link href={"/guides/" + matchingGuide}>Read the matching preparation guide</Link>.</p>}
           </article>
           <aside className="side-panel"><h2>Start with a consultation</h2>
             <p>Tell us about your situation and any important dates. We’ll review your request and explain the next step.</p>

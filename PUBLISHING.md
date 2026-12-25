@@ -8,7 +8,8 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [x] /services/sale-resale-consultation — private resale preparation, including completed-property consultation only. Incoming links from / and /services.
 - [x] /services/purchase-consultation — buyer preparation before reservation or signing. Incoming links from / and /services.
 - [x] /services/developer-grace-period — prepare and track a request for one delayed instalment. Incoming links include /, /services and /services/sale-resale-consultation.
-- [ ] Next /services/payment-plan-restructuring, then /services/settlement-negotiation
+- [x] /services/payment-plan-restructuring — compare revised instalments and prepare a developer proposal. Incoming links include /, /services and /services/developer-grace-period.
+- [ ] Next /services/settlement-negotiation
 - [ ] /about, /how-it-works, /faq
 - [ ] /consultation and /#contact
 - [ ] /guides, /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan, /guides/developer-payment-notice-checklist and /guides/request-developer-grace-period
@@ -17,6 +18,12 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [ ] / final review
 
 Local verification on the rebuilt Docker web service at 127.0.0.1:3100 passed. GET and HEAD 200, prerendered HTML with one H1, index/follow, canonical and sitemap https://propexit.ae/services, OG, X card and Organization JSON-LD. Edge at 1440px and script-free 390px and 320px showed no page overflow. Checked keyboard disclosures, scrollable table with row and column headers, main links, all five service topic selections and both DLD destinations. Decoded HTML grew from 39,286 to 64,882 bytes. Desktop decoded external JS remained 485,350 bytes. Root npm test (14), typecheck and build passed. Production, field metrics and external crawling remain unverified.
+
+## Payment plan verification · 2026-12-25
+
+Baseline 7a24d7f. PropExit service record in lib/content.ts. Server-rendered purchase payment support in apps/web/src/app/(public)/services/[slug]/page.tsx, payment-plan.tsx and payment-plan.module.css. Existing optional CMS links preserved. Rebuild web for copy changes. No migration. Checked DLD project status, contractual dispute enquiries and Dubai Law 19 of 2020 amending Article 11. Charges, deadlines, conditions and effective dates require individual confirmation.
+
+Local Docker GET and HEAD 200, canonical https://propexit.ae/services/payment-plan-restructuring, index/follow, sitemap, social metadata, Organization, BreadcrumbList and Service verified. One H1, caption, source links and steps in initial HTML. Decoded HTML 23,577 to 56,841 bytes. Desktop decoded external JS 485,350 bytes. Edge 1440, 768, 390 and 320px with reduced motion and mobile scripts disabled. Verified all example rows and both AED 100,000 totals, keyboard table scrolling, disclosures, checklist anchor, guide, related services, both payment-plan CTAs, payment and notice fields and back navigation. Hub and four sibling main HTML comparisons matched. Root tests (14), typecheck, build and Docker web rebuild passed. No enquiry submitted. Production, field performance and crawling unverified.
 
 ## Developer grace period verification · 2026-12-25
 
