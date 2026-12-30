@@ -181,7 +181,7 @@ export function DevelopmentPage({ service }: { service: (typeof services)[number
           <h2>Common project questions</h2>
           <p className={styles.lead}>
             If your main concern is a missed date for receiving your unit,
-            see <a href="/services#delayed-handover">Delayed Handover</a>.
+            see <a href="/services/delayed-handover">Delayed Handover</a>.
           </p>
         </div>
         <div className="faq-list">

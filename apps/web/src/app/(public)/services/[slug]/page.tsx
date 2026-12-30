@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/service-ui";
 import { deadlineNote, services } from "@/lib/content";
 import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
 import { ResalePage, resaleSeo } from "../resale";
+import { HandoverPage, handoverSeo } from "../delayed-handover";
 import { NonRegistrationPage, nonRegistrationSeo } from "../non-registration";
 import { DevelopmentPage, developmentSeo } from "../development";
 import { DistressPage, distressSeo } from "../distress";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return service ? publicMetadata({
     path: "/services/" + service.slug,
     ...(service.id === "sale-resale" ? resaleSeo
+      : service.id === "delayed-handover" ? handoverSeo
       : service.id === "non-registration" ? nonRegistrationSeo
       : service.id === "development" ? developmentSeo
       : service.id === "distress-deals" ? distressSeo
@@ -52,6 +54,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     provider: { "@id": "https://propexit.ae/#organization" },
   };
   const schema = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, serviceSchema]) }} />;
+  if (service.id === "delayed-handover") {
+    return <>{schema}<HandoverPage service={service} /></>;
+  }
   if (service.id === "non-registration") {
     return <>{schema}<NonRegistrationPage service={service} /></>;
   }

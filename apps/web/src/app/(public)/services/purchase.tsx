@@ -268,7 +268,7 @@ export function PurchasePage({
             Buying from an existing owner? See{" "}
             <a href="/services/sale-resale-consultation">Resale Consultations</a>.
             If your agreed handover date has passed, see{" "}
-            <a href="/services#delayed-handover">Delayed Handover</a>.
+            <a href="/services/delayed-handover">Delayed Handover</a>.
           </p>
           {resources.map((r) => (
             <p key={r.id}>

@@ -38,7 +38,7 @@ export const catalogue = [
     items: [
       detail("development"),
       detail("non-registration"),
-      enquiry("delayed-handover", "Delayed Handover", "Compare the handover date in your agreement with the latest project update and discuss how the delay affects your plans."),
+      detail("delayed-handover"),
     ],
   },
   {

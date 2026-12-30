@@ -1,6 +1,6 @@
 import type { ServiceId } from "@propexit/contracts";
 
-type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development" | "non-registration";
+type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development" | "non-registration" | "delayed-handover";
 interface Service {
   id: PublicService;
   slug: string;
@@ -76,6 +76,21 @@ export const services: Service[] = [
       "Any application reference, submission confirmation or provisional registration e-certificate.",
       "Written developer replies and notices, including when you received them.",
       "The exact detail you cannot confirm, any discrepancy and any deadline already stated in your records.",
+    ],
+  },
+  {
+    id: "delayed-handover",
+    slug: "delayed-handover",
+    title: "Delayed Handover",
+    category: "Development & Project Issues",
+    description: "Compare the handover date in your agreement with the latest project update and discuss how the delay affects your plans.",
+    details: [
+      "The signed sale and purchase agreement (SPA) and amendments. Mark the handover wording and any extension clauses.",
+      "Your payment schedule, dated receipts and any statement showing amounts still outstanding.",
+      "The project name or number, building and unit number, plus a dated copy of any project status result.",
+      "Extension or completion notices. Record the sender, issue date, date received and any stated deadline.",
+      "Correspondence about remaining handover requirements, inspection dates and proposed or confirmed appointments.",
+      "Your main unanswered question and the next date that affects your plans.",
     ],
   },
   {
