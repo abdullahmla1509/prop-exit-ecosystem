@@ -3,11 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CalendarClock, Check,
-  ClipboardCheck, FileText, Landmark, Layers3, Handshake, Clock3, MapPin,
+  ClipboardCheck, Layers3, MapPin,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import type { ServiceId } from "@propexit/contracts";
-import { services, steps, guides } from "@/lib/content";
+import { catalogue } from "@/lib/service-catalogue";
+import { steps, guides } from "@/lib/content";
 import { ScrollOrnament } from "@/components/scroll-ornament";
 import { IntakeForm } from "@/components/intake-form";
 import { randomUUID } from "node:crypto";
@@ -18,15 +17,6 @@ export const metadata = publicMetadata({
   title: "Dubai Property Consultations | PropExit",
   description: "Private sale, resale, purchase and developer payment consultations in Dubai.",
 });
-
-const serviceIcons: Record<ServiceId, LucideIcon> = {
-  "sale-resale": Landmark,
-  purchase: FileText,
-  "grace-period": Clock3,
-  "payment-plan": Layers3,
-  settlement: Handshake,
-  unsure: FileText,
-};
 
 const faqs = [
   ["When should I enquire?", "Enquire as soon as a decision, payment or developer notice needs a clear next step. A consultation does not change a deadline, so allow time for prompt review."],
@@ -64,26 +54,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         <div className="shell">
           <div className="section-heading">
             <div><span className="eyebrow">How we can help</span><h2>Support for your next move.</h2></div>
-            <p>Choose the decision or developer payment issue that fits your position.</p>
+            <Link className="text-link" href="/services">View all services <ArrowUpRight size={17} /></Link>
           </div>
-          {(["Property consultations", "Developer payment support"] as const).map(category => (
-            <div className="home-service-group" key={category}>
-              <h3>{category}</h3>
-              <div className="home-service-grid">
-                {services.filter(service => service.category === category).map(service => {
-                  const Icon = serviceIcons[service.id];
-                  return (
-                    <Link className="home-service-card" href={"/services/" + service.slug} key={service.id}>
-                      <span className="service-icon"><Icon size={23} strokeWidth={1.6} /></span>
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
-                      <span className="card-link">Explore service <ArrowRight size={15} /></span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+          <div className="home-service-grid">
+            {catalogue.map(group => (
+              <article className="home-service-card" key={group.id}>
+                <h3>{group.label}</h3>
+                <p>{group.description}</p>
+                {group.items.map(item => (
+                  <a className="card-link" href={item.href} key={item.id}>{item.label} <ArrowRight size={15} /></a>
+                ))}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

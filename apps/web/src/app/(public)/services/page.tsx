@@ -2,7 +2,8 @@
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { ConsultationCta, ServiceGrid } from "@/components/service-ui";
 import { ScrollOrnament } from "@/components/scroll-ornament";
-import { services, steps } from "@/lib/content";
+import { catalogue } from "@/lib/service-catalogue";
+import { steps } from "@/lib/content";
 import { publicMetadata } from "@/lib/public-seo";
 import styles from "./hub.module.css";
 
@@ -10,16 +11,21 @@ export const metadata: Metadata = publicMetadata({
   path: "/services",
   title: "Dubai Property Consultations & Payment Support",
   description:
-    "Compare sale, resale and purchase consultations in Dubai with support for developer instalments, payment plans and settlements. See what to prepare.",
+    "Compare Dubai property consultations for off-plan purchases, resale, developer payments, project delays and Form F disputes. See what to prepare.",
 });
 
 const choices = {
+  "distress-deals": ["Financial pressure is affecting a deal.", "Urgent dates, amounts due and any offer"],
+  development: ["I have a project question.", "Project name, current stage and the decision ahead"],
+  "non-registration": ["Registration is still unconfirmed.", "Application date, reference and correspondence"],
+  "delayed-handover": ["My handover date has slipped.", "Agreed date and latest project update"],
+  "form-f-disputes": ["We disagree about a Form F term.", "Signed agreement, disputed clause and relevant messages"],
   "sale-resale": [
     "I want to sell or resell a property.",
     "Ownership or contract details, unpaid instalments and target transfer date",
   ],
   purchase: [
-    "I’m weighing an offer before signing.",
+    "I’m considering an off-plan purchase before signing.",
     "Proposed terms, deposit and payment dates",
   ],
   "grace-period": [
@@ -102,6 +108,20 @@ const preparation = [
       </>,
     ],
   },
+  {
+    title: "Checking project progress",
+    items: [
+      "Note the project name, unit and any registration reference.",
+      "Compare the original handover date with the latest written update.",
+    ],
+  },
+  {
+    title: "Discussing a disagreement",
+    items: [
+      "Mark the disputed terms in Form F or the relevant agreement.",
+      "List key messages, receipts, response dates and the outcome you want to discuss.",
+    ],
+  },
 ];
 
 const questions = [
@@ -130,10 +150,12 @@ export default function ServicesPage() {
           </span>
           <h1>Which property service fits your situation?</h1>
           <p>
-            Talk through a sale, resale or purchase in private. If a developer
-            payment is due, compare ways to request more time, revise
-            instalments or discuss a settlement.
+            Compare options for an off-plan purchase, resale or developer payment.
+            You can also discuss project delays, registration concerns, Form F disputes and settlements.
           </p>
+          <div className={styles.shortcuts}>
+            {catalogue.map(group => <a key={group.id} href={"#" + group.id}>{group.label}</a>)}
+          </div>
           <div className="button-row">
             <a className="button button--primary" href="#compare">
               Compare services <ArrowDown size={17} />
@@ -144,27 +166,13 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-      {(["Property consultations", "Developer payment support"] as const).map(
-        (category, index) => (
-          <section
-            className="section shell"
-            id={index ? "developer-payments" : "property"}
-            key={category}
-          >
-            <h2>{category}</h2>
-            <p className={styles.lead}>
-              {index
-                ? "Start with the part of the agreement you want to change. The developer decides whether to accept a proposal."
-                : "Choose the side of the transaction you’re on. A seller may need to check transfer conditions, while a buyer may want to understand the full payment schedule."}
-            </p>
-            <ServiceGrid
-              items={services.filter(
-                (service) => service.category === category,
-              )}
-            />
-          </section>
-        ),
-      )}
+      {catalogue.map(group => (
+        <section className={"section shell " + styles.category} id={group.id} key={group.id}>
+          <h2>{group.label}</h2>
+          <p className={styles.lead}>{group.description}</p>
+          <ServiceGrid items={group.items} />
+        </section>
+      ))}
       <section id="compare" className="section ready-section">
         <div className="shell">
           <span className="eyebrow">Compare services</span>
@@ -184,22 +192,25 @@ export default function ServicesPage() {
                   <th scope="col">What to prepare</th>
                 </tr>
               </thead>
-              <tbody>
-                {services.map((service) => {
-                  const [situation, prepare] = choices[service.id];
-                  return (
-                    <tr key={service.id}>
-                      <th scope="row">{situation}</th>
-                      <td>
-                        <a href={"/services/" + service.slug}>
-                          {service.title}
-                        </a>
-                      </td>
-                      <td>{prepare}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
+              {catalogue.map(group => (
+                <tbody key={group.id}>
+                  <tr><th colSpan={3} scope="rowgroup">{group.label}</th></tr>
+                  {group.items.map((service) => {
+                    const [situation, prepare] = choices[service.id];
+                    return (
+                      <tr key={service.id}>
+                        <th scope="row">{situation}</th>
+                        <td>
+                          <a href={service.href}>
+                            {service.label}
+                          </a>
+                        </td>
+                        <td>{prepare}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              ))}
             </table>
           </div>
         </div>

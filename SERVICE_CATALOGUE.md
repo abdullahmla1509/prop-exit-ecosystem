@@ -1,0 +1,20 @@
+# Public service catalogue
+
+Baseline 19d61a5, local checkout, 2026-12-30. Next 16.5.3 App Router. The public header linked directly to /services. /#services and /services grouped five detail records under property and developer payments. The index is prerendered. Home and detail pages use server HTML with optional editorial resources. Canonical origin https://propexit.ae pending production confirmation, lowercase without trailing slash. These indexable pages are code-owned and release together with the header. The Nest editorial registry contributes separately to the sitemap. No database, publishing, proxy, analytics, protected route or intake changes. External SEO handoff files unavailable.
+
+## Local changes and evidence
+
+Under apps/web/src, lib/service-catalogue.ts supplies app/(public)/page.tsx, app/(public)/services/page.tsx and components/brand.tsx. components/service-ui.tsx renders directory cards. components/mobile-menu.tsx handles public disclosures. app/globals.css and app/(public)/services/hub.module.css style these surfaces.
+
+Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. The five new fragments have incoming links from Home, header and the directory comparison. Cards lead to /consultation (unsure). Preserve these card IDs when adding detail routes. No independent discovery or canonical for fragments.
+
+| Category | Directory destinations in display order |
+| --- | --- |
+| Property Consultations | /services/purchase-consultation, /services/sale-resale-consultation, /services#distress-deals |
+| Developer Payment Support | /services/payment-plan-restructuring, /services/developer-grace-period |
+| Development & Project Issues | /services#development, /services#non-registration, /services#delayed-handover |
+| Disputes & Settlements | /services#form-f-disputes, /services/settlement-negotiation |
+
+Local working tree on 19d61a5, Node 24.21.0. npm test 14 passed, npm run typecheck and npm run build passed. Next start on loopback with empty editorial registry fixture. GET and HEAD 200, one H1, title and canonical for home, directory and five detail routes. Invented detail paths for the five fragments returned 404. Sitemap included directory and exactly five details. Parsed JSON-LD service URLs matched the existing routes. Single warm decoded HTML samples for home 75,211 bytes / 18 ms to headers and directory 99,641 bytes / 8 ms. These local observations are not field data.
+
+Chrome via temporary Playwright Core checked labels, order, links, Home, All services, keyboard activation, Escape focus return, mobile targets, anchor arrivals and initial consultation selection. Tested 1280 and 390 px with scripts, 961 and 360 without scripts. Reload, Back and Forward checked on /services#form-f-disputes after navigation settled. No submissions. Existing detail titles, canonicals and five topic selections checked. Open release checks include deployed proxy and live registry, external crawl, assistive technology, cold and field performance, protected access and full fixture submission lifecycle. No deployment.

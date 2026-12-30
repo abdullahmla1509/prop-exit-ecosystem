@@ -1,11 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { MobileMenu } from "./mobile-menu";
+import { PublicMenu } from "./mobile-menu";
+import { catalogue } from "@/lib/service-catalogue";
 
-const navigation = [
-  ["/services", "Services"], ["/how-it-works", "How it works"], ["/guides", "Guides"], ["/about", "About"],
-] as const;
+function Navigation({ mobile = false }) {
+  return (
+    <PublicMenu mobile={mobile}>
+      <details className="service-menu">
+        <summary>Services</summary>
+        <div className="service-options">
+          <a href="/services">All services</a>
+          {catalogue.map(group => (
+            <details key={group.id}>
+              <summary>{group.label}</summary>
+              {group.items.map(item => <a key={item.id} href={item.href}>{item.label}</a>)}
+            </details>
+          ))}
+        </div>
+      </details>
+      <Link href="/how-it-works">How it works</Link>
+      <Link href="/guides">Guides</Link>
+      <Link href="/about">About</Link>
+      {mobile && <Link href="/consultation">Request a consultation</Link>}
+    </PublicMenu>
+  );
+}
 
 export function Wordmark() {
   return (
@@ -23,11 +43,9 @@ export function Header() {
     <header className="site-header">
       <div className="shell header-inner">
         <Wordmark />
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}
-        </nav>
+        <Navigation />
         <Link href="/consultation" className="button button--nav">Request a consultation <ArrowUpRight size={16} /></Link>
-        <MobileMenu navigation={navigation} />
+        <Navigation mobile />
       </div>
     </header>
   );

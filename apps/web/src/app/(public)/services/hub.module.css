@@ -1,7 +1,7 @@
 ﻿.hub section[id] {
   scroll-margin-top: 5rem;
 }
-.hub section[id="developer-payments"] {
+.hub .category + .category {
   padding-top: 0;
 }
 .lead {
@@ -78,3 +78,21 @@
     font-size: clamp(2rem, 9vw, 2.6rem);
   }
 }
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  margin-top: 1rem;
+}
+.shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+  text-underline-offset: .3em;
+}
+.scroll th[scope="rowgroup"] { background: #ddece9; }
+.hub :global(.service-grid) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.hub :global(.service-card) { grid-column: auto; scroll-margin-top: 5rem; }
+.hub :global(.service-card):target { outline: 3px solid var(--teal); outline-offset: 3px; }
