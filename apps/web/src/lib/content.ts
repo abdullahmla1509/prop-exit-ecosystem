@@ -25,10 +25,10 @@ export const services: Service[] = [
   },
   {
     id: "purchase",
-    slug: "purchase-consultation",
-    title: "Purchase consultations",
+    slug: "off-plan-consultations",
+    title: "Off-Plan Consultations",
     category: "Property consultations",
-    description: "Review proposed terms, upfront costs and future instalments before you commit.",
+    description: "Review the proposed purchase terms, deposit and construction-linked instalments before you sign.",
     details: [
       "Review the terms and documents you have, even if you are early in the decision.",
       "Separate what is payable now from future instalments and milestone-based payments.",

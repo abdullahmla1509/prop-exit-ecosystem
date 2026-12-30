@@ -1,9 +1,9 @@
 import { services } from "./content";
 
-function detail(id: (typeof services)[number]["id"], label: string, summary?: string) {
+function detail(id: (typeof services)[number]["id"], label?: string) {
   const record = services.find(service => service.id === id);
   if (!record) throw new Error("Missing service detail for " + id);
-  return { kind: "detail" as const, id, label, summary: summary ?? record.description, href: "/services/" + record.slug };
+  return { kind: "detail" as const, id, label: label ?? record.title, summary: record.description, href: "/services/" + record.slug };
 }
 
 function enquiry<const T extends string>(id: T, label: string, summary: string) {
@@ -17,7 +17,7 @@ export const catalogue = [
     label: "Property Consultations",
     description: "Review a proposed purchase or resale, especially when a payment or transfer date is close.",
     items: [
-      detail("purchase", "Off-Plan Consultations", "Review the proposed purchase terms, deposit and construction-linked instalments before you sign."),
+      detail("purchase"),
       detail("sale-resale", "Resale Consultations"),
       enquiry("distress-deals", "Distress Deal Consultations", "Assess a time-sensitive sale or purchase when financial pressure limits your options. Discuss the amounts due and the time available."),
     ],

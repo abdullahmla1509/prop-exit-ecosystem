@@ -8,6 +8,13 @@ const config: NextConfig = {
   turbopack: { root: path.join(__dirname, "../..") },
   htmlLimitedBots: /.*/,
   poweredByHeader: false,
+  async redirects() {
+    return [{
+      source: "/services/purchase-consultation",
+      destination: "/services/off-plan-consultations",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [
       {

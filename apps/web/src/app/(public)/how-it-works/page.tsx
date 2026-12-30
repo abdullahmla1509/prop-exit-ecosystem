@@ -119,8 +119,8 @@ export default function Process() {
                     agreement and proposed instalment dates.
                   </td>
                   <td>
-                    <a href="/services/purchase-consultation">
-                      Purchase consultations
+                    <a href="/services/off-plan-consultations">
+                      Off-Plan Consultations
                     </a>
                   </td>
                 </tr>

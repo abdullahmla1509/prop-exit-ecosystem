@@ -39,7 +39,7 @@ export default async function Guide({
     guide.slug === "sale-resale-consultation-checklist"
       ? "sale-resale-consultation"
       : guide.slug === "property-purchase-consultation-checklist"
-        ? "purchase-consultation"
+        ? "off-plan-consultations"
         : guide.slug === "revise-developer-payment-plan"
           ? "payment-plan-restructuring"
           : null;

@@ -63,7 +63,7 @@ const groups = [
       {
         q: "Can I request a purchase consultation before choosing a property?",
         a: "Yes. Tell us what you’re comparing and when you need to decide. If you have two offers, bring both payment schedules so we can compare the upfront and later amounts.",
-        links: [["Purchase consultations", "/services/purchase-consultation"]],
+        links: [["Off-Plan Consultations", "/services/off-plan-consultations"]],
       },
       {
         q: "What should I check before signing an offer or SPA?",

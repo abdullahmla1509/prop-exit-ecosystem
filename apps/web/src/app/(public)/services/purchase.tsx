@@ -2,6 +2,7 @@
   ArrowDown,
   ArrowUpRight,
   CalendarClock,
+  ClipboardCheck,
   Check,
   FileText,
   Layers3,
@@ -12,9 +13,9 @@ import type { optionalRecords } from "@/lib/editorial";
 import styles from "./hub.module.css";
 
 export const purchaseSeo = {
-  title: "Dubai Property Purchase Consultation",
+  title: "Off-Plan Consultations for Dubai Property Buyers",
   description:
-    "Before reserving a Dubai property, compare instalments, review booking terms and see which registration records to ask for before you sign.",
+    "Compare Dubai off-plan offers, review booking terms and SPA payment milestones, and learn which registration records to ask for after signing.",
 };
 
 const scenarios = [
@@ -33,6 +34,11 @@ const scenarios = [
     title: "The draft differs from the offer",
     body: "Compare the draft sale and purchase agreement (SPA) with the reservation form. We can help you spot changes to the unit details, payment dates or handover terms to query before signing.",
   },
+  {
+    icon: ClipboardCheck,
+    title: "You’ve signed and need a record",
+    body: "We can help you sort the signed copies and receipts you have, then list what to ask the developer about initial registration for your unit.",
+  },
 ];
 
 const checklist = [
@@ -44,33 +50,40 @@ const checklist = [
     ],
   },
   {
-    title: "Contract and booking terms",
+    title: "Reservation form or draft SPA",
     items: [
       "Have the reservation form, draft SPA and any attachments ready. Highlight the signing date and cancellation wording.",
       "Save developer correspondence about incentives or refunds. Note any promise you still need in writing.",
     ],
   },
   {
-    title: "Payments and registration",
+    title: "Payment schedule and correspondence",
     items: [
       "Bring the written schedule and any receipts. Separate amounts due now, during construction and at handover.",
-      "Keep any available registration or title records handy. If you’re still considering the offer, list the evidence you want to ask about.",
+      "Pair any revised dates or amounts with the developer’s messages and written payment instructions.",
+    ],
+  },
+  {
+    title: "Registration evidence, if available",
+    items: [
+      "Note the developer’s application reference, submission date and latest update, if you have them.",
+      "Keep any provisional registration e-certificate with your signed SPA. Flag any differences in the unit or buyer details.",
     ],
   },
 ];
 
 const steps = [
   [
-    "Tell us your priorities",
+    "Identify your purchase stage",
     "Choose the property and transaction stages in the enquiry form. Mention the next decision, its date and your main concern, such as the amount due before signing.",
   ],
   [
-    "Review the offer together",
+    "Review available terms and records",
     "Work through your available records in the consultation. Compare the written terms with what you understood and identify payments that depend on a date or milestone.",
   ],
   [
-    "Agree what to ask next",
-    "Decide which questions to send to the developer, seller or finance provider. If a key term is missing, ask for a written answer and compare it with the draft before deciding.",
+    "Agree what to clarify and the next step",
+    "Choose the first question to send to the developer. For example, ask for a revised schedule before reserving or a registration update after signing.",
   ],
 ];
 
@@ -95,13 +108,13 @@ export function PurchasePage({
         <div className="shell page-intro-inner">
           <ScrollOrnament kind="orbit" />
           <span className="eyebrow eyebrow--light">
-            <span className="gold-rule" /> Dubai property services
+            <span className="gold-rule" /> Property Consultations
           </span>
           <h1>{service.title}</h1>
           <p>
-            Before you reserve an off-plan unit, pay a booking amount or sign,
-            talk through what you’ll owe and when. We’ll help you identify which
-            terms to clarify in writing while you’re still weighing the offer.
+            Buying off-plan in Dubai? We’ll review your offer, booking documents
+            and payment schedule with you before you reserve or sign. If you’ve
+            already signed, we can help you identify which records to request.
           </p>
           <div className="button-row">
             <Request id={service.id} />
@@ -114,11 +127,11 @@ export function PurchasePage({
       <section className="section shell" id="situations">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">Before you commit</span>
-            <h2>When a consultation helps</h2>
+            <span className="eyebrow">Your starting point</span>
+            <h2>When a consultation can help</h2>
           </div>
         </div>
-        <div className="takeaway-grid">
+        <div className="ready-grid">
           {scenarios.map(({ icon: Icon, title, body }) => (
             <article key={title} className="takeaway-card">
               <span className="takeaway-icon">
@@ -132,15 +145,10 @@ export function PurchasePage({
       </section>
       <section className="section process-section" id="comparison">
         <div className="shell">
-          <span className="eyebrow">Buyer’s comparison</span>
-          <h2 id="purchase-types">What to check for each purchase type</h2>
-          <p className={styles.lead}>
-            For an off-plan purchase, start with the project and the developer’s
-            offer for your unit. For a completed property, start with the
-            property records and proposed transfer arrangements.
-          </p>
+          <span className="eyebrow">Off-plan purchase timeline</span>
+          <h2 id="purchase-types">What to check at each stage</h2>
           <p className={styles.hint}>
-            Scroll across to compare both purchase types.
+            Scroll across to see what to review and confirm.
           </p>
           <div
             className={styles.scroll}
@@ -151,77 +159,52 @@ export function PurchasePage({
             <table aria-labelledby="purchase-types">
               <thead>
                 <tr>
-                  <th scope="col">Check</th>
-                  <th scope="col">Off-plan unit</th>
-                  <th scope="col">Completed property</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">What to review</th>
+                  <th scope="col">What to confirm</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Property details</th>
+                  <th scope="row">Before reservation</th>
                   <td>
-                    Use{" "}
-                    <a href="https://dubailand.gov.ae/en/eservices/real-estate-project-status-landing/">
-                      Dubai Land Department’s Project Status Enquiry
-                    </a>{" "}
-                    to check project details and reported completion. Match the
-                    unit number and layout to the offer separately.
+                    Match the project, building and unit number to the offer and
+                    floor plan. Read the booking terms.
                   </td>
                   <td>
-                    Compare the unit, area and parking details in the offer with
-                    the available records and what you viewed.
+                    Check project details and reported progress in{" "}
+                    <a href="https://dubailand.gov.ae/en/eservices/real-estate-project-status-landing/">
+                      Dubai Land Department’s Project Status Enquiry
+                    </a>. Ask in writing how the booking amount affects the price
+                    and whether any refund terms apply.
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Evidence</th>
+                  <th scope="row">Before signing the SPA</th>
                   <td>
-                    The developer uses{" "}
+                    Compare the draft with the reservation form, especially
+                    payment milestones, handover wording and written payment instructions.
+                  </td>
+                  <td>
+                    Ask the developer to confirm the payee, what triggers each
+                    instalment and how a change to the handover date would
+                    affect the schedule.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">After signing</th>
+                  <td>
+                    Match your signed SPA and receipts to the unit and payment
+                    schedule. Check any registration correspondence.
+                  </td>
+                  <td>
+                    The developer can use{" "}
                     <a href="https://dubailand.gov.ae/en/eservices/request-to-register-the-initial-sale">
                       DLD’s initial sale registration service
                     </a>{" "}
-                    for an off-plan sale. Ask how you’ll receive the provisional
-                    registration e-certificate after registration.
-                  </td>
-                  <td>
-                    Use{" "}
-                    <a href="https://dubailand.gov.ae/en/eservices/verify-title-deed-overview/">
-                      DLD’s Verify Title Deed service
-                    </a>{" "}
-                    to check the validity of a title deed issued by Dubai Land
-                    Department (DLD).
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Contract terms</th>
-                  <td>
-                    Compare the reservation form with the draft SPA. Check
-                    cancellation wording and what happens if handover moves.
-                  </td>
-                  <td>
-                    Check the proposed transfer date, when you would get
-                    possession and which fixtures are included.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Payments</th>
-                  <td>
-                    Which instalments fall on fixed dates? Which depend on
-                    construction progress or handover?
-                  </td>
-                  <td>
-                    What is due before transfer and on the day? If you’re
-                    financing the purchase, check when funds would be available.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Written answers</th>
-                  <td>
-                    Ask whether the booking amount counts towards the price and
-                    when, if ever, it can be refunded.
-                  </td>
-                  <td>
-                    Ask who pays each quoted cost and what the agreement says if
-                    financing or transfer is delayed.
+                    to register the sale in Dubai’s provisional register.
+                    Ask for the status and how to obtain the provisional
+                    registration e-certificate for your unit.
                   </td>
                 </tr>
               </tbody>
@@ -237,7 +220,7 @@ export function PurchasePage({
           and leave documents, identity numbers and bank details out of the
           enquiry form.
         </p>
-        <div className="takeaway-grid">
+        <div className="ready-grid">
           {checklist.map((group) => (
             <div className="ready-card" key={group.title}>
               <h3>{group.title}</h3>
@@ -281,6 +264,12 @@ export function PurchasePage({
               Purchase checklist <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </p>
+          <p className={styles.lead}>
+            Buying from an existing owner? See{" "}
+            <a href="/services/sale-resale-consultation">Resale Consultations</a>.
+            If your agreed handover date has passed, see{" "}
+            <a href="/services#delayed-handover">Delayed Handover</a>.
+          </p>
           {resources.map((r) => (
             <p key={r.id}>
               <a href={r.path}>{r.copy.title}</a>
@@ -305,6 +294,17 @@ export function PurchasePage({
             </p>
           </details>
           <details className="faq-item">
+            <summary>What should I clarify about instalments?</summary>
+            <p>
+              Ask for each amount, due date or construction milestone in
+              writing. Check how you’ll be notified when a milestone is reached.
+              If you already need to change several dates, see{" "}
+              <a href="/services/payment-plan-restructuring">Payment Rescheduling</a>.
+              For one instalment, see{" "}
+              <a href="/services/developer-grace-period">Developer Grace Periods</a>.
+            </p>
+          </details>
+          <details className="faq-item">
             <summary>How can I check progress on a Dubai project?</summary>
             <p>
               Use the{" "}
@@ -321,10 +321,10 @@ export function PurchasePage({
               Does the project lookup confirm my unit is registered?
             </summary>
             <p>
-              No. It describes the project as a whole. For an initial off-plan
-              sale, ask the developer about the registration record for your
-              specific unit. For a completed property, checking a DLD-issued
-              title deed is a separate step.
+              No. It shows project information. Ask the developer for the
+              initial sale registration reference and any certificate issued
+              for your unit. If registration remains unresolved, see{" "}
+              <a href="/services#non-registration">Non-Registration</a>.
             </p>
           </details>
         </div>
@@ -337,10 +337,10 @@ export function PurchasePage({
               <span className="eyebrow eyebrow--light">
                 Private consultations
               </span>
-              <h2>Talk through your offer.</h2>
+              <h2>Discuss your off-plan purchase.</h2>
               <p>
-                Tell us what you’re considering and when you need to decide. The
-                enquiry form opens with the purchase topic selected.
+                Tell us where you are in the purchase and which date matters next.
+                The form opens with “Purchase consultation” selected.
               </p>
               <Request id={service.id} />
             </div>

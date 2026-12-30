@@ -10,7 +10,7 @@ Home and directory are the two contextual incoming pages for each existing detai
 
 | Category | Directory destinations in display order |
 | --- | --- |
-| Property Consultations | /services/purchase-consultation, /services/sale-resale-consultation, /services#distress-deals |
+| Property Consultations | /services/off-plan-consultations, /services/sale-resale-consultation, /services#distress-deals |
 | Developer Payment Support | /services/payment-plan-restructuring, /services/developer-grace-period |
 | Development & Project Issues | /services#development, /services#non-registration, /services#delayed-handover |
 | Disputes & Settlements | /services#form-f-disputes, /services/settlement-negotiation |
@@ -18,3 +18,13 @@ Home and directory are the two contextual incoming pages for each existing detai
 Local working tree on 19d61a5, Node 24.21.0. npm test 14 passed, npm run typecheck and npm run build passed. Next start on loopback with empty editorial registry fixture. GET and HEAD 200, one H1, title and canonical for home, directory and five detail routes. Invented detail paths for the five fragments returned 404. Sitemap included directory and exactly five details. Parsed JSON-LD service URLs matched the existing routes. Single warm decoded HTML samples for home 75,211 bytes / 18 ms to headers and directory 99,641 bytes / 8 ms. These local observations are not field data.
 
 Chrome via temporary Playwright Core checked labels, order, links, Home, All services, keyboard activation, Escape focus return, mobile targets, anchor arrivals and initial consultation selection. Tested 1280 and 390 px with scripts, 961 and 360 without scripts. Reload, Back and Forward checked on /services#form-f-disputes after navigation settled. No submissions. Existing detail titles, canonicals and five topic selections checked. Open release checks include deployed proxy and live registry, external crawl, assistive technology, cold and field performance, protected access and full fixture submission lifecycle. No deployment.
+
+## Off-Plan Consultations, 2026-12-30
+
+Working tree on dafeffd. The former Off-Plan Consultations page at /services/purchase-consultation remains server-rendered, indexable and self-canonical. The shared title in apps/web/src/lib/content.ts supplies the H1, breadcrumb, Service schema and lib/service-catalogue.ts entry. Incoming links from /#services, /services and both header menus retain the same destination. The directory summary remains unchanged. app/(public)/services/purchase.tsx retains situations, comparison, purchase-types, checklist, process and questions IDs. DLD project and initial sale references checked. No escrow, fee or deadline rules added.
+
+Local Docker web rebuilt without dependencies. Root npm test (14 passed), typecheck and build passed. On port 3100 GET and HEAD 200, 64,147 decoded HTML bytes in one sample, one H1, matching canonical and OG URL, index/follow, Service ID and one sitemap URL. Guide and related service targets resolved. Chrome at 320 px without scripts and 390/1280 px with scripts, reduced motion, verified stage table, checklist, FAQ and purchase preselection via both CTAs. Table scroll stays inside its labelled region. No form submission, production deployment or field measurements.
+
+### URL change following the initial page update
+
+The canonical is now https://propexit.ae/services/off-plan-consultations. Next redirects /services/purchase-consultation permanently. Updated content.ts, next.config.ts, About, FAQ, How it works, static-guide.tsx and the editorial and publishing inventories. Local Docker rebuild verified GET/HEAD 308 then 200, Chrome campaign and #checklist preservation, updated home, directory, nav and guide links, canonical, schema and one sitemap entry. Root tests (14), typecheck and build passed. The purchase intake ID and guide URL remain unchanged. Production verification pending.

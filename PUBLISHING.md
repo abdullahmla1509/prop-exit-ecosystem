@@ -6,7 +6,7 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 
 - [x] /services — choose between five consultations and prepare. PropExit owns the static Next page in apps/web/src/app/(public)/services/page.tsx and hub.module.css. Service names, descriptions and process come from lib/content.ts. Incoming links include shared navigation and footer, consultation and service details. Rebuild web for changes. No CMS or database changes.
 - [x] /services/sale-resale-consultation — private resale preparation, including completed-property consultation only. Incoming links from / and /services.
-- [x] /services/purchase-consultation — buyer preparation before reservation or signing. Incoming links from / and /services.
+- [x] /services/off-plan-consultations — buyer preparation before reservation or signing. Incoming links from / and /services.
 - [x] /services/developer-grace-period — prepare and track a request for one delayed instalment. Incoming links include /, /services and /services/sale-resale-consultation.
 - [x] /services/payment-plan-restructuring — compare revised instalments and prepare a developer proposal. Incoming links include /, /services and /services/developer-grace-period.
 - [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all five service details are complete.

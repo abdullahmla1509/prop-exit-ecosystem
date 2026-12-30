@@ -121,8 +121,8 @@ export default function About() {
               with later instalments and identify terms to get in writing.
             </p>
             <p>
-              <a href="/services/purchase-consultation">
-                Purchase consultations
+              <a href="/services/off-plan-consultations">
+                Off-Plan Consultations
               </a>
             </p>
           </article>
