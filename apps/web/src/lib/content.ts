@@ -96,7 +96,7 @@ export const services: Service[] = [
   {
     id: "grace-period",
     slug: "developer-grace-period",
-    title: "Developer grace periods",
+    title: "Developer Grace Periods",
     category: "Developer payment support",
     description: "Prepare a clear request for more time on an upcoming or overdue developer instalment.",
     details: [

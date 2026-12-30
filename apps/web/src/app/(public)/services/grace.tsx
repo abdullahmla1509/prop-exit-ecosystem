@@ -12,9 +12,9 @@ import type { optionalRecords } from "@/lib/editorial";
 import styles from "./hub.module.css";
 
 export const graceSeo = {
-  title: "Developer Grace Period Requests in Dubai",
+  title: "Developer Grace Periods for Dubai Off-Plan Buyers",
   description:
-    "Prepare a written request for more time on an off-plan instalment in Dubai. Check the amount due, propose a realistic date and track the developer’s reply.",
+    "Need more time for one Dubai off-plan instalment? Check the amount due, propose a payment date and learn what to confirm in the developer’s written reply.",
 };
 
 const scenarios = [
@@ -25,13 +25,13 @@ const scenarios = [
   },
   {
     icon: CalendarClock,
-    title: "Two payments may overlap",
-    body: "Your instalment falls due before your next income arrives. We can compare a later date with the following instalment to see whether you could manage both.",
+    title: "One instalment is approaching",
+    body: "Your next instalment falls due before payday. Identify the amount due and the first date you could pay it while still covering the following instalment.",
   },
   {
     icon: FileText,
     title: "A reminder has arrived",
-    body: "The due date has passed. Match the reminder to your statement and receipts so we can review the amount still outstanding and flag any difference to query.",
+    body: "Match the reminder to the instalment on your statement. If it’s overdue, check which payments have been credited and propose a date for the remaining amount.",
   },
 ];
 
@@ -40,7 +40,7 @@ const checklist = [
     title: "Contract and unit",
     items: [
       <>
-        Find your sale and purchase agreement (SPA), any amendments, the project
+        Find your signed sale and purchase agreement (SPA), any amendments, the project
         name and your unit reference. Check where the contract says to send
         requests.
       </>,
@@ -49,8 +49,8 @@ const checklist = [
         <a href="https://dubailand.gov.ae/en/eservices/real-estate-project-status-landing/">
           Dubai Land Department’s Project Status Enquiry
         </a>{" "}
-        for project details and reported completion. Check your own schedule
-        separately.
+        for project details and reported progress. Check the milestone that
+        triggers payment against your SPA, schedule and developer records.
       </>,
     ],
   },
@@ -59,8 +59,8 @@ const checklist = [
     items: [
       <>
         Compare the current payment schedule with the latest balance statement
-        and receipts. Mark the instalment, amount outstanding and original due
-        date.
+        and receipts. Mark the instalment amount, outstanding balance and
+        current due date.
       </>,
       <>
         Write down the date you can realistically pay, why you need the extra
@@ -73,7 +73,8 @@ const checklist = [
     items: [
       <>
         Keep the developer’s emails, reminders, formal notices and your replies
-        in date order. Save the originals and any delivery records.
+        in date order. For each notice, record the sender, issue date, delivery
+        method, date received and stated deadline.
       </>,
       <>
         List questions about partial payments, charges or later instalments.
@@ -85,20 +86,20 @@ const checklist = [
 
 const steps = [
   [
-    "Confirm the current due date",
-    "Record the original date and amount from your schedule. Keep any notice deadline alongside it as a separate entry. If the dates in your records differ, ask the developer to reconcile them.",
+    "Verify the current due date",
+    "Record the instalment amount and current due date from your agreed schedule. Keep any notice deadline alongside it as a separate entry. If the dates in your records differ, ask the developer to reconcile them.",
   ],
   [
-    "Prepare a written request",
-    "Identify the unit and instalment, state the reason briefly and propose a specific payment date. Ask for a written reply. Save the message, submission date and any reference number.",
+    "Prepare the written request",
+    "Identify the unit, amount and current due date. Explain why you need more time and give a specific requested date. Ask for a written reply. Save the message, submission date and any reference number.",
   ],
   [
     "Record the developer’s response",
     "Keep the reply and its date. Mark the request as pending if you only have an acknowledgement. If the developer declines, record that decision. If the reply is conditional, list each condition and its deadline.",
   ],
   [
-    "Verify the effective terms",
-    "Check the response against the SPA and applicable procedure. Ask which instalments are covered, when the change takes effect, what conditions remain and whether charges or later dates change. Update your calendar only once the change is effective.",
+    "Verify any effective revised terms",
+    "Ask for written confirmation of the instalment covered, revised due date, effective date and any conditions or charges. Check whether other payments change. Compare the reply with your SPA and update your calendar once the change takes effect.",
   ],
 ];
 
@@ -127,9 +128,9 @@ export function GracePage({
           </span>
           <h1>{service.title}</h1>
           <p>
-            Need more time for an upcoming or overdue off-plan instalment?
-            PropExit can help you check the balance, choose a realistic payment
-            date and prepare a written request for your developer to consider.
+            Is one instalment on your Dubai off-plan purchase approaching or
+            overdue? We’ll help you check what’s outstanding, choose a realistic
+            payment date and prepare a written request for your developer.
           </p>
           <div className="button-row">
             <Request id={service.id} />
@@ -143,7 +144,7 @@ export function GracePage({
         <div className="section-heading">
           <div>
             <span className="eyebrow">Payment timing</span>
-            <h2>When to ask for more time</h2>
+            <h2>When a grace-period request may help</h2>
           </div>
         </div>
         <div className="takeaway-grid">
@@ -166,7 +167,7 @@ export function GracePage({
       <section className="section process-section" id="options">
         <div className="shell">
           <span className="eyebrow">Compare support</span>
-          <h2 id="options-heading">Choose the right conversation</h2>
+          <h2 id="options-heading">Choose the relevant payment conversation</h2>
           <p className={styles.hint}>
             Scroll across to compare consultation options.
           </p>
@@ -180,20 +181,19 @@ export function GracePage({
               <thead>
                 <tr>
                   <th scope="col">Situation</th>
-                  <th scope="col">What to check now</th>
-                  <th scope="col">Consultation option</th>
+                  <th scope="col">What to check first</th>
+                  <th scope="col">Relevant service</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">One payment is delayed</th>
+                  <th scope="row">You need a short extension for one instalment</th>
                   <td>
                     Can you pay on the proposed date and still meet the next
                     instalment?
                   </td>
                   <td>
-                    <a href="#checklist">Prepare a grace period request</a> for
-                    that instalment.
+                    <a href="#checklist">{service.title}</a>
                   </td>
                 </tr>
                 <tr>
@@ -203,11 +203,7 @@ export function GracePage({
                     remaining schedule?
                   </td>
                   <td>
-                    Compare your current commitments with a proposal for{" "}
-                    <a href="/services/payment-plan-restructuring">
-                      payment plan restructuring
-                    </a>
-                    .
+                    <a href="/services/payment-plan-restructuring">Payment Rescheduling</a>
                   </td>
                 </tr>
                 <tr>
@@ -217,11 +213,7 @@ export function GracePage({
                     would resolve the issue?
                   </td>
                   <td>
-                    Explore{" "}
-                    <a href="/services/settlement-negotiation">
-                      settlement negotiations
-                    </a>{" "}
-                    to prepare for a discussion with the developer.
+                    <a href="/services/settlement-negotiation">Settlement Discussions</a>
                   </td>
                 </tr>
               </tbody>
@@ -266,12 +258,13 @@ export function GracePage({
           <span className="eyebrow">From request to decision</span>
           <h2>Track the request and response</h2>
           <p className={styles.lead}>
-            Keep three dates separate in your payment record.
+            Keep these three dates separate. While the request is pending,
+            keep tracking the current due date and any notice deadline.
           </p>
           <dl className="takeaway-grid">
             <div className="takeaway-card">
               <dt>
-                <strong>Original due date</strong>
+                <strong>Current due date</strong>
               </dt>
               <dd>
                 Copy it from the agreed schedule. Keep it visible while you
@@ -280,7 +273,7 @@ export function GracePage({
             </div>
             <div className="takeaway-card">
               <dt>
-                <strong>Proposed date</strong>
+                <strong>Requested date</strong>
               </dt>
               <dd>
                 Enter the date you requested. Label it pending until you have a
@@ -292,8 +285,8 @@ export function GracePage({
                 <strong>Confirmed revised date</strong>
               </dt>
               <dd>
-                Leave this blank until the change takes effect. Keep the written
-                confirmation with the revised schedule.
+                Record the date confirmed in writing. Note when the change takes
+                effect and any conditions you must meet first.
               </dd>
             </div>
           </dl>
@@ -324,8 +317,8 @@ export function GracePage({
           <details className="faq-item">
             <summary>What should I say in the request?</summary>
             <p>
-              State the amount and due date, explain the short delay and give a
-              date you can meet. If you can pay part now, ask how the developer
+              Identify the unit and instalment. State the amount and current due
+              date, explain the delay and give a requested date you can meet. If you can pay part now, ask how the developer
               would apply it and what would remain due.
             </p>
           </details>
@@ -333,20 +326,21 @@ export function GracePage({
             <summary>What if I’m still waiting for a reply?</summary>
             <p>
               Follow up through the agreed channel with your reference number.
-              Keep checking the original payment and notice deadlines. An
-              acknowledgement only tells you the request arrived.
+              An acknowledgement confirms receipt only. Ask when to expect a
+              decision and keep tracking the current payment and notice deadlines.
             </p>
           </details>
           <details className="faq-item">
             <summary>How do I handle a reminder or formal notice?</summary>
             <p>
-              Keep the full message and proof of delivery. A routine reminder
-              alone does not establish that the formal Dubai off-plan procedure
-              applies.{" "}
+              Keep the full message and proof of delivery. Review any notice
+              separately from your request. A routine reminder alone does not
+              establish that the formal Dubai off-plan procedure applies.{" "}
               <a href="https://dlp.dubai.gov.ae/Legislation%20Reference/2020/Law%20No.%20%2819%29%20of%202020%20Amending%20Law%20No.%20%2813%29%20of%202008%20Regulating%20the%20Interim%20Real%20Property%20Register%20in%20the%20Emirate%20of%20Dubai.pdf#page=1">
                 Dubai Law No. 19 of 2020, Article 11 amendment (PDF)
               </a>{" "}
-              describes a procedure involving notice from Dubai Land Department
+              describes a formal notice procedure for purchaser non-performance
+              involving Dubai Land Department
               (DLD). If you’re unsure what you received, seek qualified advice
               promptly and keep any stated deadline in view.
             </p>
@@ -364,8 +358,9 @@ export function GracePage({
             </summary>
             <p>
               Write down what you could pay on each remaining date. If moving
-              one payment leaves a shortfall on another, a revised payment plan
-              may be more useful to discuss than a single extension.
+              one payment leaves a shortfall on another, see{" "}
+              <a href="/services/payment-plan-restructuring">Payment Rescheduling</a>{" "}
+              to compare revised dates and amounts across several instalments.
             </p>
           </details>
         </div>
