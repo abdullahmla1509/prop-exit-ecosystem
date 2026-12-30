@@ -36,7 +36,7 @@ export const catalogue = [
     label: "Development & Project Issues",
     description: "Discuss a property development, a missing registration record or a change to your handover date.",
     items: [
-      enquiry("development", "Development Consultations", "Talk through a property development enquiry. Identify the project, its current stage and the decision you need to make."),
+      detail("development"),
       enquiry("non-registration", "Non-Registration", "If you have no confirmation of registration, discuss what you submitted and any replies or reference numbers you received."),
       enquiry("delayed-handover", "Delayed Handover", "Compare the handover date in your agreement with the latest project update and discuss how the delay affects your plans."),
     ],

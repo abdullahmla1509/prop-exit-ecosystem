@@ -1,12 +1,12 @@
 import type { ServiceId } from "@propexit/contracts";
 
-type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals";
+type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development";
 interface Service {
   id: PublicService;
   slug: string;
   title: string;
   description: string;
-  category: "Property consultations" | "Developer payment support";
+  category: "Property consultations" | "Developer payment support" | "Development & Project Issues";
   details: string[];
 }
 
@@ -46,6 +46,21 @@ export const services: Service[] = [
       "Establish the original amount and due date from the agreement. Compare the statement with your receipts and weigh a payment request against a possible resale.",
       "List the records, approvals and timing to confirm for each route. Label any suggested change as a proposal and keep the existing schedule in view.",
       "Choose a question or proposal. We’ll seek your approval before any supported contact with the developer. Record any confirmed agreement separately, including when it takes effect.",
+    ],
+  },
+  {
+    id: "development",
+    slug: "development-consultations",
+    title: "Development Consultations",
+    category: "Development & Project Issues",
+    description: "Talk through a property development enquiry. Identify the project, its current stage and the decision you need to make.",
+    details: [
+      "The plot number or project name, location and any master development reference.",
+      "The intended use or proposed change, including what differs from the current plan.",
+      "Available site drawings, planning data and dated versions of any proposed plans.",
+      "Evidence of ownership or authority to act for the owner, where relevant.",
+      "Approvals, application references and correspondence, with any unanswered requests marked.",
+      "The decision you need to make, your main unresolved question and any relevant date.",
     ],
   },
   {
