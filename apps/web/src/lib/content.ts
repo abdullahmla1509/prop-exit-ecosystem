@@ -108,7 +108,7 @@ export const services: Service[] = [
   {
     id: "payment-plan",
     slug: "payment-plan-restructuring",
-    title: "Payment plan restructuring",
+    title: "Payment Rescheduling",
     category: "Developer payment support",
     description: "Compare your current schedule with a proposal based on what you can realistically maintain.",
     details: [

@@ -23,7 +23,7 @@ export const catalogue = [
     label: "Developer Payment Support",
     description: "Prepare a request to change one payment date or revise several instalments. The developer decides whether to agree.",
     items: [
-      detail("payment-plan", "Payment Rescheduling"),
+      detail("payment-plan"),
       detail("grace-period", "Developer Grace Periods"),
     ],
   },

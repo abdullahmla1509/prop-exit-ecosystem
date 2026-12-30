@@ -13,9 +13,9 @@ import styles from "./hub.module.css";
 import plan from "./payment-plan.module.css";
 
 export const paymentPlanSeo = {
-  title: "Dubai Off-Plan Payment Plan Restructuring",
+  title: "Payment Rescheduling for Dubai Off-Plan Buyers",
   description:
-    "Compare your current Dubai off-plan instalments with a revised schedule, account for arrears and prepare a written proposal to discuss with your developer.",
+    "Compare Dubai off-plan instalments, reconcile arrears and prepare a payment rescheduling proposal. See what to confirm before revised terms take effect.",
 };
 
 const example = [
@@ -48,13 +48,13 @@ const records = [
     title: "Agreement and schedule",
     items: [
       <>
-        Find your sale and purchase agreement (SPA), amendments and current
+        Find your signed sale and purchase agreement (SPA), amendments and current
         schedule. Mark fixed dates and construction milestones separately.
       </>,
       <>
         For a Dubai project, use{" "}
         <a href="https://dubailand.gov.ae/en/eservices/real-estate-project-status-landing/">
-          DLD’s Project Status Enquiry
+          Dubai Land Department’s Project Status Enquiry
         </a>{" "}
         to check reported progress. Confirm the applicable milestone and billing
         terms from your SPA and developer records.
@@ -66,7 +66,8 @@ const records = [
     items: [
       <>
         Match each receipt to a credit on the latest statement. Flag missing
-        payments and ask for a breakdown of any charges.
+        payments. Ask for an itemised breakdown of charges and mark any
+        disputed entries separately.
       </>,
       <>
         Separate amounts already paid, overdue sums and future instalments.
@@ -106,20 +107,20 @@ const records = [
 
 const steps = [
   [
-    "Reconcile the current schedule",
+    "Reconcile the schedule",
     "Keep a dated copy labelled “Current”. Check the outstanding balance against your receipts and ask the developer to explain any difference before using it as your starting figure.",
   ],
   [
-    "Prepare a feasible proposal",
+    "Prepare a proposal",
     "Label your second schedule “Proposed”. Explain why the dates need to change, show where each deferred amount moves and check that later instalments still fit. Keep a copy of what you send.",
   ],
   [
-    "Review the developer’s response",
-    "Compare the reply line by line with both schedules. Ask for the affected instalments, revised dates, amounts, charges and conditions in writing. Record any counteroffer separately.",
+    "Review the response",
+    "Compare the reply line by line with both schedules. Ask for the affected instalments, revised due dates, amounts, charges, waivers and conditions in writing. Record any counteroffer separately.",
   ],
   [
-    "Confirm the effective terms",
-    "Check what each party must do, whether the conditions have been met and when the changes take effect under your agreement. Only then mark the revised schedule “Effective” and update your calendar. Retain the earlier versions.",
+    "Confirm effective revised terms",
+    "Confirm the effective date in writing. Check what each party must do and whether all conditions have been met. Only then mark the revised schedule “Effective” and update your calendar. Retain the earlier versions.",
   ],
 ];
 
@@ -148,9 +149,9 @@ export function PaymentPlanPage({
           </span>
           <h1>{service.title}</h1>
           <p>
-            Worried about meeting several off-plan instalments? PropExit can
-            help you work out what you still owe, compare payment dates and
-            prepare a realistic proposal to discuss with your developer.
+            If several instalments on your Dubai off-plan purchase are becoming
+            difficult to meet, we’ll help you check the balance, compare dates
+            and amounts, and prepare a proposal to discuss with your developer.
           </p>
           <div className="button-row">
             <Request id={service.id} />
@@ -164,7 +165,7 @@ export function PaymentPlanPage({
         <div className="section-heading">
           <div>
             <span className="eyebrow">Review your commitments</span>
-            <h2>When a revised schedule may help</h2>
+            <h2>When to discuss rescheduling</h2>
           </div>
         </div>
         <div className="takeaway-grid">
@@ -179,20 +180,16 @@ export function PaymentPlanPage({
           ))}
         </div>
         <p className={styles.lead}>
-          If only one payment needs a little more time, consider a{" "}
-          <a href="/services/developer-grace-period">
-            developer grace period request
-          </a>
-          . If you dispute the balance or want to resolve wider disagreements
-          about the terms, explore{" "}
-          <a href="/services/settlement-negotiation">settlement negotiations</a>
-          .
+          For a short delay on one instalment, see{" "}
+          <a href="/services/developer-grace-period">Developer Grace Periods</a>.
+          If you dispute the balance or want to discuss broader terms, see{" "}
+          <a href="/services/settlement-negotiation">Settlement Discussions</a>.
         </p>
       </section>
       <section className="section process-section" id="comparison">
         <div className="shell">
           <span className="eyebrow">Illustrative example</span>
-          <h2 id="comparison-heading">Compare the two schedules</h2>
+          <h2 id="comparison-heading">Current schedule and proposed schedule</h2>
           <p className={styles.lead}>
             This example assumes a fixed balance of AED 100,000 and no
             additional charges. The proposal is pending. Keep following the
@@ -211,7 +208,7 @@ export function PaymentPlanPage({
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Instalment timing</th>
+                  <th scope="col">Instalment</th>
                   <th scope="col">Current schedule</th>
                   <th scope="col">Proposed schedule</th>
                 </tr>
@@ -239,16 +236,15 @@ export function PaymentPlanPage({
             </table>
           </div>
           <p className={styles.lead}>
-            The buyer moves AED 15,000 from Month 1 and AED 5,000 from Month 2
-            into Month 3. That doubles the final payment from AED 20,000 to AED
-            40,000. Before proposing this change, check what will make that
-            larger payment possible.
+            The proposal shifts AED 20,000 into Month 3 — AED 15,000 from Month 1
+            and AED 5,000 from Month 2. That doubles the final payment from
+            AED 20,000 to AED 40,000. What funds would cover that larger payment?
           </p>
         </div>
       </section>
       <section className="section shell" id="checklist" tabIndex={-1}>
         <span className="eyebrow">Preparation checklist</span>
-        <h2>Prepare the figures and records</h2>
+        <h2>Prepare the payment records</h2>
         <p className={styles.lead}>
           Have these records ready for your consultation. Keep documents,
           identity numbers and bank details out of the enquiry form.
@@ -272,10 +268,11 @@ export function PaymentPlanPage({
       <section className="section process-section" id="process">
         <div className="shell">
           <span className="eyebrow">Working with your developer</span>
-          <h2>From proposal to revised terms</h2>
+          <h2>From proposal to effective terms</h2>
           <p className={styles.lead}>
-            Your developer may accept, decline or suggest different terms. Keep
-            existing deadlines visible throughout the discussion.
+            We can help you prepare a request and, with your approval, discuss it
+            with the developer. The developer may accept, decline or suggest
+            different terms.
           </p>
           <p className="notice">{deadlineNote}</p>
           <ol className="ready-grid" role="list">
@@ -294,7 +291,7 @@ export function PaymentPlanPage({
       <section className="shell section faq-layout" id="questions">
         <div>
           <span className="eyebrow">Related guidance</span>
-          <h2>Payment plan questions</h2>
+          <h2>Payment rescheduling questions</h2>
           <p className={styles.lead}>
             <a href="/guides/revise-developer-payment-plan">
               What a revised payment proposal should include
@@ -321,39 +318,52 @@ export function PaymentPlanPage({
             <p>
               Show it separately with its original due date, payments credited
               and the amount still outstanding. Explain how you propose to cover
-              it alongside future payments. Review any formal notice promptly
-              and separately from the proposal.
+              it alongside future payments. Review any formal notice promptly and track its deadline
+              separately while you negotiate.
             </p>
             <p>
               For Dubai off-plan purchases,{" "}
               <a href="https://dlp.dubai.gov.ae/Legislation%20Reference/2020/Law%20No.%20%2819%29%20of%202020%20Amending%20Law%20No.%20%2813%29%20of%202008%20Regulating%20the%20Interim%20Real%20Property%20Register%20in%20the%20Emirate%20of%20Dubai.pdf#page=2">
                 Dubai Law No. 19 of 2020 amending Article 11 (PDF)
               </a>{" "}
-              describes a formal procedure involving Dubai Land Department
-              (DLD). A routine reminder alone does not establish that this
+              describes a formal notice procedure involving Dubai Land Department
+              (DLD) and possible mediation. A routine reminder or a private
+              rescheduling discussion alone does not establish that this
               procedure applies. Seek qualified advice if the status of a notice
               is unclear.
             </p>
           </details>
           <details className="faq-item">
-            <summary>How do I compare charges?</summary>
+            <summary>How do I account for additional charges?</summary>
             <p>
               Ask for an itemised calculation for each schedule. Separate the
               remaining purchase price from existing and proposed charges. Check
-              when each charge would fall due and compare the overall totals as
-              well as the monthly amounts.
+              when each charge would fall due. Ask for any waiver and its
+              conditions in writing before including it in your comparison.
             </p>
           </details>
           <details className="faq-item">
             <summary>What if the developer offers different terms?</summary>
             <p>
-              Check the largest revised payment, the effective date and any
-              conditions before accepting. Ask for missing terms in writing. For
+              Save the counterproposal separately. Compare each due date and
+              amount with your original schedule and your request. Check the
+              largest payment against your expected funds and ask for any
+              missing terms in writing. For
               an official enquiry about a contractual dispute in Dubai, use{" "}
               <a href="https://dubailand.gov.ae/en/eservices/rvs-contractual-disputes-overview/rvs-contractual-disputes/">
                 DLD’s contractual dispute enquiry service
               </a>
               .
+            </p>
+          </details>
+          <details className="faq-item">
+            <summary>When should I start using the revised schedule?</summary>
+            <p>
+              Check the written agreement for the effective date, the instalments
+              covered and any conditions you must satisfy first. If the next
+              payment falls before that date, ask the developer to confirm its
+              amount and due date in writing. Keep the current schedule in view
+              until the revised terms take effect.
             </p>
           </details>
         </div>
