@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/service-ui";
 import { deadlineNote, services } from "@/lib/content";
 import { breadcrumbJsonLd, publicMetadata } from "@/lib/public-seo";
 import { ResalePage, resaleSeo } from "../resale";
+import { DistressPage, distressSeo } from "../distress";
 import { PurchasePage, purchaseSeo } from "../purchase";
 import { GracePage, graceSeo } from "../grace";
 import { PaymentPlanPage, paymentPlanSeo } from "../payment-plan";
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return service ? publicMetadata({
     path: "/services/" + service.slug,
     ...(service.id === "sale-resale" ? resaleSeo
+      : service.id === "distress-deals" ? distressSeo
       : service.id === "purchase" ? purchaseSeo
       : service.id === "grace-period" ? graceSeo
       : service.id === "payment-plan" ? paymentPlanSeo
@@ -45,8 +47,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     description: service.description,
     provider: { "@id": "https://propexit.ae/#organization" },
   };
-  const resources = await optionalRecords(service.id);
   const schema = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, serviceSchema]) }} />;
+  if (service.id === "distress-deals") {
+    return <>{schema}<DistressPage service={service} /></>;
+  }
+  const resources = await optionalRecords(service.id);
   if (service.id === "sale-resale") {
     return <>{schema}<ResalePage service={service} resources={resources} /></>;
   }

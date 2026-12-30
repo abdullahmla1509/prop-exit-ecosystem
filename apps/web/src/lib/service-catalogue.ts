@@ -19,7 +19,7 @@ export const catalogue = [
     items: [
       detail("purchase"),
       detail("sale-resale", "Resale Consultations"),
-      enquiry("distress-deals", "Distress Deal Consultations", "Assess a time-sensitive sale or purchase when financial pressure limits your options. Discuss the amounts due and the time available."),
+      detail("distress-deals"),
     ],
   },
   {

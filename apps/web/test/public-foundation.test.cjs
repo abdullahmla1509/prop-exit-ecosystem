@@ -10,7 +10,8 @@ test("public foundation keeps the verified route inventory and sitemap coverage"
   assert.match(sitemap, /\/services/);
   assert.match(sitemap, /\/guides/);
   assert.doesNotMatch(sitemap, /["']\/privacy["']/);
-  assert.equal((catalog.match(/slug: "/g) || []).length, 9);
+  assert.equal((catalog.match(/slug: "/g) || []).length, 10);
+  assert.equal(catalog.match(/slug: "distress-deal-consultations"/g)?.length, 1);
 });
 
 test("shared intake has a native POST route and never uses personal query fields", () => {

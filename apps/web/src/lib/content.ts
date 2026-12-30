@@ -1,6 +1,6 @@
 import type { ServiceId } from "@propexit/contracts";
 
-type PublicService = Exclude<ServiceId, "unsure">;
+type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals";
 interface Service {
   id: PublicService;
   slug: string;
@@ -33,6 +33,19 @@ export const services: Service[] = [
       "Review the terms and documents you have, even if you are early in the decision.",
       "Separate what is payable now from future instalments and milestone-based payments.",
       "Identify questions about signing, financing, registration or handover to confirm with the appropriate provider.",
+    ],
+  },
+  {
+    id: "distress-deals",
+    slug: "distress-deal-consultations",
+    title: "Distress Deal Consultations",
+    category: "Property consultations",
+    description: "Assess a time-sensitive off-plan resale or payment request in Dubai. Compare the amounts due, the time available and the steps each option involves.",
+    details: [
+      "Start with the nearest payment or response date. Tell us what changed and what you need to decide before then.",
+      "Establish the original amount and due date from the agreement. Compare the statement with your receipts and weigh a payment request against a possible resale.",
+      "List the records, approvals and timing to confirm for each route. Label any suggested change as a proposal and keep the existing schedule in view.",
+      "Choose a question or proposal. We’ll seek your approval before any supported contact with the developer. Record any confirmed agreement separately, including when it takes effect.",
     ],
   },
   {

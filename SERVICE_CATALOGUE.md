@@ -6,11 +6,11 @@ Baseline 19d61a5, local checkout, 2026-12-30. Next 16.5.3 App Router. The public
 
 Under apps/web/src, lib/service-catalogue.ts supplies app/(public)/page.tsx, app/(public)/services/page.tsx and components/brand.tsx. components/service-ui.tsx renders directory cards. components/mobile-menu.tsx handles public disclosures. app/globals.css and app/(public)/services/hub.module.css style these surfaces.
 
-Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. The five new fragments have incoming links from Home, header and the directory comparison. Cards lead to /consultation (unsure). Preserve these card IDs when adding detail routes. No independent discovery or canonical for fragments.
+Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. The four remaining catalogue fragments have incoming links from Home, header and the directory comparison. Cards lead to /consultation (unsure). Preserve these card IDs when adding detail routes. No independent discovery or canonical for fragments.
 
 | Category | Directory destinations in display order |
 | --- | --- |
-| Property Consultations | /services/off-plan-consultations, /services/sale-resale-consultation, /services#distress-deals |
+| Property Consultations | /services/off-plan-consultations, /services/sale-resale-consultation, /services/distress-deal-consultations |
 | Developer Payment Support | /services/payment-plan-restructuring, /services/developer-grace-period |
 | Development & Project Issues | /services#development, /services#non-registration, /services#delayed-handover |
 | Disputes & Settlements | /services#form-f-disputes, /services/settlement-negotiation |
@@ -28,3 +28,9 @@ Local Docker web rebuilt without dependencies. Root npm test (14 passed), typech
 ### URL change following the initial page update
 
 The canonical is now https://propexit.ae/services/off-plan-consultations. Next redirects /services/purchase-consultation permanently. Updated content.ts, next.config.ts, About, FAQ, How it works, static-guide.tsx and the editorial and publishing inventories. Local Docker rebuild verified GET/HEAD 308 then 200, Chrome campaign and #checklist preservation, updated home, directory, nav and guide links, canonical, schema and one sitemap entry. Root tests (14), typecheck and build passed. The purchase intake ID and guide URL remain unchanged. Production verification pending.
+
+## Distress Deal Consultations, 2026-12-30
+
+Base 4e999f1. The former /services#distress-deals enquiry card retains its ID. Home, directory, comparison and both public menus now link to /services/distress-deal-consultations. The canonical is https://propexit.ae/services/distress-deal-consultations. PropExit owns the server-rendered, indexable detail in services/distress.tsx and services/[slug]/page.tsx. Rebuild web with lib/content.ts and lib/service-catalogue.ts. The public ID is not an intake or CMS topic. Both buttons use /consultation (Initial consultation). No data migration. Updated public-foundation.test.cjs inventory.
+
+Local Compose web rebuilt without dependencies. npm test 14 passed, typecheck and build passed. GET and HEAD 200, one H1, six distinct service titles and descriptions, Service schema, canonical, one sitemap entry, existing purchase 308 intact. First and repeat local samples 662 and 44 ms to headers, 54,020 decoded HTML bytes. DLD project enquiry and both Dubai law PDFs returned 200. Verified the two guides and four service targets. Chrome 320px without scripts, 390 and 1280px with scripts, reduced motion. Verified menu navigation, home link, directory fragment, checklist, table headers and horizontal arrow scrolling at 320px, notice disclosure and default form selection. No submission, production deployment, field measurements or external indexing checks.

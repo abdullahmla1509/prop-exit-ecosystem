@@ -4,12 +4,13 @@
 
 Local Compose inventory at ce96502 plus this batch. Refresh the published sitemap before each CMS batch.
 
-- [x] /services — choose between five consultations and prepare. PropExit owns the static Next page in apps/web/src/app/(public)/services/page.tsx and hub.module.css. Service names, descriptions and process come from lib/content.ts. Incoming links include shared navigation and footer, consultation and service details. Rebuild web for changes. No CMS or database changes.
+- [x] /services — compare ten services and prepare. PropExit owns the static Next page in apps/web/src/app/(public)/services/page.tsx and hub.module.css. Service names, descriptions and process come from lib/content.ts. Incoming links include shared navigation and footer, consultation and service details. Rebuild web for changes. No CMS or database changes.
 - [x] /services/sale-resale-consultation — private resale preparation, including completed-property consultation only. Incoming links from / and /services.
 - [x] /services/off-plan-consultations — buyer preparation before reservation or signing. Incoming links from / and /services.
+- [x] /services/distress-deal-consultations — Dubai off-plan payment pressure and resale options. Incoming links from /, /services and public navigation. See SERVICE_CATALOGUE.md for local checks.
 - [x] /services/developer-grace-period — prepare and track a request for one delayed instalment. Incoming links include /, /services and /services/sale-resale-consultation.
 - [x] /services/payment-plan-restructuring — compare revised instalments and prepare a developer proposal. Incoming links include /, /services and /services/developer-grace-period.
-- [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all five service details are complete.
+- [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all six service details are complete.
 - [x] /about — PropExit purpose, audiences and consultation approach. Incoming links from public navigation and footer.
 - [x] /how-it-works — consultation process, preparation and proposal approval. Incoming links from shared navigation, home, About and Services.
 - [x] /faq — consultation, property, developer payments, approval and privacy questions with official checks. Incoming links from the homepage, footer, Services hub and How It Works.
