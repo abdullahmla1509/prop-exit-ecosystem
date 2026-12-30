@@ -135,8 +135,8 @@ export const services: Service[] = [
   {
     id: "settlement",
     slug: "settlement-negotiation",
-    title: "Settlement negotiations",
-    category: "Developer payment support",
+    title: "Settlement Discussions",
+    category: "Disputes & Settlements",
     description: "Clarify amounts or terms in dispute and prepare for an authorized developer discussion.",
     details: [
       "Organize the timeline, developer balance, notices and issues you want to resolve.",

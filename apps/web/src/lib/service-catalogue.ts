@@ -43,7 +43,7 @@ export const catalogue = [
     description: "Identify where the parties disagree and what you would like to resolve.",
     items: [
       detail("form-f-disputes"),
-      detail("settlement", "Settlement Discussions"),
+      detail("settlement"),
     ],
   },
 ];

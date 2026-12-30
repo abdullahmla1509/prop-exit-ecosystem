@@ -12,9 +12,9 @@ import type { optionalRecords } from "@/lib/editorial";
 import styles from "./hub.module.css";
 
 export const settlementSeo = {
-  title: "Dubai Off-Plan Settlement Negotiations",
+  title: "Settlement Discussions for Dubai Off-Plan Buyers",
   description:
-    "Prepare for a settlement discussion with your Dubai developer. Check a disputed balance, compare counteroffers and review written terms before you agree.",
+    "Prepare for settlement discussions with your Dubai developer. Reconcile disputed charges, compare counteroffers and check when written terms take effect.",
 };
 
 const scenarios = [
@@ -25,34 +25,34 @@ const scenarios = [
   },
   {
     icon: Layers3,
-    title: "The developer has replied",
+    title: "The counteroffer has conditions",
     body: "A lower figure may come with an earlier payment date or a new condition. Compare the full counteroffer with your proposal before deciding what you can accept.",
   },
   {
     icon: Handshake,
-    title: "You’re weighing two outcomes",
+    title: "Continue or end the purchase?",
     body: "You may want to continue the purchase on revised terms or discuss ending it by agreement. Set out what each option would mean for payments already made and commitments still open.",
   },
 ];
 
 const stages = [
   [
-    "Initial proposal",
+    "Proposal",
     "Which balance do both sides recognise? What adjustment are you asking for, and what can you pay by each date?",
     "Keep the current schedule alongside your dated proposal. List disputed charges separately and save the exact version you send.",
   ],
   [
     "Counteroffer",
-    "Has the total changed? Compare each payment date, charge and signing step. Check what you would need to do in return for any concession.",
+    "Compare the new total, payment dates, charges and signing steps with the proposal. Check what you would need to do in return for any concession.",
     "Save the reply with the sender and date. Mark changed figures, new conditions and any reply deadline.",
   ],
   [
-    "Conditional or in-principle reply",
+    "Conditional acceptance or agreement in principle",
     "Which approvals, payments or signatures are outstanding? Ask what would make the terms effective.",
     "Label the response as conditional. Record who must complete each step, by when and what evidence is needed.",
   ],
   [
-    "Effective agreement",
+    "Confirmed effective agreement",
     "Check the final wording, signatures, effective date and any conditions against the agreed version. Confirm what still has to be paid or done.",
     "Keep the final agreement and evidence that conditions were met. Record the new dates and any original obligations that continue.",
   ],
@@ -62,7 +62,7 @@ const records = [
   {
     title: "SPA and amendments",
     items: [
-      "Have the sale and purchase agreement (SPA), unit reference, payment schedule and any signed changes ready.",
+      "Gather your signed sale and purchase agreement (SPA), amendments, unit reference and current payment schedule.",
       "Mark the terms relevant to the disagreement. Write down the outcome you want and what you would need to clarify before accepting it.",
     ],
   },
@@ -95,16 +95,16 @@ const steps = [
     "Tell us the issue and nearest deadline in your enquiry. During the consultation, we’ll compare the timeline, ledger and correspondence to identify what both sides accept and what remains open.",
   ],
   [
-    "Agree what to propose",
-    "Set out the outcome, amounts, dates and conditions you want to discuss. You approve the specific proposal and decide who may share it before anyone communicates it on your behalf.",
+    "Approve the specific proposal",
+    "Decide what to propose and who may receive it. Before we contact anyone on your behalf, you approve the exact wording, amounts, dates and conditions and authorise the contact.",
   ],
   [
-    "Review the response",
+    "Review the response or counteroffer",
     "Compare the developer’s reply with the version you approved. Flag changed terms, missing answers and any new deadline. Decide whether to seek clarification or approve a revised proposal.",
   ],
   [
-    "Verify the written terms",
-    "Check the parties, payment amounts and dates, any waivers or releases, conditions, required signatures and effective date. Identify obligations that continue. Seek qualified advice on unclear wording before signing.",
+    "Verify written terms and when they take effect",
+    "Check the parties and required signatures, payments and dates, any waivers or releases and remaining obligations. Confirm the effective date and how each condition will be verified. Seek qualified advice on unclear wording before signing.",
   ],
 ];
 
@@ -133,9 +133,10 @@ export function SettlementPage({
           </span>
           <h1>{service.title}</h1>
           <p>
-            Do you disagree with your developer’s figures or have a counteroffer
-            to consider? PropExit helps off-plan purchasers organise the facts,
-            compare terms and prepare a proposal they’re comfortable discussing.
+            Questioning a charge or weighing a developer’s counteroffer on a
+            Dubai off-plan purchase? In a private consultation, we’ll help you
+            check the balance, compare terms and prepare a proposal to continue
+            or end the purchase by agreement.
           </p>
           <div className="button-row">
             <Request id={service.id} />
@@ -164,26 +165,21 @@ export function SettlementPage({
           ))}
         </div>
         <p className={styles.lead}>
-          If both sides agree on the balance and only the timing is difficult,
-          consider a{" "}
-          <a href="/services/developer-grace-period">
-            grace period for one instalment
-          </a>{" "}
-          or{" "}
-          <a href="/services/payment-plan-restructuring">
-            payment plan restructuring for several instalments
-          </a>
-          .
+          If you agree on the balance and only need more time, see{" "}
+          <a href="/services/developer-grace-period">Developer Grace Periods</a>{" "}
+          for one instalment or{" "}
+          <a href="/services/payment-plan-restructuring">Payment Rescheduling</a>{" "}
+          for several.
         </p>
       </section>
       <section className="section process-section" id="stages">
         <div className="shell">
           <span className="eyebrow">Compare versions</span>
-          <h2 id="stages-heading">Where does the discussion stand?</h2>
+          <h2 id="stages-heading">Compare the status of the terms</h2>
           <p className={styles.lead}>
             Keep your existing obligations and any notice deadlines visible
-            while you compare offers. The outcome depends on what both parties
-            agree, the contract and any applicable procedure.
+            while you compare offers. What you can agree depends on the facts,
+            your contract and the terms both parties accept.
           </p>
           <p className="notice">{deadlineNote}</p>
           <p className={styles.hint}>Scroll across to see what to record.</p>
@@ -216,7 +212,7 @@ export function SettlementPage({
       </section>
       <section className="section shell" id="checklist" tabIndex={-1}>
         <span className="eyebrow">Preparation checklist</span>
-        <h2>Prepare the facts and records</h2>
+        <h2>Prepare the facts and documents</h2>
         <p className={styles.lead}>
           Keep these records ready for the consultation. Leave documents,
           identity numbers and bank details out of the enquiry form.
@@ -240,7 +236,7 @@ export function SettlementPage({
       <section className="section process-section" id="process">
         <div className="shell">
           <span className="eyebrow">How PropExit helps</span>
-          <h2>From consultation to written terms</h2>
+          <h2>From consultation to effective terms</h2>
           <ol className="ready-grid" role="list">
             {steps.map(([title, body], i) => (
               <li className="step" key={title}>
@@ -263,6 +259,11 @@ export function SettlementPage({
               What to check in a developer payment notice
             </a>
           </p>
+          <p className={styles.lead}>
+            If your disagreement is between a buyer and seller under the
+            Unified Sale Contract, see{" "}
+            <a href="/services/form-f-disputes">Form F Disputes</a>.
+          </p>
           {resources.map((r) => (
             <p key={r.id}>
               <a href={r.path}>{r.copy.title}</a>
@@ -281,22 +282,22 @@ export function SettlementPage({
           </details>
           <details className="faq-item">
             <summary>
-              What if I receive a reply while discussions are open?
+              What does “approved in principle” mean for my proposal?
             </summary>
             <p>
-              Save the full message and attachments. Check whether it
-              acknowledges your request, asks for more information or changes
-              the offer. If it says “approved in principle”, ask what remains
-              outstanding and who must confirm it.
+              Keep the reply with the exact proposal it refers to. Ask which
+              approvals, signatures or payments are still required, who must
+              complete each step and when. Record the reply as conditional
+              while those points remain open.
             </p>
           </details>
           <details className="faq-item">
-            <summary>How do I compare two counteroffers?</summary>
+            <summary>How should I respond to a counteroffer?</summary>
             <p>
-              Put each version in a separate column. Add up the payments and
+              Compare the reply with your proposal line by line. Add up payments and
               charges, then compare the first due date, largest payment and any
               conditions attached to a reduction. Ask what each proposed waiver
-              or release covers.
+              or release covers before deciding what to accept or query.
             </p>
           </details>
           <details className="faq-item">
@@ -306,6 +307,16 @@ export function SettlementPage({
               deadlines. Don’t assume a private discussion changes them. If a
               formal notice arrives, review it separately and seek qualified
               advice promptly if its effect is unclear.
+            </p>
+          </details>
+          <details className="faq-item">
+            <summary>Does signing mean the new terms take effect immediately?</summary>
+            <p>
+              Check the effective date and any conditions in the signed version.
+              For example, a draft might link a waiver to receipt of a payment.
+              Ask how the parties will confirm that step and which obligations
+              continue in the meantime. If the effect is unclear, seek advice
+              on the document and your circumstances.
             </p>
           </details>
           <details className="faq-item">
@@ -339,7 +350,7 @@ export function SettlementPage({
               <span className="eyebrow eyebrow--light">
                 Private consultations
               </span>
-              <h2>Talk through your proposal.</h2>
+              <h2>Discuss your proposed terms.</h2>
               <p>
                 Tell us what you want to resolve, whether you’ve received a
                 reply and which deadline comes first.
