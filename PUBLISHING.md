@@ -13,7 +13,8 @@ Local Compose inventory at ce96502 plus this batch. Refresh the published sitema
 - [x] /services/delayed-handover — Dubai off-plan handover dates, notices and evidence. Incoming from /, /services, Off-Plan Consultations, Development Consultations and public navigation.
 - [x] /services/developer-grace-period — prepare and track a request for one delayed instalment. Incoming links include /, /services and /services/sale-resale-consultation.
 - [x] /services/payment-plan-restructuring — compare revised instalments and prepare a developer proposal. Incoming links include /, /services and /services/developer-grace-period.
-- [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all nine service details are complete.
+- [x] /services/form-f-disputes — Dubai buyer and seller consultation on stalled sales, conditions and deposits. Incoming from /, /services and public navigation.
+- [x] /services/settlement-negotiation — compare proposals, counteroffers and confirmed terms. Incoming links include /, /services and /services/payment-plan-restructuring. The local sitemap confirms the hub and all ten service details are complete.
 - [x] /about — PropExit purpose, audiences and consultation approach. Incoming links from public navigation and footer.
 - [x] /how-it-works — consultation process, preparation and proposal approval. Incoming links from shared navigation, home, About and Services.
 - [x] /faq — consultation, property, developer payments, approval and privacy questions with official checks. Incoming links from the homepage, footer, Services hub and How It Works.

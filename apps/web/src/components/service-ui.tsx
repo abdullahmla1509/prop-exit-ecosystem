@@ -19,12 +19,12 @@ export function ServiceGrid({ items }: { items: CatalogueItem[] }) {
       {items.map(service => {
         const Icon = icons[service.id];
         return (
-          <a id={service.id} href={service.kind === "detail" ? service.href : "/consultation"} className={"service-card service-card--" + service.id} key={service.id}>
+          <a id={service.id} href={service.href} className={"service-card service-card--" + service.id} key={service.id}>
             <span className="service-icon"><Icon size={23} strokeWidth={1.6} /></span>
             <span className="card-arrow"><ArrowUpRight size={20} /></span>
             <h3>{service.label}</h3>
             <p>{service.summary}</p>
-            <span className="card-link">{service.kind === "detail" ? "Explore service" : "Request a consultation"} <ArrowRight size={15} /></span>
+            <span className="card-link">Explore service <ArrowRight size={15} /></span>
           </a>
         );
       })}

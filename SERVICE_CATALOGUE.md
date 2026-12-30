@@ -6,14 +6,14 @@ Baseline 19d61a5, local checkout, 2026-12-30. Next 16.5.3 App Router. The public
 
 Under apps/web/src, lib/service-catalogue.ts supplies app/(public)/page.tsx, app/(public)/services/page.tsx and components/brand.tsx. components/service-ui.tsx renders directory cards. components/mobile-menu.tsx handles public disclosures. app/globals.css and app/(public)/services/hub.module.css style these surfaces.
 
-Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. The remaining Form F fragment has incoming links from Home, header and the directory comparison. Cards lead to /consultation (unsure). Preserve these card IDs when adding detail routes. No independent discovery or canonical for fragments.
+Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. All ten cards now link to dedicated pages. Keep card IDs for legacy directory anchors.
 
 | Category | Directory destinations in display order |
 | --- | --- |
 | Property Consultations | /services/off-plan-consultations, /services/sale-resale-consultation, /services/distress-deal-consultations |
 | Developer Payment Support | /services/payment-plan-restructuring, /services/developer-grace-period |
 | Development & Project Issues | /services/development-consultations, /services/non-registration, /services/delayed-handover |
-| Disputes & Settlements | /services#form-f-disputes, /services/settlement-negotiation |
+| Disputes & Settlements | /services/form-f-disputes, /services/settlement-negotiation |
 
 Local working tree on 19d61a5, Node 24.21.0. npm test 14 passed, npm run typecheck and npm run build passed. Next start on loopback with empty editorial registry fixture. GET and HEAD 200, one H1, title and canonical for home, directory and five detail routes. Invented detail paths for the five fragments returned 404. Sitemap included directory and exactly five details. Parsed JSON-LD service URLs matched the existing routes. Single warm decoded HTML samples for home 75,211 bytes / 18 ms to headers and directory 99,641 bytes / 8 ms. These local observations are not field data.
 
@@ -52,3 +52,9 @@ Local Compose web rebuilt. Root tests (14 including updated public-foundation in
 Base eab6b91. Formerly 404. PropExit owns the server-rendered indexable detail at https://propexit.ae/services/delayed-handover. Preserved /services#delayed-handover. Home, directory, comparison, public menus, purchase.tsx and development.tsx link directly. Rebuild web with delayed-handover.tsx, services/[slug]/page.tsx, lib/content.ts and lib/service-catalogue.ts. No new CMS or intake topic. Both buttons open /consultation (Initial consultation).
 
 Local Compose web rebuilt. Root tests (14 including updated public-foundation inventory), typecheck and build passed. GET and HEAD 200, 55,024 decoded HTML bytes, first and repeat headers 321 and 37 ms locally. One H1, self-canonical, Service schema and single sitemap entry. Nine distinct service titles and descriptions and working purchase redirect. DLD project and disputes services and Resolution 6 of 2010 returned 200. Checked Article 7. Chrome 320px without scripts and 390/1280px with scripts, reduced motion. Checked menu links, legacy anchor, checklist, table headers and arrow scrolling, four timeline entries, disclosure and default form selection. No submission, production deployment, external indexing or field verification.
+
+## Form F Disputes, 2026-12-30
+
+Base 3edc370. Previously 404. PropExit owns the indexable server-rendered detail at https://propexit.ae/services/form-f-disputes. Home, directory cards and comparison, desktop and mobile menus link directly. Preserve /services#form-f-disputes. Rebuild web with services/form-f-disputes.tsx, services/[slug]/page.tsx, lib/content.ts, lib/service-catalogue.ts and components/service-ui.tsx. Removed the unused enquiry card fallback. Both CTAs open /consultation (Initial consultation). No CMS or intake changes.
+
+Local Docker web rebuilt. Root tests (14 including updated public-foundation inventory), typecheck and build passed. GET and HEAD 200, 55,939 decoded HTML bytes, first and repeat headers 283 and 25 ms locally. One H1, self-canonical, Service schema, one sitemap entry, ten service pages with distinct metadata, purchase redirect intact. Verified DLD/RERA guide pages 7 and 13, DLD sale registration, disputes enquiry and local resale checklist. Broker participation and availability need transaction-specific confirmation. Chrome at 320px without scripts and 390/1280px with scripts, reduced motion. Verified menus, home link, ten directory cards, legacy fragment, checklist, table headers and keyboard scrolling, four steps, FAQ disclosure and form selection. No submission, production release, external indexing or field checks.

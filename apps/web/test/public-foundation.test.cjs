@@ -10,7 +10,8 @@ test("public foundation keeps the verified route inventory and sitemap coverage"
   assert.match(sitemap, /\/services/);
   assert.match(sitemap, /\/guides/);
   assert.doesNotMatch(sitemap, /["']\/privacy["']/);
-  assert.equal((catalog.match(/slug: "/g) || []).length, 13);
+  assert.equal((catalog.match(/slug: "/g) || []).length, 14);
+  assert.equal(catalog.match(/slug: "form-f-disputes"/g)?.length, 1);
   assert.equal(catalog.match(/slug: "delayed-handover"/g)?.length, 1);
   assert.equal(catalog.match(/slug: "non-registration"/g)?.length, 1);
   assert.equal(catalog.match(/slug: "development-consultations"/g)?.length, 1);

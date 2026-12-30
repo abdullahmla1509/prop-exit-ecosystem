@@ -1,12 +1,12 @@
 import type { ServiceId } from "@propexit/contracts";
 
-type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development" | "non-registration" | "delayed-handover";
+type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development" | "non-registration" | "delayed-handover" | "form-f-disputes";
 interface Service {
   id: PublicService;
   slug: string;
   title: string;
   description: string;
-  category: "Property consultations" | "Developer payment support" | "Development & Project Issues";
+  category: "Property consultations" | "Developer payment support" | "Development & Project Issues" | "Disputes & Settlements";
   details: string[];
 }
 
@@ -115,6 +115,21 @@ export const services: Service[] = [
       "Review the latest statement, amounts already paid, arrears and remaining instalments.",
       "Compare your current schedule and proposed dates, including effects on later milestones and charges.",
       "Identify the terms that would need written confirmation before a revised schedule takes effect.",
+    ],
+  },
+  {
+    id: "form-f-disputes",
+    slug: "form-f-disputes",
+    title: "Form F Disputes",
+    category: "Disputes & Settlements",
+    description: "Discuss a disagreement about a Form F sale agreement, such as a disputed deposit, transfer date or condition.",
+    details: [
+      "The signed electronic Form F and its contract number, plus all addenda and special conditions.",
+      "The original transfer date and any extension requests. Mark which dates both parties agreed to and keep the written confirmation.",
+      "Dated payment receipts, deposit acknowledgements, security cheque records and instructions about custody or release.",
+      "Messages between the buyer, seller and broker, including notices, delivery dates, responses and any stated deadlines.",
+      "Lender correspondence, valuation reports and financing decisions relevant to the condition in dispute.",
+      "Transfer office confirmations, appointment records, clearance requests and evidence of the steps each party took.",
     ],
   },
   {

@@ -3,14 +3,10 @@ import { services } from "./content";
 function detail(id: (typeof services)[number]["id"], label?: string) {
   const record = services.find(service => service.id === id);
   if (!record) throw new Error("Missing service detail for " + id);
-  return { kind: "detail" as const, id, label: label ?? record.title, summary: record.description, href: "/services/" + record.slug };
+  return { id, label: label ?? record.title, summary: record.description, href: "/services/" + record.slug };
 }
 
-function enquiry<const T extends string>(id: T, label: string, summary: string) {
-  return { kind: "enquiry" as const, id, label, summary, href: "/services#" + id };
-}
-
-// Keep card IDs stable when a consultation gains its own detail page.
+// Card IDs also serve as legacy directory anchors.
 export const catalogue = [
   {
     id: "property",
@@ -46,7 +42,7 @@ export const catalogue = [
     label: "Disputes & Settlements",
     description: "Identify where the parties disagree and what you would like to resolve.",
     items: [
-      enquiry("form-f-disputes", "Form F Disputes", "Discuss a disagreement about a Form F sale agreement, such as a disputed deposit, transfer date or condition."),
+      detail("form-f-disputes"),
       detail("settlement", "Settlement Discussions"),
     ],
   },

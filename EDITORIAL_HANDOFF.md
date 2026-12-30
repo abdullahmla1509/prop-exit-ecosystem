@@ -21,7 +21,7 @@ Choose **Guide** for a substantial task. Open with what the reader will accompli
 Confirm the target environment and read its current /sitemap.xml before linking. Verify each final 200 destination and any fragment. Use root-relative paths, omit tracking, and avoid private URLs. https://propexit.ae is the provisional production metadata origin. The checkout supplies these public destinations.
 
 - General pages include /, /about, /how-it-works, /faq, /services, /guides, /articles and /consultation. Use /#contact for the home enquiry form.
-- Consultation services include /services/sale-resale-consultation, /services/off-plan-consultations, /services/distress-deal-consultations, /services/development-consultations, /services/non-registration, /services/delayed-handover, /services/developer-grace-period, /services/payment-plan-restructuring and /services/settlement-negotiation.
+- Consultation services include /services/sale-resale-consultation, /services/off-plan-consultations, /services/distress-deal-consultations, /services/development-consultations, /services/non-registration, /services/delayed-handover, /services/form-f-disputes, /services/developer-grace-period, /services/payment-plan-restructuring and /services/settlement-negotiation.
 - Static checklists include /guides/sale-resale-consultation-checklist, /guides/property-purchase-consultation-checklist, /guides/revise-developer-payment-plan and /guides/developer-payment-notice-checklist.
 - Check live eligibility of /guides/request-developer-grace-period and every other CMS record in the current sitemap. The payment-notice article starts as a draft and cannot be assumed public.
 
