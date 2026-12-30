@@ -6,13 +6,13 @@ Baseline 19d61a5, local checkout, 2026-12-30. Next 16.5.3 App Router. The public
 
 Under apps/web/src, lib/service-catalogue.ts supplies app/(public)/page.tsx, app/(public)/services/page.tsx and components/brand.tsx. components/service-ui.tsx renders directory cards. components/mobile-menu.tsx handles public disclosures. app/globals.css and app/(public)/services/hub.module.css style these surfaces.
 
-Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. The three remaining catalogue fragments have incoming links from Home, header and the directory comparison. Cards lead to /consultation (unsure). Preserve these card IDs when adding detail routes. No independent discovery or canonical for fragments.
+Home and directory are the two contextual incoming pages for each existing detail. Header links repeat across public pages. The two remaining catalogue fragments have incoming links from Home, header and the directory comparison. Cards lead to /consultation (unsure). Preserve these card IDs when adding detail routes. No independent discovery or canonical for fragments.
 
 | Category | Directory destinations in display order |
 | --- | --- |
 | Property Consultations | /services/off-plan-consultations, /services/sale-resale-consultation, /services/distress-deal-consultations |
 | Developer Payment Support | /services/payment-plan-restructuring, /services/developer-grace-period |
-| Development & Project Issues | /services/development-consultations, /services#non-registration, /services#delayed-handover |
+| Development & Project Issues | /services/development-consultations, /services/non-registration, /services#delayed-handover |
 | Disputes & Settlements | /services#form-f-disputes, /services/settlement-negotiation |
 
 Local working tree on 19d61a5, Node 24.21.0. npm test 14 passed, npm run typecheck and npm run build passed. Next start on loopback with empty editorial registry fixture. GET and HEAD 200, one H1, title and canonical for home, directory and five detail routes. Invented detail paths for the five fragments returned 404. Sitemap included directory and exactly five details. Parsed JSON-LD service URLs matched the existing routes. Single warm decoded HTML samples for home 75,211 bytes / 18 ms to headers and directory 99,641 bytes / 8 ms. These local observations are not field data.
@@ -40,3 +40,9 @@ Local Compose web rebuilt without dependencies. npm test 14 passed, typecheck an
 Base bf50f84. Previously 404, now a server-rendered PropExit page with canonical https://propexit.ae/services/development-consultations. The legacy /services#development card retains its ID. Home, directory, comparison and public menus use the new URL. Non-Registration and Delayed Handover remain directory fragments. Rebuild web with services/development.tsx, services/[slug]/page.tsx, lib/content.ts and lib/service-catalogue.ts. No CMS publication, data migration or new intake topic. Both buttons use the standard /consultation flow.
 
 Local Docker web rebuilt. Root tests (14 including updated public-foundation inventory), typecheck and build passed. GET and HEAD 200, 57,553 decoded HTML bytes, first and repeat local response headers at 402 and 25 ms. One H1, self-canonical, Service schema and single sitemap entry. Seven service details returned 200 with distinct metadata. Purchase redirect retained. DDA planning data, DLD project registration and status sources checked. Chrome 320px without scripts and 390/1280px with scripts and reduced motion. Checked home link, desktop/mobile menu navigation, directory anchors, keyboard table scrolling, checklist, disclosure and default form selection. No submission, production deployment, external indexing or field checks.
+
+## Non-Registration, 2026-12-30
+
+Base 40028a7. Previously 404. PropExit owns the server-rendered, indexable detail at https://propexit.ae/services/non-registration. Retained /services#non-registration. Home, directory, comparison, header menus, purchase.tsx and development.tsx link directly to the detail. Rebuild web with non-registration.tsx, services/[slug]/page.tsx, content.ts and service-catalogue.ts. No matching intake topic or CMS changes. Both CTAs use /consultation (Initial consultation).
+
+Local Compose web rebuilt. Root tests (14 including updated public-foundation inventory), typecheck and build passed. GET and HEAD 200, 57,890 decoded HTML bytes, first and repeat local headers 361 and 30 ms. One H1, self-canonical, Service schema, single sitemap entry. Eight service pages returned 200 with distinct metadata. Purchase redirect preserved. Both DLD services and the Interim Property Register law returned 200. Chrome 320px without scripts, 390 and 1280px with scripts, reduced motion. Checked links, menu navigation, legacy anchor, checklist, FAQ, keyboard table scrolling and default form selection. No submission, deployment to production, external indexing or field verification.

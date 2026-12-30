@@ -1,6 +1,6 @@
 import type { ServiceId } from "@propexit/contracts";
 
-type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development";
+type PublicService = Exclude<ServiceId, "unsure"> | "distress-deals" | "development" | "non-registration";
 interface Service {
   id: PublicService;
   slug: string;
@@ -61,6 +61,21 @@ export const services: Service[] = [
       "Evidence of ownership or authority to act for the owner, where relevant.",
       "Approvals, application references and correspondence, with any unanswered requests marked.",
       "The decision you need to make, your main unresolved question and any relevant date.",
+    ],
+  },
+  {
+    id: "non-registration",
+    slug: "non-registration",
+    title: "Non-Registration",
+    category: "Development & Project Issues",
+    description: "Review a missing registration certificate, an unclear application status or a mismatch in the records for your Dubai off-plan unit.",
+    details: [
+      "The signed sale and purchase agreement (SPA) and any amendments, with the relevant pages marked.",
+      "Project name, building, unit number and any other unit identifiers shown in the SPA.",
+      "Dated receipts for any payments relevant to your question.",
+      "Any application reference, submission confirmation or provisional registration e-certificate.",
+      "Written developer replies and notices, including when you received them.",
+      "The exact detail you cannot confirm, any discrepancy and any deadline already stated in your records.",
     ],
   },
   {

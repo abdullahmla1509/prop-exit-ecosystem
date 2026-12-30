@@ -37,7 +37,7 @@ export const catalogue = [
     description: "Discuss a property development, a missing registration record or a change to your handover date.",
     items: [
       detail("development"),
-      enquiry("non-registration", "Non-Registration", "If you have no confirmation of registration, discuss what you submitted and any replies or reference numbers you received."),
+      detail("non-registration"),
       enquiry("delayed-handover", "Delayed Handover", "Compare the handover date in your agreement with the latest project update and discuss how the delay affects your plans."),
     ],
   },

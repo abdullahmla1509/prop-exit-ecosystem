@@ -205,7 +205,7 @@ export function DevelopmentPage({ service }: { service: (typeof services)[number
               For an individual off-plan purchase, ask the developer for the
               initial sale registration reference or certificate for your unit.
               If you’re missing that confirmation, see{" "}
-              <a href="/services#non-registration">Non-Registration</a>.
+              <a href="/services/non-registration">Non-Registration</a>.
             </p>
           </details>
         </div>

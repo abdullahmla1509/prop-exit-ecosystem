@@ -324,7 +324,7 @@ export function PurchasePage({
               No. It shows project information. Ask the developer for the
               initial sale registration reference and any certificate issued
               for your unit. If registration remains unresolved, see{" "}
-              <a href="/services#non-registration">Non-Registration</a>.
+              <a href="/services/non-registration">Non-Registration</a>.
             </p>
           </details>
         </div>
