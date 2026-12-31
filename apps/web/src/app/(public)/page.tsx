@@ -15,7 +15,7 @@ import { publicMetadata } from "@/lib/public-seo";
 export const metadata = publicMetadata({
   path: "/",
   title: "Dubai Property Consultations | PropExit",
-  description: "Private sale, resale, purchase and developer payment consultations in Dubai.",
+  description: "Get advice on off-plan purchases, resales and distress deals in Dubai, plus help with Form F disputes, delayed handovers and payment rescheduling.",
 });
 
 const faqs = [
