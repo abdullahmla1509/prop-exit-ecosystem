@@ -6,8 +6,11 @@
   "workspaces": ["apps/web", "apps/api", "packages/contracts"],
   "scripts": {
     "build:contracts": "npm run build -w @propexit/contracts",
-    "build": "npm run build:contracts && npm run build -w @propexit/api && npm run build -w @propexit/web",
+    "build:api": "npm run build:contracts && npm run build -w @propexit/api && node scripts/package-release.cjs api",
+    "build:web": "npm run build:contracts && npm run build -w @propexit/web && node scripts/package-release.cjs web",
+    "build": "npm run build:api && npm run build -w @propexit/web && node scripts/package-release.cjs web",
+    "smoke:release": "node scripts/smoke-release.cjs",
     "typecheck": "npm run build:contracts && npm run typecheck -w @propexit/api && npm run typecheck -w @propexit/web",
-    "test": "npm run build:contracts && npm run build -w @propexit/api && node --test apps/api/test/*.test.cjs apps/web/test/*.test.cjs"
+    "test": "npm run build:contracts && tsc -p apps/api/tsconfig.json --outDir apps/api/test/dist && node --test apps/api/test/*.test.cjs apps/web/test/*.test.cjs"
   }
 }

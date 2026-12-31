@@ -97,7 +97,7 @@ test("Markdown escapes HTML and preserves internal anchors and inline HTTPS link
 });
 
 test("social image uploads are decoded, bounded and stripped of metadata",async()=>{
- const {socialJpeg}=require("../dist/social-image")
+ const {socialJpeg}=require("./dist/social-image")
  const sharp=require("sharp")
  const {Readable}=require("node:stream")
  const {socialImageLimit}=require("@propexit/contracts")

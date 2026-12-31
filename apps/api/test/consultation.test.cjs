@@ -4,7 +4,7 @@ const { randomUUID } = require("node:crypto");
 const { Test } = require("@nestjs/testing");
 const { UnauthorizedException } = require("@nestjs/common");
 const { consultationSchema } = require("@propexit/contracts");
-const { initialPriority } = require("../dist/triage");
+const { initialPriority } = require("./dist/triage");
 
 const request = {
   requestId: randomUUID(),
@@ -44,10 +44,10 @@ before(async () => {
   process.env.STAFF_EMAIL = email;
   process.env.STAFF_PASSWORD = password;
   process.env.STAFF_JWT_SECRET = randomUUID() + randomUUID();
-  const { AppModule } = require("../dist/app");
-  const { Cases } = require("../dist/cases");
-  const { Database } = require("../dist/database");
-  const { StaffAuth } = require("../dist/staff");
+  const { AppModule } = require("./dist/app");
+  const { Cases } = require("./dist/cases");
+  const { Database } = require("./dist/database");
+  const { StaffAuth } = require("./dist/staff");
   const token = "test-session";
   const module = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(Cases)
