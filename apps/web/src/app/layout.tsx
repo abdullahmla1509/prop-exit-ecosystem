@@ -7,8 +7,8 @@ import { organizationJsonLd, siteUrl } from "@/lib/public-seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "PropExit | Dubai Property Consultations", template: "%s | PropExit" },
-  description: "Private Dubai property consultations, off-plan payment support and developer settlement negotiations.",
+  title: { default: "PropExit | UAE Property Consultations", template: "%s | PropExit" },
+  description: "Property consultations across the UAE for off-plan purchases, resales, distress deals, developer payments and settlement discussions.",
   icons: { icon: "/propexit-brand.webp" },
 };
 

@@ -9,9 +9,9 @@ import styles from "./hub.module.css";
 
 export const metadata: Metadata = publicMetadata({
   path: "/services",
-  title: "Dubai Property Consultations & Payment Support",
+  title: "UAE Property Consultations & Payment Support",
   description:
-    "Compare Dubai property consultations for off-plan purchases, resale, developer payments, project delays and Form F disputes. See what to prepare.",
+    "Compare UAE property consultations for off-plan purchases, resale, developer payments, project delays and Form F disputes. See what to prepare.",
 });
 
 const choices = {
@@ -146,7 +146,7 @@ export default function ServicesPage() {
         <div className="shell page-intro-inner">
           <ScrollOrnament kind="orbit" />
           <span className="eyebrow eyebrow--light">
-            <span className="gold-rule" /> Dubai property services
+            <span className="gold-rule" /> UAE property services
           </span>
           <h1>Which property service fits your situation?</h1>
           <p>

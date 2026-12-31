@@ -9,9 +9,9 @@ import {
 } from "@/lib/public-seo";
 import styles from "./about.module.css";
 
-const title = "About Our Dubai Property Consultations";
+const title = "About Our UAE Property Consultations";
 const description =
-  "Meet PropExit and see how we help Dubai buyers and owners review off-plan purchases, prepare for a resale and discuss payments with developers.";
+  "Meet PropExit and see how we help buyers and owners across the UAE review off-plan purchases, prepare for a resale and discuss payments with developers.";
 
 export const metadata: Metadata = publicMetadata({
   path: "/about",
@@ -68,7 +68,7 @@ export default function About() {
           </span>
           <h1>Your property. Your next move.</h1>
           <p>
-            PropExit provides private property consultations in Dubai. We help
+            PropExit provides private property consultations across the United Arab Emirates. We help
             buyers and owners understand their contracts, see which payments are
             coming up and weigh their options before they commit.
           </p>

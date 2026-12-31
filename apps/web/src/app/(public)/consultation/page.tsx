@@ -10,9 +10,9 @@ import { publicMetadata } from "@/lib/public-seo";
 
 export const metadata = publicMetadata({
   path: "/consultation",
-  title: "Request a Dubai Property Consultation",
+  title: "Request a UAE Property Consultation",
   description:
-    "Request a private consultation about a Dubai purchase, sale, resale or developer payment. Share your question and flag any instalment or notice deadline.",
+    "Request a private consultation about a UAE property purchase, sale, resale or developer payment. Share your question and flag any instalment or notice deadline.",
 });
 
 export default async function Consultation({
@@ -37,7 +37,7 @@ export default async function Consultation({
         <div className="shell page-intro-inner">
           <ScrollOrnament kind="orbit" />
           <span className="eyebrow eyebrow--light">
-            <span className="gold-rule" /> Private consultations in Dubai
+            <span className="gold-rule" /> Private consultations across the UAE
           </span>
           <h1>Tell us what you’d like to discuss.</h1>
           <p>

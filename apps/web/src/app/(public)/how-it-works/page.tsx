@@ -8,7 +8,7 @@ import processStyles from "./process.module.css";
 
 export const metadata: Metadata = publicMetadata({
   path: "/how-it-works",
-  title: "How a Dubai Property Consultation Works",
+  title: "How a UAE Property Consultation Works",
   description:
     "Follow your PropExit enquiry from confirmation to consultation. See which records to prepare, what we review and when you approve a developer proposal.",
 });
@@ -51,7 +51,7 @@ export default function Process() {
           </span>
           <h1>From your first question to a practical next step</h1>
           <p>
-            Tell us what you’re deciding about a Dubai property or developer
+            Tell us what you’re deciding about a UAE property or developer
             payment. We’ll help you work through the records you have, spot
             what’s missing and decide which questions to ask before you commit.
           </p>

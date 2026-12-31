@@ -14,9 +14,9 @@ import faq from "./faq.module.css";
 
 export const metadata: Metadata = publicMetadata({
   path: "/faq",
-  title: "Dubai Property Consultation FAQs",
+  title: "UAE Property Consultation FAQs",
   description:
-    "Find answers about buying or reselling in Dubai, developer payments, notice deadlines, sharing records and preparing for a PropExit consultation.",
+    "Find answers about buying or reselling in the UAE, developer payments, notice deadlines, sharing records and preparing for a PropExit consultation.",
 });
 
 const groups = [
@@ -237,7 +237,7 @@ export default function FaqPage() {
         <div className="shell page-intro-inner">
           <ScrollOrnament kind="orbit" />
           <span className="eyebrow eyebrow--light">
-            <span className="gold-rule" /> Dubai property consultations
+            <span className="gold-rule" /> UAE property consultations
           </span>
           <h1>Frequently asked questions</h1>
           <p>

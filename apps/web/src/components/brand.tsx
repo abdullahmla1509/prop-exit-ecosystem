@@ -62,7 +62,7 @@ export function Footer() {
             <Link href="/faq">FAQ</Link><Link href="/privacy">Privacy</Link><Link href="/staff">Staff workspace</Link>
           </nav>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} PropExit</span><span>Dubai, United Arab Emirates</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} PropExit</span><span>United Arab Emirates</span></div>
       </div>
     </footer>
   );

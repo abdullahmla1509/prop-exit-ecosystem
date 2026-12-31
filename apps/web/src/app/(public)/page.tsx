@@ -14,8 +14,8 @@ import { publicMetadata } from "@/lib/public-seo";
 
 export const metadata = publicMetadata({
   path: "/",
-  title: "Dubai Property Consultations | PropExit",
-  description: "Get advice on off-plan purchases, resales and distress deals in Dubai, plus help with Form F disputes, delayed handovers and payment rescheduling.",
+  title: "UAE Property Consultations",
+  description: "Get advice on off-plan purchases, resales and distress deals across the UAE, plus help with Form F disputes, delayed handovers and payment rescheduling.",
 });
 
 const faqs = [
@@ -37,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         <div className="hero-shade" />
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow eyebrow--light"><span className="gold-rule" /> Dubai property consultations</span>
+            <span className="eyebrow eyebrow--light"><span className="gold-rule" /> UAE property consultations</span>
             <h1>Clarity for your next<br className="hero-break" /> property decision<span>.</span></h1>
             <p>Private sale, resale and purchase consultations, plus practical support for developer payments, grace periods and settlement discussions.</p>
             <div className="button-row">
@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           </div>
           <ScrollOrnament kind="orbit" />
         </div>
-        <div className="hero-caption"><MapPin size={15} /> Dubai, United Arab Emirates</div>
+        <div className="hero-caption"><MapPin size={15} /> United Arab Emirates</div>
       </section>
 
       <section className="section" id="services">
