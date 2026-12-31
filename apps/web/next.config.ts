@@ -1,11 +1,18 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = (() => {
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
+  return path.resolve(__dirname, "../..");
+})();
 
 const config: NextConfig = {
   output: "standalone",
   trailingSlash: false,
-  outputFileTracingRoot: path.join(__dirname, "../.."),
-  turbopack: { root: path.join(__dirname, "../..") },
+  outputFileTracingRoot: repoRoot,
+  turbopack: { root: repoRoot },
   htmlLimitedBots: /.*/,
   poweredByHeader: false,
   async redirects() {
